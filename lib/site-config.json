@@ -1,0 +1,1143 @@
+{
+  "title": "Timeblockplanner — Free Online Time Block Planner",
+  "description": "A free online time block planner for your day: labeled, editable blocks, saved in your browser, printable and exportable. No signup.",
+  "brandName": "Timeblockplanner",
+  "domain": "timeblockplanner.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Time Block Planner — Free Online, No Signup | Timeblockplanner",
+    "description": "Plan your day with a free online time block planner: draggable blocks on an hour by hour grid, PDF export, saved in your browser. No signup.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Planner",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5925c6b164966152c9166433d67e674a72bdb3f2cd632a8d1045970bcb43110f",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:254ee751974f733e4404983ccdea20581d06e03fdf271148104c90956d77935b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Timeblockplanner",
+    "description": "Write to Timeblockplanner about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "82da224ebe3acbc4f4666731923cc18456131300981ea2b5195ba71b43126bea",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:64ac3b20d1c226fa9d832a75217b45aca043eef20120ee496cc2639c8a62530c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Timeblockplanner",
+    "description": "How Timeblockplanner handles your plans and data: plans saved in your own browser, no tracking ads, and how to reach us.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e6182465834721fefaecc84bcef6e4b92170e2262e86a2efd5055ca4cf40b0cd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0ae912f8890ec3fa5bb2f053be9b12918d78699e1f4c9ddea760f925535f48b5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use — Timeblockplanner",
+    "description": "The terms for using Timeblockplanner's free planner and its Plus and Pro plans: what the service provides, billing and cancellation.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "75417bf280f12dfb8cbf91dac5f45f63c6db3b81c91d70379cceb58ee7bcc13e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5bbc1df3550022e66a432c4d2b1c6bf76161456ece8477b8462197213cddd7d0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — Timeblockplanner Plus and Pro",
+    "description": "Free plans in your browser. Plus and Pro add more devices, longer plan history and premium templates. Try Plus for $1 in your first month.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing — Timeblockplanner Plus and Pro",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "9b4f5b16d7e02f34474aa9c9b0ed93f1d93ca0c6aed456c67c734b899c464603",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:b3f5084c15516db31e64cf04de2ad28edb364aa54f4af1d634d3380d2d5aae60",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Timeblockplanner",
+    "description": "The cookies and browser storage Timeblockplanner uses, why, and how to clear them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy — Timeblockplanner",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5cd26b16ffb1ceff83d4352220d26a81966b01d825510808ac719ad9c990b739",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:193baa5621f6e74f8fd5b6cee8f718ccd00ce2c6f2408a3203c4aeee0fb390c1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — Timeblockplanner",
+    "description": "How refunds and cancellations work for Timeblockplanner Plus and Pro plans, including the $1 first month.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy — Timeblockplanner",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b66db6d2a0235742c975241769230d4f17418afcf7d05f74ba99dd77ffcb75f1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:91cf4d0576fa75f38870de389c771d19e301fe90d9e7375c440d78b7ad56a5c5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
+  "nav": [
+  {
+    "label": "Planner",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e9ece6",
+  "surface": "#f9faf7",
+  "text": "#1e2a24",
+  "accent": "#17594a",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One centered content column with a single dominant tool card",
+  "navigationModel": "Slim one-row header: mark and wordmark left, three grouped l",
+  "heroComposition": "Tool-stage: one compact H1 line naming the tool, then the to",
+  "radiusFamily": "One generous 14px radius on the tool card and panels, 8px on",
+  "buttonGeometry": "Filled rectangles, 8px radius, 48px minimum height; the prim",
+  "surfaceTreatment": "Flat paper-white surfaces one tone step above the sage groun",
+  "backgroundTexture": "None: flat light sage. The only recurring mark is the deep s",
+  "dataDisplay": "Tabular figures everywhere; the day grid and comparison tabl",
+  "iconLanguage": "Thin 1.5px stroke glyphs in ink green (printer, download, ca",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "where-your-plan-lives",
+    "example-day",
+    "the-method",
+    "export",
+    "faq",
+    "closing"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "A new block settles onto the rail with a short 160ms ease",
+    "Hover highlights the hour row under the pointer",
+    "Buttons deepen their fill when pressed; nothing else moves"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#e9ece6",
+    "surface": "#f9faf7",
+    "text": "#1e2a24",
+    "accent": "#17594a",
+    "secondary": "#b26206",
+    "gradient": {
+      "angle": 150,
+      "from": "#d0dad3",
+      "to": "#aac0b7"
+    },
+    "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
+    "headingFont": "'Gantari', 'Avenir Next', 'Segoe UI', sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "tool-stage: one H1 line, then the tool card at near-full con",
+    "faq": "quiet accordion on the ground, question rows one tone above",
+    "table": "paper surface, tabular figures, header row in text-soft, no",
+    "tool": "",
+    "nav": "",
+    "footer": ""
+  },
+  "aestheticDirection": "ink-ruler morning",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Give every hour a job.",
+    "lede": "Lay out today in labeled time blocks, save it in your browser, and print or export it — free, no signup."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "day-planner"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "day-planner"
+        },
+        {
+          "type": "hero",
+          "variant": "tool-stage",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbered rows",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "where-your-plan-lives"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "table",
+              "source": "example-day",
+              "span": 8,
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "cards",
+              "variant": "stacked export cards",
+              "source": "export",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "source": "the-method",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "editorial day-rail drawing in a paper panel",
+              "source": "the-method",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "quiet accordion on the ground"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line whose action says the tool's own verb and s",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact one-line headline over the light ground",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "side-by-side plan cards with a monthly/annual billing toggle",
+          "source": "plans",
+          "span": 12,
+          "motion": "the toggle swaps prices and checkout actions together"
+        },
+        {
+          "type": "actions",
+          "variant": "one checkout action per plan, attached to its card",
+          "source": "checkout"
+        },
+        {
+          "type": "table",
+          "variant": "difference rows only, recommended column tinted",
+          "source": "compare",
+          "span": 12,
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "trust",
+          "emphasis": "quiet",
+          "span": 8
+        },
+        {
+          "type": "faq",
+          "variant": "collapsed accordion"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "form",
+              "span": 6,
+              "capability": "contact-message",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "Your name",
+                  "name": "name",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "label": "Your email",
+                  "name": "email",
+                  "required": true,
+                  "inputType": "email"
+                },
+                {
+                  "type": "textarea",
+                  "label": "Your message",
+                  "name": "message",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write-about"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "your-plans"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "cookies"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "paid-plans"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-store"
+        },
+        {
+          "type": "prose",
+          "source": "clearing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "where-to-write"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Contact form",
+    "summary": "Collects the visitor's name, email and message for the site's contact endpoint; the endpoint delivers the message and returns the sent confirmation.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ]
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Only the fields you type are sent; nothing else is collected.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Confirmation"
+      }
+    ],
+    "states": {
+      "idle": "Empty form with labeled fields",
+      "working": "Sending…",
+      "success": "Your message has been sent. We reply within two working days.",
+      "error": "Something went wrong — write to hello@ instead.",
+      "empty": "No result yet"
+    },
+    "validation": [
+      {
+        "id": "email-shape",
+        "rule": "email must contain @",
+        "message": "Enter a valid email address so we can reply."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "One message per submission."
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "day-planner",
+    "title": "Day planner",
+    "jtbd": "The visitor lays today's hours onto an editable day grid as labeled, draggable time blocks (by dragging the timeline, clicking, or typing one task per line), saves the plan in the browser, and prints it or exports it as a PDF or .ics file.",
+    "inputs": [
+      {
+        "id": "start",
+        "kind": "number",
+        "label": "Day starts at",
+        "required": true
+      },
+      {
+        "id": "end",
+        "kind": "number",
+        "label": "Day ends at",
+        "required": true
+      },
+      {
+        "id": "tasks",
+        "kind": "text",
+        "label": "One task per line",
+        "placeholder": "9:00-10:30 Deep work 14:00-15:00 Gym",
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "Today's plan",
+      "description": "An hour-by-hour grid of labeled blocks beside the inputs, with Save plan, Print / Save as PDF and Export .ics attached to it."
+    },
+    "acceptance": [
+      {
+        "id": "typed-blocks-render",
+        "given": {
+          "start": "8",
+          "end": "17",
+          "tasks": "9:00-10:30 Deep work\n14:00-15:00 Gym"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "9:00"
+          },
+          {
+            "kind": "contains",
+            "value": "10:30"
+          },
+          {
+            "kind": "contains",
+            "value": "Deep work"
+          },
+          {
+            "kind": "contains",
+            "value": "14:00"
+          },
+          {
+            "kind": "contains",
+            "value": "Gym"
+          }
+        ]
+      },
+      {
+        "id": "plan-persists-and-exports",
+        "given": {
+          "start": "8",
+          "end": "17",
+          "tasks": "9:00-10:30 Deep work"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Save plan"
+          },
+          {
+            "kind": "contains",
+            "value": "Export .ics"
+          },
+          {
+            "kind": "contains",
+            "value": "Print / Save as PDF"
+          }
+        ]
+      },
+      {
+        "id": "invalid-range-errors",
+        "given": {
+          "start": "15",
+          "end": "9",
+          "tasks": "9:00-10:30 Deep work"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Add tasks"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The plan is stored only in the visitor's own browser; nothing is uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["The visitor lays today's hours onto an editable day grid as labeled, draggable time blocks (by dragging the timeline, clicking, or typing one task per line), saves the plan in the browser, and prints it or exports it as a PDF or .ics file."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "0e48142a6e145b2f881205c200fe0aac5506f26257c1c34f4bcc83c59fb7b8a6",
+  "assetPlan": [
+  {
+    "path": "/images/entities/8-00-9-30.svg",
+    "subject": "8:00–9:30",
+    "purpose": "",
+    "alt": "8:00–9:30",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "8:00–9:30",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/9-30-10-00.svg",
+    "subject": "9:30–10:00",
+    "purpose": "",
+    "alt": "9:30–10:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "9:30–10:00",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/10-00-11-30.svg",
+    "subject": "10:00–11:30",
+    "purpose": "",
+    "alt": "10:00–11:30",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "10:00–11:30",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/11-30-12-00.svg",
+    "subject": "11:30–12:00",
+    "purpose": "",
+    "alt": "11:30–12:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "11:30–12:00",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/12-00-13-00.svg",
+    "subject": "12:00–13:00",
+    "purpose": "",
+    "alt": "12:00–13:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "12:00–13:00",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/13-00-14-30.svg",
+    "subject": "13:00–14:30",
+    "purpose": "",
+    "alt": "13:00–14:30",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "13:00–14:30",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/14-30-15-00.svg",
+    "subject": "14:30–15:00",
+    "purpose": "",
+    "alt": "14:30–15:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "14:30–15:00",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/15-00-16-30.svg",
+    "subject": "15:00–16:30",
+    "purpose": "",
+    "alt": "15:00–16:30",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "15:00–16:30",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/16-30-17-00.svg",
+    "subject": "16:30–17:00",
+    "purpose": "",
+    "alt": "16:30–17:00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "16:30–17:00",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price-monthly.svg",
+    "subject": "Monthly price",
+    "purpose": "",
+    "alt": "Monthly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price-monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price-yearly.svg",
+    "subject": "Yearly price",
+    "purpose": "",
+    "alt": "Yearly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/devices.svg",
+    "subject": "Devices",
+    "purpose": "",
+    "alt": "Devices",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "devices",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/history.svg",
+    "subject": "Plan history",
+    "purpose": "",
+    "alt": "Plan history",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/templates.svg",
+    "subject": "Premium templates per month",
+    "purpose": "",
+    "alt": "Premium templates per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "templates",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#e9ece6;--surface:#f9faf7;--text:#1e2a24;--accent:#17594a;--accent-deep:#114538;--secondary:#b26206;--line:#c6cfbf;--text-soft:#516157;--radius-card:14px;--radius-ctl:8px;}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "day-planner"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gantari:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Planner",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Timeblockplanner is an independent site with no affiliation to Cal Newport or any planner publisher. Your plans are saved in your own browser."
+}

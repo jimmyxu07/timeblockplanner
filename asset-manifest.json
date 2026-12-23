@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/entities/8-00-9-30.svg",
+    "/images/entities/9-30-10-00.svg",
+    "/images/entities/10-00-11-30.svg",
+    "/images/entities/11-30-12-00.svg",
+    "/images/entities/12-00-13-00.svg",
+    "/images/entities/13-00-14-30.svg",
+    "/images/entities/14-30-15-00.svg",
+    "/images/entities/15-00-16-30.svg",
+    "/images/entities/16-30-17-00.svg",
+    "/images/entities/price-monthly.svg",
+    "/images/entities/price-yearly.svg",
+    "/images/entities/devices.svg",
+    "/images/entities/history.svg",
+    "/images/entities/templates.svg"
+  ],
+  "missing": []
+}

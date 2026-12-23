@@ -1,0 +1,28 @@
+{
+  "title": "Cookie Policy — Timeblockplanner",
+  "description": "The cookies and browser storage Timeblockplanner uses, why, and how to clear them.",
+  "h1": "Cookie Policy",
+  "heroText": "A short list of what this site stores in your browser, and how to remove it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "The free planner keeps your time blocks and settings in local storage, not in cookies, so they survive page reloads but never leave your device. If you sign in for a paid plan, the site sets one essential cookie that keeps you signed in; it has no advertising or analytics trackers."
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing storage",
+      "body": "Clearing site data in your browser settings removes the stored plans and the sign-in cookie. Export plans you want to keep first. Questions go through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Timeblockplanner"
+    }
+  }
+}

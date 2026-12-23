@@ -1,0 +1,16 @@
+{
+  "name": "Timeblockplanner",
+  "short_name": "Timeblockplanner",
+  "description": "A free online time block planner for your day: labeled, editable blocks, saved in your browser, printable and exportable. No signup.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e9ece6",
+  "theme_color": "#e9ece6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

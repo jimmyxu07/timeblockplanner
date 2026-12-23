@@ -1,0 +1,38 @@
+{
+  "title": "Privacy Policy — Timeblockplanner",
+  "description": "How Timeblockplanner handles your plans and data: plans saved in your own browser, no tracking ads, and how to reach us.",
+  "h1": "Privacy Policy",
+  "heroText": "This page explains what Timeblockplanner stores and what it never collects.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-plans",
+      "title": "Your plans stay in your browser",
+      "body": "The planner saves your time blocks in your own browser's local storage. Nothing you build on the free planner is uploaded to us; clear your browser data and the plans go with it, so export a PDF or .ics copy of anything you care about."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "The free planner needs no account. If you buy a paid plan, our payment provider Stripe processes the payment and we keep the email address and billing records tied to the subscription, so the plan and its history allowance work across your devices."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site runs no advertising trackers. The few technical cookies and local entries it uses are listed on the [cookie policy page](/cookies/)."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Clear your browser storage at any time to remove local plans. To delete an account or ask anything else about this policy, write to us through the form on the [contact page](/contact/) and include the email address the plan is on."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Timeblockplanner"
+    }
+  }
+}

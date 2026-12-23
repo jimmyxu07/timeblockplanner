@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Use — Timeblockplanner",
+  "description": "The terms for using Timeblockplanner's free planner and its Plus and Pro plans: what the service provides, billing and cancellation.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover both the free planner and the paid plans on Timeblockplanner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Timeblockplanner is an independent site run by its owner. It gives you a browser tool for time blocking: you lay labeled blocks onto a day grid, save the plan locally, and print or export it. The tool is provided as it is, and the site does not promise any particular result from following your plan."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and billing",
+      "body": "Plus and Pro are subscriptions that renew automatically each billing period at the price shown at checkout until you cancel. You can cancel at any time; cancellation stops future charges and your paid features run to the end of the period you paid for. Prices are in US dollars."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for planning your own work. Do not attempt to break, overload or resell the service. Templates and other paid content are for your own use, not for redistribution."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "Plans live in your browser, so clearing or losing browser data deletes them; keep exports of anything you need. To the extent the law allows, the site is not liable for lost plans or missed schedules, and billing questions are handled through the [contact page](/contact/) under the refund policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Timeblockplanner"
+    }
+  }
+}

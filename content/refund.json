@@ -1,0 +1,33 @@
+{
+  "title": "Refund Policy — Timeblockplanner",
+  "description": "How refunds and cancellations work for Timeblockplanner Plus and Pro plans, including the $1 first month.",
+  "h1": "Refund Policy",
+  "heroText": "How to cancel a paid plan and what happens to a charge.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel any plan yourself, at any time, from your account. Cancelling stops all future charges immediately, and your paid features stay on until the end of the period you already paid for."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a renewal charge went out by mistake, or the plan is not what this site described, write to us through the form on the [contact page](/contact/) within 14 days of the charge, naming the date, the amount and the email address on the plan, and we will refund it. The $1 first-month offer is charged once and only to new customers; after the first month the plan renews at its regular price unless cancelled."
+    },
+    {
+      "id": "where-to-write",
+      "title": "Where to write",
+      "body": "Every refund or billing question goes through the contact form. Please include the email address the plan is on so the charge can be found; no other channel is monitored for billing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Timeblockplanner"
+    }
+  }
+}

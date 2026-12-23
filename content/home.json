@@ -1,0 +1,263 @@
+{
+  "title": "Time Block Planner — Free Online, No Signup | Timeblockplanner",
+  "description": "Plan your day with a free online time block planner: draggable blocks on an hour by hour grid, PDF export, saved in your browser. No signup.",
+  "h1": "Time Block Planner",
+  "heroText": "Lay today's hours onto the grid, drag each block into place, and print or export the plan. Timeblockplanner is free, needs no signup, and saves your plan in your own browser — nothing is uploaded to a server.",
+  "ctas": [
+    {
+      "label": "Plan today free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, all on this page. No download, no account, nothing to configure.",
+      "steps": [
+        {
+          "title": "Set a block by dragging",
+          "body": "Drag on the timeline to open a block at the hour you want. Every block carries a label and a start and end time, and the grid shows your whole day hour by hour."
+        },
+        {
+          "title": "Or type one task per line",
+          "body": "Prefer typing? Paste or type your task list, one task per line, and each line becomes its own block on the grid. Name it once and it stays on the plan."
+        },
+        {
+          "title": "Adjust until the day fits",
+          "body": "Drag a block to move it, drag its edge to stretch it, click to relabel it. When a meeting overruns, the block moves with one gesture instead of a rewrite."
+        },
+        {
+          "title": "Save the plan",
+          "body": "Your plan is saved in this browser as you work, so closing the tab does not lose it. When it looks right, take it off the screen — printing and file export are one click away, covered below."
+        }
+      ]
+    },
+    {
+      "id": "where-your-plan-lives",
+      "title": "Your plan stays on your device",
+      "body": "The plan is written to your browser's local storage, the same place a text editor keeps a draft. No account is created, no email is asked for, and no server holds a copy of your day. That is also the privacy story in one line: there is nothing on our side to leak, and the details are in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "example-day",
+      "title": "An hour by hour schedule, worked out",
+      "body": "Time blocking works best when the blocks are honest about what a day can hold. Here is a workday laid out the way a knowledge worker might plan it, with the hardest thinking placed early.",
+      "table": {
+        "caption": "Example: one planned workday",
+        "columns": [
+          "Time",
+          "Block",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "8:00–9:30",
+              "Deep work: write",
+              "One project only, notifications off"
+            ]
+          },
+          {
+            "cells": [
+              "9:30–10:00",
+              "Break",
+              "Away from the screen"
+            ]
+          },
+          {
+            "cells": [
+              "10:00–11:30",
+              "Deep work: design work",
+              "Second focus block of the morning"
+            ]
+          },
+          {
+            "cells": [
+              "11:30–12:00",
+              "Email",
+              "First inbox pass of the day"
+            ]
+          },
+          {
+            "cells": [
+              "12:00–13:00",
+              "Lunch",
+              "Not scheduled over"
+            ]
+          },
+          {
+            "cells": [
+              "13:00–14:30",
+              "Meetings",
+              "Grouped so the morning stays open"
+            ]
+          },
+          {
+            "cells": [
+              "14:30–15:00",
+              "Break",
+              "Short walk"
+            ]
+          },
+          {
+            "cells": [
+              "15:00–16:30",
+              "Admin and email",
+              "Second inbox pass, small tasks"
+            ]
+          },
+          {
+            "cells": [
+              "16:30–17:00",
+              "Wrap-up",
+              "Plan tomorrow's first block"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-method",
+      "title": "The time blocking method",
+      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. [His own planner page](https://www.timeblockplanner.com/) describes the practice directly.",
+      "items": [
+        {
+          "title": "Give every hour a job",
+          "body": "An unplanned hour defaults to email and chat. A labeled block makes the choice once, in advance."
+        },
+        {
+          "title": "Protect one deep work block",
+          "body": "Even a single 90-minute focus block before lunch changes what a day produces."
+        },
+        {
+          "title": "Let blocks be wrong",
+          "body": "A plan that runs over is normal. Move the block, keep the rest of the day honest."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Print it, save it as a PDF, or add it to your calendar",
+      "body": "A plan you cannot carry is a plan you abandon, so the finished grid leaves this page in three standard formats, all produced by your browser.",
+      "items": [
+        {
+          "title": "Print",
+          "body": "A clean one-page printout of today's grid, sized for paper, for a desk copy."
+        },
+        {
+          "title": "PDF export",
+          "body": "The same one-page layout saved as a PDF file, ready to attach or archive."
+        },
+        {
+          "title": ".ics file",
+          "body": "The blocks exported as a calendar file, so they appear alongside your existing events."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Plan today in minutes",
+      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) now — no signup, nothing to install."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the free planner actually free?",
+      "answer": "Yes. Everything on this page — the grid, saving, printing, PDF and calendar export — costs nothing and has no block limit or watermark. Paid plans (Plus and Pro) buy extras such as cross-device sync, longer plan history and premium templates; the details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Does it sync between my phone and my computer?",
+      "answer": "Not today. Each device keeps its own saved plan in its own browser storage. To carry a plan to another device or app, export it as a .ics file and import it into your calendar there. Cloud sync across devices is part of what the paid plans sell."
+    },
+    {
+      "question": "What happens if I clear my browser's data?",
+      "answer": "A plan saved in browser storage is deleted when you clear that storage, and there is no server copy to restore it from. If a day's plan matters to you, export it as a PDF or .ics file first — an exported file is yours and outlives the browser."
+    },
+    {
+      "question": "Why not just use a paper template?",
+      "answer": "A printed time block planner template cannot be edited: when a meeting moves, you cross out and rewrite. Here you drag the block and the times update, then print a fresh copy. People often use both — plan on screen, keep the printout at the desk."
+    },
+    {
+      "question": "Is this Cal Newport's planner?",
+      "answer": "No. Timeblockplanner is an independent site with no affiliation to Cal Newport or the publishers of his books. The method this tool supports is the one his writing popularized, and his own planner page explains it; this site just makes the grid editable and free."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Timeblockplanner",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Timeblockplanner",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Timeblockplanner",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any (web browser)",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the free planner actually free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The grid, saving, printing, PDF and calendar export cost nothing and have no block limit or watermark. Paid plans buy extras such as cross-device sync, longer plan history and premium templates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it sync between my phone and my computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not today. Each device keeps its own saved plan. Export a plan as a .ics file to carry it to another device or app; cloud sync is part of the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I clear my browser's data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A plan saved in browser storage is deleted when you clear that storage and there is no server copy. Export a PDF or .ics file first if you want a backup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why not just use a paper template?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A printed template cannot be edited when a meeting moves. Here you drag the block and the times update, then print a fresh copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this Cal Newport's planner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Timeblockplanner is an independent site with no affiliation to Cal Newport or his publishers. It supports the time blocking method his writing popularized, as an editable free grid."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

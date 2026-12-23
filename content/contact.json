@@ -1,0 +1,46 @@
+{
+  "title": "Contact Timeblockplanner",
+  "description": "Write to Timeblockplanner about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+  "h1": "Contact Timeblockplanner",
+  "heroText": "Use the form on this page to reach the person who runs Timeblockplanner. Every message is read by a human, and most get a reply within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "One subject per message helps a reply come faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us what you entered, what the tool produced, and what you expected instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish; concrete requests shape what gets built next."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the email address used at checkout and roughly when the payment happened."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what was shared and where, and we will confirm what is held and act on it. Your plan itself is saved only in your own browser."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We do not offer time-management coaching or productivity advice, and we cannot recover a plan deleted from your browser's storage — see the [privacy policy](/privacy/) for what is and is not stored. We also cannot speak for other planners or calendar apps mentioned on this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Timeblockplanner",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Timeblockplanner"
+    }
+  }
+}

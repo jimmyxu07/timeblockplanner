@@ -1,0 +1,146 @@
+{
+  "title": "Pricing — Timeblockplanner Plus and Pro",
+  "description": "Free plans in your browser. Plus and Pro add more devices, longer plan history and premium templates. Try Plus for $1 in your first month.",
+  "h1": "Timeblockplanner pricing",
+  "heroText": "Plans for people who run their day on a time blocking planner: you build a daily schedule in the browser for free, and the paid plans add room to keep more history, plan on more devices and use premium printable planner templates.",
+  "ctas": [
+    {
+      "label": "Start with the free planner",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan uses the same planner. You drag and drop focus blocks onto the day grid, save the day planner in your browser, and print it or export it as PDF or .ics.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The full planner: build your daily schedule, print it, export PDF and .ics, plans saved in your browser. No signup."
+        },
+        {
+          "title": "Plus",
+          "body": "For one person planning every day. Your first month is $1, then $4 a month. 3 devices, 365 days of plan history, 20 premium templates per month."
+        },
+        {
+          "title": "Plus Yearly",
+          "body": "Same as Plus, billed once a year. $3.33 a month, save 17%, billed $40 yearly. 3 devices, 365 days of plan history, 20 premium templates per month."
+        },
+        {
+          "title": "Pro",
+          "body": "For heavy planners who keep years of history. $8 a month. 10 devices, 3650 days of plan history, 200 premium templates per month."
+        },
+        {
+          "title": "Pro Yearly",
+          "body": "Same as Pro, billed once a year. $6.67 a month, save 17%, billed $80 yearly. 10 devices, 3650 days of plan history, 200 premium templates per month."
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "title": "Get a plan",
+      "body": "Checkout is handled by Stripe. You can cancel any plan yourself at any time, and cancelling keeps your paid features until the end of the period you already paid for."
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The planner is the same everywhere. Only these numbers change.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Plus",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly price",
+              "$0",
+              "$4 a month ($1 first month)"
+            ],
+            "status": "working",
+            "recordKey": "price-monthly",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Yearly price",
+              "—",
+              "$40 a year ($3.33 a month)"
+            ],
+            "status": "working",
+            "recordKey": "price-yearly",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Devices",
+              "1 (this browser)",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "devices",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Plan history",
+              "Until you clear your browser",
+              "365 days"
+            ],
+            "status": "working",
+            "recordKey": "history",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Premium templates per month",
+              "—",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "templates",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payments",
+      "body": "Payments are processed by Stripe, a verified payment provider. Refund and cancellation details are in the billing questions below and on the refund policy page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the planner really free?",
+      "answer": "Yes. Building a daily schedule in the browser, dragging focus blocks onto the grid, printing the day planner and exporting PDF or .ics files are free with no signup. The paid plans add devices, plan history and premium printable planner templates; nothing about the planner itself is locked."
+    },
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "New customers pay $1 for the first month of Plus. After that first month the plan renews at $4 a month unless you cancel. Yearly plans do not have an intro price; they simply cost less per month than monthly billing."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes, at any time, yourself, from your account. Cancelling stops the next charge. You keep your paid features until the end of the period you already paid for."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a charge went wrong, or you paid by mistake, write to us through the form on the contact page with the date and amount, and we will sort it out. The full policy is on the [refund policy page](/refund/)."
+    },
+    {
+      "question": "What is a premium template?",
+      "answer": "A ready-made printable planner layout you drop your blocks into: layouts for deep work days, weekly overviews and hour-by-hour schedules. Each use counts against your plan's monthly template allowance."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Timeblockplanner pricing",
+    "description": "Free plans in your browser. Plus and Pro add more devices, longer plan history and premium templates."
+  }
+}
