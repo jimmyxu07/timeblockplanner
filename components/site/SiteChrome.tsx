@@ -51,10 +51,10 @@ export function SiteHeader({
 }
 
 /** The footer band: one column per group from the config, then the small print. */
-export function SiteFooter() {
-  const groups = siteConfig.footerGroups ?? [];
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = config.footerGroups ?? [];
   return (
-    <Footer smallprint={siteConfig.footerNote ?? undefined}>
+    <Footer smallprint={config.footerNote ?? undefined}>
       {groups.map((group) => (
         <nav key={group.title} className="ss-footer-group" aria-label={group.title}>
           <h2>{group.title}</h2>

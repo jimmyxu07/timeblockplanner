@@ -63,7 +63,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
           ) : null}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -24,7 +24,7 @@ export default function CookiesPage({ route, content, config }: { route: Route; 
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

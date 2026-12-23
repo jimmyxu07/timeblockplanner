@@ -14,7 +14,7 @@ export default function RefundPage({ route, content, config }: { route: Route; c
       <main id="main">
         <Doc content={content} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

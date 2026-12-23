@@ -14,7 +14,7 @@ export default function TermsPage({ route, content, config }: { route: Route; co
       <main id="main">
         <Doc content={content} index />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

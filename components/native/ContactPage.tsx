@@ -62,7 +62,7 @@ export default function ContactPage({ route, content, config }: { route: Route; 
           </div>
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

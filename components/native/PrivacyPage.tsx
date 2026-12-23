@@ -14,7 +14,7 @@ export default function PrivacyPage({ route, content, config }: { route: Route; 
       <main id="main">
         <Doc content={content} index />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

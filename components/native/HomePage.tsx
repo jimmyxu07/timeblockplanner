@@ -47,7 +47,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
