@@ -298,7 +298,8 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
     : "";
 
   return (
-    <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState} error={errorCode ?? undefined} className="planner-frame">
+    <div data-capability="day-planner" data-operation="day-planner">
+      <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState} error={errorCode ?? undefined} className="planner-frame">
       <div className="planner-pane planner-pane-grid">
         <div className="planner-grid">
           <div className="planner-rail" aria-hidden="true" style={railStyle}>
@@ -464,6 +465,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
           {labels.primary}
         </PrimaryAction>
       </div>
-    </ToolFrame>
+      </ToolFrame>
+    </div>
   );
 }

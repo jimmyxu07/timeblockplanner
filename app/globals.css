@@ -289,10 +289,9 @@ a {
 }
 .planner-lane {
   height: 44px;
-  border-top: 1px solid var(--line);
 }
-.planner-lane:first-child {
-  border-top: none;
+.planner-lane:nth-child(odd) {
+  background: color-mix(in srgb, var(--line) 32%, var(--card));
 }
 @media (hover: hover) {
   .planner-lane:hover {
@@ -484,7 +483,50 @@ a {
 /* ---------- page sections ---------- */
 
 .section-body {
-  max-width: 46rem;
+  max-width: 34rem;
+}
+/* The method section: the planned day-rail drawing in a paper-white panel
+   beside the cards. */
+.method-grid {
+  display: grid;
+  gap: var(--space-l);
+}
+@media (min-width: 900px) {
+  .method-grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+  }
+}
+.method-figure {
+  margin: 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+}
+.method-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.method-figure figcaption {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.how-sketch {
+  margin: var(--space-m) 0 0;
+  max-width: 44rem;
+}
+.how-sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.how-sketch figcaption {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 .section-body p {
   margin: 0 0 0.9em;
@@ -607,4 +649,22 @@ button {
 .ss-header .ss-header-drop,
 .ss-header .ss-header-drawer {
   box-shadow: none;
+}
+
+/* The kit separates FAQ entries with hairlines; this design separates them
+   with space and a card surface instead (no rules outside real tables). */
+main .ss-faq {
+  border-block-start: 0;
+  gap: var(--space-s-m);
+}
+main .ss-faq-item,
+main details.ss-faq-item {
+  border-block-end: 0;
+  background: var(--card);
+  border-radius: 10px;
+  padding-inline: var(--space-s-m);
+}
+main .ss-faq-item > :not(summary),
+main details.ss-faq-item > :not(summary) {
+  padding-inline: 0;
 }

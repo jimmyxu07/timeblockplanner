@@ -1,1 +1,18 @@
-{}
+{
+  "/images/method-day-rail.png": {
+    "width": 800,
+    "height": 1040,
+    "variants": [
+      {
+        "src": "/images/derived/method-day-rail.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/method-day-rail.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

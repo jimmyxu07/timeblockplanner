@@ -144,7 +144,7 @@
     {
       "id": "export",
       "title": "Print it, save it as a PDF, or add it to your calendar",
-      "body": "A plan you cannot carry is a plan you abandon, so the finished grid leaves this page in three standard formats, all produced by your browser.",
+      "body": "A plan you cannot carry is a plan you abandon, so Timeblockplanner sends the finished grid off this page in three standard formats, all produced by your browser.",
       "items": [
         {
           "title": "Print",
@@ -163,7 +163,7 @@
     {
       "id": "closing",
       "title": "Plan today in minutes",
-      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) now — no signup, nothing to install."
+      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) in Timeblockplanner now — no signup, nothing to install."
     }
   ],
   "faq": [
