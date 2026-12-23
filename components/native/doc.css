@@ -1,0 +1,98 @@
+/* Legal document pages: one reading column under the site header. The look is
+   the site's own — surface tones, Gantari headings, generous rhythm — with no
+   dividers: sections separate by space and scale. */
+
+.doc {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem 4.5rem;
+}
+
+.doc-opening h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.doc-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 62ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.doc-meta {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.doc-toc {
+  margin: 2.25rem 0 0;
+  padding: 1.1rem 1.4rem;
+  background: var(--surface);
+  border-radius: var(--radius, 14px);
+}
+
+.doc-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.doc-toc a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.9375rem;
+}
+
+.doc-toc a:hover {
+  color: var(--accent-ink);
+}
+
+.doc-body {
+  margin-top: 1.5rem;
+}
+
+.doc-section {
+  margin-top: 2.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.doc-section h2 {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.9rem;
+}
+
+.doc-prose p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+.doc-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.doc-prose a:hover {
+  color: var(--accent-ink);
+}

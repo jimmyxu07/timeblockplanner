@@ -41,7 +41,7 @@
     {
       "id": "checkout",
       "title": "Get a plan",
-      "body": "Checkout is handled by Stripe. You can cancel any plan yourself at any time, and cancelling keeps your paid features until the end of the period you already paid for."
+      "body": "Checkout is handled by Waffo, our payment provider. You can cancel any plan yourself at any time, and cancelling keeps your paid features until the end of the period you already paid for."
     },
     {
       "id": "compare",
@@ -59,7 +59,8 @@
             "cells": [
               "Monthly price",
               "$0",
-              "$4 a month ($1 first month)"
+              "$4 a month ($1 first month)",
+              "$8 a month"
             ],
             "status": "working",
             "recordKey": "price-monthly",
@@ -69,7 +70,8 @@
             "cells": [
               "Yearly price",
               "—",
-              "$40 a year ($3.33 a month)"
+              "$40 a year ($3.33 a month)",
+              "$80 a year ($6.67 a month)"
             ],
             "status": "working",
             "recordKey": "price-yearly",
@@ -79,7 +81,8 @@
             "cells": [
               "Devices",
               "1 (this browser)",
-              "3"
+              "3",
+              "10"
             ],
             "status": "working",
             "recordKey": "devices",
@@ -89,7 +92,8 @@
             "cells": [
               "Plan history",
               "Until you clear your browser",
-              "365 days"
+              "365 days",
+              "3650 days"
             ],
             "status": "working",
             "recordKey": "history",
@@ -99,7 +103,8 @@
             "cells": [
               "Premium templates per month",
               "—",
-              "20"
+              "20",
+              "200"
             ],
             "status": "working",
             "recordKey": "templates",
@@ -112,7 +117,7 @@
     {
       "id": "trust",
       "title": "Payments",
-      "body": "Payments are processed by Stripe, a verified payment provider. Refund and cancellation details are in the billing questions below and on the refund policy page."
+      "body": "Payments are processed by Waffo, a verified payment provider. Refund and cancellation details are in the billing questions below and on the refund policy page."
     }
   ],
   "faq": [

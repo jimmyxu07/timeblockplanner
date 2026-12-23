@@ -1,0 +1,469 @@
+"use client";
+
+// The day planner: the site's whole product. Blocks are added by typing one
+// task per line (the primary path), or by clicking and dragging on the hour
+// grid. "Save plan" keeps the plan in this browser's local storage;
+// "Print / Save as PDF" and "Export .ics" hand the plan to the visitor's own
+// tools. Nothing leaves the browser.
+
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { buildPlannerPdf } from "@/lib/pdf";
+import {
+  buildIcs,
+  fmtRange,
+  fmtTime,
+  HOUR_PX,
+  layoutColumns,
+  parseDayBounds,
+  parseTasks,
+  planFileName,
+  type PlannerBlock,
+} from "@/lib/planner";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+export type PlannerLabels = {
+  start: string;
+  end: string;
+  tasks: string;
+  tasksPlaceholder: string;
+  primary: string;
+};
+
+const STORE_KEY = "timeblockplanner.plan.v1";
+const SNAP = 15;
+
+type SavedPlan = { start?: number; end?: number; blocks?: PlannerBlock[]; savedAt?: number };
+
+type DragState =
+  | { kind: "create"; anchor: number }
+  | { kind: "move"; id: string; grabOffset: number; duration: number; moved: boolean };
+
+type Draft = { start: number; end: number };
+
+function download(blob: Blob, name: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function sortBlocks(list: PlannerBlock[]): PlannerBlock[] {
+  return [...list].sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels; t: UiStrings; lang: string }) {
+  const [startText, setStartText] = useState("8");
+  const [endText, setEndText] = useState("17");
+  const [tasksText, setTasksText] = useState("");
+  const [blocks, setBlocks] = useState<PlannerBlock[]>([]);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [status, setStatus] = useState<{ text: string; ok: boolean | null }>({ text: "", ok: null });
+  const [fieldError, setFieldError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [runState, setRunState] = useState<"idle" | "success" | "error">("idle");
+  const [gridBounds, setGridBounds] = useState({ startHour: 8, endHour: 17 });
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const dragRef = useRef<DragState | null>(null);
+  const lanesRef = useRef<HTMLDivElement | null>(null);
+  const tasksRef = useRef<HTMLTextAreaElement | null>(null);
+
+  // The saved plan is loaded once, after mount: the server render is the empty state.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as SavedPlan;
+      if (!saved || !Array.isArray(saved.blocks)) return;
+      const clean = saved.blocks.filter(
+        (b): b is PlannerBlock => typeof b?.start === "number" && typeof b?.end === "number" && b.end > b.start && typeof b?.title === "string",
+      );
+      if (clean.length) setBlocks(sortBlocks(clean));
+      const bounds = parseDayBounds(String(saved.start ?? 8), String(saved.end ?? 17));
+      if (!("error" in bounds)) {
+        setGridBounds(bounds);
+        setStartText(String(bounds.startHour));
+        setEndText(String(bounds.endHour));
+      }
+      if (typeof saved.savedAt === "number") setSavedAt(saved.savedAt);
+    } catch {
+      // Corrupt storage: start fresh.
+    }
+  }, []);
+
+  // The grid follows the day bounds as long as they are readable.
+  useEffect(() => {
+    const bounds = parseDayBounds(startText, endText);
+    if (!("error" in bounds)) setGridBounds(bounds);
+  }, [startText, endText]);
+
+  const tasksReady = tasksText.trim().length > 0;
+  const hasBlocks = blocks.length > 0;
+  const dayStart = gridBounds.startHour * 60;
+  const dayEnd = gridBounds.endHour * 60;
+  const laneCount = Math.max(1, gridBounds.endHour - gridBounds.startHour);
+  const laid = useMemo(() => layoutColumns(blocks), [blocks]);
+
+  const frameState = runState === "error" ? "error" : hasBlocks ? "success" : "idle";
+
+  function minutesFromEvent(event: ReactPointerEvent<HTMLDivElement>, snap: number): number {
+    const lanes = lanesRef.current;
+    if (!lanes) return dayStart;
+    const rect = lanes.getBoundingClientRect();
+    const y = event.clientY - rect.top;
+    const raw = dayStart + (y / HOUR_PX) * 60;
+    const clamped = Math.max(dayStart, Math.min(dayEnd, raw));
+    return Math.round(clamped / snap) * snap;
+  }
+
+  function addBlock(title: string, start: number, end: number): void {
+    setBlocks((prev) => {
+      const same = prev.some((b) => b.title === title && b.start === start && b.end === end);
+      if (same) return prev;
+      return sortBlocks([...prev, { id: `b${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`, title, start, end }]);
+    });
+  }
+
+  /* ----- the typed path (primary) ----- */
+
+  const onAdd = () => {
+    if (!tasksReady) {
+      tasksRef.current?.focus();
+      return;
+    }
+    const bounds = parseDayBounds(startText, endText);
+    if ("error" in bounds) {
+      const missing = bounds.error === "missing";
+      setFieldError(missing ? t.rangeMissing : t.rangeInvalid);
+      setErrorCode(missing ? "missing_range" : "invalid_range");
+      setRunState("error");
+      return;
+    }
+    setFieldError(null);
+    setErrorCode(null);
+    const parsed = parseTasks(tasksText, bounds.startHour, bounds.endHour, blocks);
+    if (parsed.blocks.length) {
+      setBlocks((prev) => sortBlocks([...prev, ...parsed.blocks]));
+    }
+    if (parsed.bad.length) {
+      const first = parsed.bad[0];
+      const message = parsed.bad.length === 1 && first
+        ? formatMessage(t.parseWarn, { count: 1, line: first.length > 60 ? `${first.slice(0, 60)}…` : first })
+        : formatMessage(t.parseWarnMany, { count: parsed.bad.length });
+      setStatus({ text: message, ok: false });
+      setRunState("success");
+    } else {
+      setRunState("success");
+      if (parsed.blocks.length) setStatus({ text: "", ok: null });
+    }
+  };
+
+  /* ----- grid editing: click and drag ----- */
+
+  const onLanesPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragRef.current) return;
+    if ((event.target as HTMLElement).closest(".planner-block")) return;
+    const anchor = minutesFromEvent(event, SNAP);
+    const end = Math.min(anchor + 60, dayEnd);
+    if (end <= anchor) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = { kind: "create", anchor };
+    setDraft({ start: anchor, end });
+  };
+
+  const onBlockPointerDown = (event: ReactPointerEvent<HTMLDivElement>, block: PlannerBlock) => {
+    if (editingId === block.id) return;
+    if ((event.target as HTMLElement).closest("button, input")) return;
+    event.stopPropagation();
+    const grab = minutesFromEvent(event, 1);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = { kind: "move", id: block.id, grabOffset: grab - block.start, duration: block.end - block.start, moved: false };
+    setDragId(block.id);
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    if (drag.kind === "create") {
+      const cur = minutesFromEvent(event, SNAP);
+      const start = Math.max(dayStart, Math.min(drag.anchor, cur));
+      const end = Math.min(dayEnd, Math.max(drag.anchor + 60, cur));
+      if (end > start) setDraft({ start, end });
+      return;
+    }
+    drag.moved = true;
+    const raw = minutesFromEvent(event, SNAP) - drag.grabOffset;
+    const start = Math.max(dayStart, Math.min(dayEnd - drag.duration, Math.round(raw / SNAP) * SNAP));
+    setDraft({ start, end: start + drag.duration });
+  };
+
+  const onPointerUp = () => {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (!drag) {
+      setDraft(null);
+      setDragId(null);
+      return;
+    }
+    if (drag.kind === "create") {
+      if (draft && draft.end - draft.start >= SNAP) addBlock(t.blockNew, draft.start, draft.end);
+    } else if (drag.moved && draft) {
+      setBlocks((prev) => sortBlocks(prev.map((b) => (b.id === drag.id ? { ...b, start: draft.start, end: draft.end } : b))));
+    } else {
+      setEditingId(drag.id);
+    }
+    setDraft(null);
+    setDragId(null);
+  };
+
+  const onPointerCancel = () => {
+    dragRef.current = null;
+    setDraft(null);
+    setDragId(null);
+  };
+
+  const removeBlock = (id: string) => {
+    setBlocks((prev) => prev.filter((b) => b.id !== id));
+    if (editingId === id) setEditingId(null);
+  };
+
+  const renameBlock = (id: string, title: string) => {
+    const clean = title.trim() || t.blockNew;
+    setBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, title: clean } : b)));
+    setEditingId(null);
+  };
+
+  /* ----- save, print, export ----- */
+
+  const onSave = () => {
+    if (!hasBlocks) return;
+    const at = Date.now();
+    try {
+      window.localStorage.setItem(
+        STORE_KEY,
+        JSON.stringify({ start: gridBounds.startHour, end: gridBounds.endHour, blocks, savedAt: at }),
+      );
+      setSavedAt(at);
+      setStatus({ text: t.savedStatus, ok: true });
+    } catch {
+      setStatus({ text: t.saveFail, ok: false });
+    }
+  };
+
+  const onPdf = () => {
+    if (!hasBlocks) return;
+    try {
+      const now = new Date();
+      const dateLabel = now.toLocaleDateString(lang, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      const bytes = buildPlannerPdf({
+        heading: "Time block plan",
+        sub: `${dateLabel}, ${fmtTime(dayStart)}-${fmtTime(dayEnd)}`,
+        startHour: gridBounds.startHour,
+        endHour: gridBounds.endHour,
+        blocks,
+      });
+      download(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }), planFileName(now, "pdf"));
+    } catch {
+      setStatus({ text: t.pdfFail, ok: false });
+    }
+  };
+
+  const onIcs = () => {
+    if (!hasBlocks) return;
+    try {
+      const ics = buildIcs(blocks, new Date());
+      download(new Blob([ics], { type: "text/calendar;charset=utf-8" }), planFileName(new Date(), "ics"));
+    } catch {
+      setStatus({ text: t.icsFail, ok: false });
+    }
+  };
+
+  /* ----- render ----- */
+
+  const railStyle = { "--rail-height": `${laneCount * HOUR_PX}px` } as CSSProperties;
+  const railHours: number[] = [];
+  for (let h = gridBounds.startHour; h <= gridBounds.endHour; h += 1) railHours.push(h);
+  const lanes: number[] = [];
+  for (let i = 0; i < laneCount; i += 1) lanes.push(i);
+
+  const savedLabel = savedAt
+    ? `${t.savedStatus} · ${new Date(savedAt).toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit" })}`
+    : "";
+
+  return (
+    <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState} error={errorCode ?? undefined} className="planner-frame">
+      <div className="planner-pane planner-pane-grid">
+        <div className="planner-grid">
+          <div className="planner-rail" aria-hidden="true" style={railStyle}>
+            {railHours.map((h, index) => (
+              <span key={h} style={{ top: `${index * HOUR_PX}px` }}>
+                {h}:00
+              </span>
+            ))}
+          </div>
+          <div
+            ref={lanesRef}
+            className="planner-lanes"
+            style={{ height: `${laneCount * HOUR_PX}px` }}
+            onPointerDown={onLanesPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerCancel}
+          >
+            {lanes.map((i) => (
+              <div key={i} className="planner-lane" />
+            ))}
+            {laid.map(({ block, col, cols }) => {
+              const editing = editingId === block.id;
+              const top = ((block.start - dayStart) / 60) * HOUR_PX;
+              const height = Math.max(18, ((block.end - block.start) / 60) * HOUR_PX);
+              const left = `calc(10px + (${col} * (100% - 24px)) / ${cols})`;
+              const width = `calc((100% - 24px) / ${cols} - ${cols > 1 ? 8 : 0}px)`;
+              return (
+                <div
+                  key={block.id}
+                  className={`planner-block${dragId === block.id ? " dragging" : ""}`}
+                  style={{ top: `${top}px`, height: `${height}px`, left, width }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={formatMessage(t.blockAria, { title: block.title, range: fmtRange(block) })}
+                  onPointerDown={(event) => onBlockPointerDown(event, block)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setEditingId(block.id);
+                    } else if (event.key === "Delete" || event.key === "Backspace") {
+                      event.preventDefault();
+                      removeBlock(block.id);
+                    }
+                  }}
+                >
+                  {editing ? (
+                    <input
+                      aria-label={t.blockInputAria}
+                      defaultValue={block.title}
+                      autoFocus
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") renameBlock(block.id, event.currentTarget.value);
+                        if (event.key === "Escape") setEditingId(null);
+                      }}
+                      onBlur={(event) => renameBlock(block.id, event.currentTarget.value)}
+                    />
+                  ) : (
+                    <span className="planner-block-title">{block.title}</span>
+                  )}
+                  {height >= 30 ? <small>{fmtRange(block)}</small> : null}
+                  <button
+                    type="button"
+                    className="planner-block-del"
+                    aria-label={`${t.blockDelete}: ${block.title}`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      removeBlock(block.id);
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+              );
+            })}
+            {draft ? (
+              <div
+                className="planner-block-draft"
+                style={{
+                  top: `${((draft.start - dayStart) / 60) * HOUR_PX}px`,
+                  height: `${Math.max(10, ((draft.end - draft.start) / 60) * HOUR_PX)}px`,
+                }}
+              />
+            ) : null}
+            {!hasBlocks ? (
+              <div className="planner-empty">
+                <strong>{t.plannerEmptyTitle}</strong>
+                <span>{t.plannerEmptyDrag}</span>
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <div className="planner-actions">
+          <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onSave}>
+            {t.savePlan}
+          </button>
+          <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onPdf}>
+            {t.printPdf}
+          </button>
+          <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onIcs}>
+            {t.exportIcs}
+          </button>
+          {status.text ? (
+            <p className="planner-status" role="status" aria-live="polite" data-ok={status.ok === null ? undefined : String(status.ok)}>
+              {status.text}
+            </p>
+          ) : savedLabel ? (
+            <p className="planner-status" role="status">
+              {savedLabel}
+            </p>
+          ) : null}
+        </div>
+      </div>
+      <div className="planner-pane planner-pane-fields planner-fields">
+        <Fields columns={2}>
+          <Field label={labels.start} htmlFor="tbp-start">
+            <input
+              id="tbp-start"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={23}
+              step={1}
+              value={startText}
+              aria-invalid={errorCode === "invalid_range" || errorCode === "missing_range" ? true : undefined}
+              onChange={(event) => setStartText(event.target.value.replace(/[^\d]/g, ""))}
+            />
+          </Field>
+          <Field label={labels.end} htmlFor="tbp-end">
+            <input
+              id="tbp-end"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={24}
+              step={1}
+              value={endText}
+              aria-invalid={errorCode === "invalid_range" || errorCode === "missing_range" ? true : undefined}
+              onChange={(event) => setEndText(event.target.value.replace(/[^\d]/g, ""))}
+            />
+          </Field>
+        </Fields>
+        <Field label={labels.tasks} htmlFor="tbp-tasks">
+          <textarea
+            id="tbp-tasks"
+            ref={tasksRef}
+            rows={5}
+            placeholder={labels.tasksPlaceholder}
+            value={tasksText}
+            onChange={(event) => setTasksText(event.target.value)}
+          />
+        </Field>
+        {fieldError ? (
+          <p id="tbp-field-error" className="planner-field-error" role="alert">
+            {fieldError}
+          </p>
+        ) : null}
+        <PrimaryAction
+          aria-disabled={!tasksReady}
+          hint={tasksReady ? undefined : t.addTasksHint}
+          onClick={onAdd}
+        >
+          {labels.primary}
+        </PrimaryAction>
+      </div>
+    </ToolFrame>
+  );
+}

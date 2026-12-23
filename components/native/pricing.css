@@ -1,0 +1,334 @@
+/* The pricing page: the plans under a monthly/annual toggle, one comparison
+   table, short billing notes after. Structure comes from surfaces, tone steps
+   and spacing — no drawn dividers. The one solid accent stays on the action a
+   visitor can take today (the free planner); paid plans are not purchasable
+   yet, so their slot is a quiet state, not a dead button. */
+
+.pricing {
+  max-width: 72rem;
+  /* main is the frame's grid: without this the item's automatic minimum size
+     grows to the compare table's min-content and the page overflows phones. */
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem 4.5rem;
+}
+
+.pricing-opening {
+  max-width: 62ch;
+}
+
+.pricing-opening h1 {
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.pricing-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.pricing-hero-cta {
+  margin: 1.5rem 0 0;
+}
+
+.pricing-hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.12s ease-out;
+}
+.pricing-hero-link:hover {
+  background: var(--accent-deep);
+}
+.pricing-hero-link:active {
+  background: var(--accent-press);
+}
+
+/* ---------- the plans ---------- */
+
+.pricing-plans {
+  margin-top: 2.75rem;
+}
+.pricing-plans h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  margin: 0 0 0.9rem;
+}
+
+.plan-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+}
+.plan-toggle button {
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 10px 24px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+.plan-toggle button:hover {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.plan-toggle button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.plan-cards {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 1.5rem 1.4rem 1.4rem;
+}
+.plan-card-recommended {
+  border-color: var(--accent);
+}
+
+.plan-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+  transform: translateY(-2px);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.plan-name {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0.8rem 0 0;
+}
+.plan-figure {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+}
+.plan-unit {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.plan-terms {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  min-height: 3.6em;
+  text-wrap: pretty;
+}
+
+.plan-features {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.plan-features li {
+  position: relative;
+  padding-left: 1.45rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.plan-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.plan-action {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.plan-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.12s ease-out;
+}
+.plan-cta:hover {
+  background: var(--accent-deep);
+}
+.plan-cta:active {
+  background: var(--accent-press);
+}
+.plan-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* ---------- notes and the comparison table ---------- */
+
+.pricing-note {
+  margin-top: 2.75rem;
+  max-width: 62ch;
+}
+.pricing-note h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  margin: 0 0 0.9rem;
+}
+
+.pricing-note-body {
+  max-width: 62ch;
+}
+.pricing-note-body p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+.pricing-note-body p:last-child {
+  margin-bottom: 0;
+}
+.pricing-note-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pricing-note-body a:hover {
+  color: var(--accent-ink);
+}
+
+.pricing-compare {
+  margin-top: 2.75rem;
+}
+.pricing-compare h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  margin: 0 0 0.9rem;
+}
+
+.pricing-table-figure {
+  margin: 1.5rem 0 0;
+}
+.pricing-compare .ss-scroll {
+  /* The compare table's min-content would otherwise become the page's
+     min-content (the frame item is shrink-to-fit) and overflow phones. */
+  contain: inline-size;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.pricing-table caption {
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 16px 4px;
+  color: var(--text);
+}
+.pricing-table th,
+.pricing-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+.pricing-table thead th {
+  background: var(--accent-soft);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.pricing-table tbody th {
+  font-weight: 600;
+  color: var(--text);
+  width: 30%;
+}
+.pricing-table tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+.pricing-table tbody td {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .plan-cards {
+    grid-template-columns: 1fr;
+  }
+  .plan-toggle {
+    display: flex;
+  }
+  .plan-toggle button {
+    flex: 1;
+  }
+  .plan-terms {
+    min-height: 0;
+  }
+  .pricing-table tbody th {
+    width: auto;
+  }
+}

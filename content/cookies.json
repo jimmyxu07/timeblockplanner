@@ -1,28 +1,25 @@
 {
   "title": "Cookie Policy — Timeblockplanner",
-  "description": "The cookies and browser storage Timeblockplanner uses, why, and how to clear them.",
+  "description": "Cookie Policy for Timeblockplanner: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "A short list of what this site stores in your browser, and how to remove it.",
+  "heroText": "This page states the cookie policy for Timeblockplanner. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What we store",
-      "body": "The free planner keeps your time blocks and settings in local storage, not in cookies, so they survive page reloads but never leave your device. If you sign in for a paid plan, the site sets one essential cookie that keeps you signed in; it has no advertising or analytics trackers."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "clearing",
-      "title": "Clearing storage",
-      "body": "Clearing site data in your browser settings removes the stored plans and the sign-in cookie. Export plans you want to keep first. Questions go through the form on the [contact page](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Timeblockplanner"
-    }
+    "dateModified": "2026-12-23"
   }
 }

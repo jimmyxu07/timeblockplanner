@@ -21,10 +21,17 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7cfd656b-5f3-timeblockplanne.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7cfd656b-5f3"
+WAFFO_STORE_ID = "STO_5pULHf7aVuG9WFsVlU1UtJ"
 
 [env.preview]
 name = "timeblockplanner-preview"
 workers_dev = true
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "timeblockplanner-preview"
+database_id = "35737983-0d8d-4503-95c6-41b04cb27d95"
 
 [env.preview.assets]
 directory = "dist"
@@ -41,10 +48,17 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7cfd656b-5f3-timeblockplanne.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_7cfd656b-5f3"
+WAFFO_STORE_ID = "STO_5pULHf7aVuG9WFsVlU1UtJ"
 
 [env.production]
 name = "timeblockplanner"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "timeblockplanner-production"
+database_id = "73223074-c2f0-4434-b181-b135a2247af4"
 
 [env.production.assets]
 directory = "dist"
@@ -61,3 +75,5 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7cfd656b-5f3-timeblockplanne.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7cfd656b-5f3"
+WAFFO_STORE_ID = "STO_5pULHf7aVuG9WFsVlU1UtJ"

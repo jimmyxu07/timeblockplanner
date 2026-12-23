@@ -1,45 +1,610 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* Timeblockplanner's look. Palette, fonts, radius and motion come from the
+   approved comp: a sage ground, deep green ink, amber as the second voice,
+   Gantari for headings and Atkinson Hyperlegible for reading. The geometry is
+   the platform's (app/frame.css, imported first). The day grid's row lines are
+   the only hairlines on the site — header, footer and sections are separated
+   by surface bands, spacing and tone steps, never by drawn lines. */
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  --background: #e9ece6;
+  --surface: #f9faf7;
+  --surface-alt: #f1f4ed;
+  --card: #ffffff;
+  --text: #1e2a24;
+  --text-muted: #516157;
+  --line: #d7ddd3;
+  --input-border: #6f7f72;
+
+  --accent: #17594a;
+  --accent-deep: #114538;
+  --accent-press: #0d362b;
+  --accent-ink: #114538;
+  --on-accent: #f2f5ef;
+  --accent-soft: #e7ede4;
+  --accent-line: #9db0a4;
+
+  --secondary: #b26206;
+  --secondary-ink: #8a4a05;
+  --on-secondary: #fff8ee;
+  --secondary-soft: #f6ead7;
+  --secondary-line: #dcbd92;
+
+  --ok: #1f6b47;
+  --ok-ink: #17563a;
+  --ok-soft: #e4efe7;
+  --ok-line: #bcd4c3;
+  --warn: #b26206;
+  --warn-ink: #8a4a05;
+  --warn-soft: #f6ead7;
+  --warn-line: #dcbd92;
+  --bad: #a5382b;
+  --bad-ink: #8c2d22;
+  --bad-soft: #f7e6e2;
+  --bad-line: #e2bfb6;
+
+  --radius: 14px;
+  --radius-control: 8px;
+
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --space-2xl: 72px;
+  --space-3xl: 112px;
+  --space-xs-s: 14px;
+  --space-s-m: 20px;
+  --space-m-l: 28px;
+  --space-l-xl: 40px;
+  --space-xl-2xl: 60px;
+  --space-s-l: 24px;
+
+  --ss-related: 10px;
+  --ss-group: 24px;
+  --ss-section: clamp(44px, 7vw, 72px);
+  --ss-gutter: 24px;
+
+  --step--1: 0.875rem;
+  --step-0: 1.03rem;
+  --step-1: 1.16rem;
+  --step-2: 1.4rem;
+  --step-3: 1.75rem;
+  --step-4: 2.25rem;
+  --step-5: 2.85rem;
+
+  --ss-measure: 68ch;
+  --ss-feature: 1160px;
+
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Gantari", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .ss-brand {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* ---------- shared chrome ---------- */
+
+.ss-skip {
+  position: fixed;
+  left: 16px;
+  top: -56px;
+  z-index: 60;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+  transition: top 0.15s ease-out;
+}
+.ss-skip:focus {
+  top: 0;
+}
+
+.ss-header {
+  background: var(--surface);
+}
+/* The kit lays the header row out (frame.css: a grid item in the feature
+   column, flex nowrap, the ss-nav container) — the surface colour above is
+   the only header chrome rule of ours. */
+.ss-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 19px;
+  text-decoration: none;
+  color: var(--text);
+}
+.ss-brand svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+.ss-header-nav a {
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  transition: background-color 0.12s ease-out;
+}
+.ss-header-nav a:hover {
+  background: var(--accent-soft);
+}
+.ss-header-nav a[aria-current="page"] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.ss-footer {
+  background: var(--surface);
+}
+.ss-footer-columns {
+  max-width: var(--ss-feature);
+  margin: 0 auto;
+  padding: var(--space-l) var(--ss-gutter) var(--space-s);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-m) var(--space-m);
+}
+.ss-footer-group h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--space-2xs);
+}
+.ss-footer-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ss-footer-group li {
+  margin: 0 0 var(--space-3xs);
+}
+.ss-footer-group a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  padding: 5px 0;
+  display: inline-block;
+}
+.ss-footer-group a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+.ss-footer-small {
+  max-width: var(--ss-feature);
+  margin: 0 auto;
+  padding: 0 var(--ss-gutter) var(--space-l);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .ss-footer-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- the day planner tool ---------- */
+
+.planner-frame {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+}
+.planner-pane {
+  padding: 20px;
+  min-width: 0;
+}
+.planner-pane-grid {
+  background: var(--surface);
+}
+.planner-pane-fields {
+  background: var(--card);
+}
+@media (max-width: 900px) {
+  .planner-frame {
+    grid-template-columns: 1fr;
+  }
+}
+
+.planner-grid {
+  display: flex;
+  border-radius: 10px;
+  position: relative;
+}
+.planner-rail {
+  width: 62px;
+  flex: none;
+  background: var(--accent);
+  border-radius: 10px 0 0 10px;
+  color: var(--on-accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  position: relative;
+  height: var(--rail-height, 440px);
+}
+.planner-rail span {
+  position: absolute;
+  right: 9px;
+  transform: translateY(7px);
+  line-height: 1.2;
+}
+.planner-rail span:last-child {
+  transform: translateY(-100%);
+  padding-bottom: 7px;
+}
+.planner-lanes {
+  flex: 1;
+  background: var(--card);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  position: relative;
+  user-select: none;
+  touch-action: none;
+}
+.planner-lane {
+  height: 44px;
+  border-top: 1px solid var(--line);
+}
+.planner-lane:first-child {
+  border-top: none;
+}
+@media (hover: hover) {
+  .planner-lane:hover {
+    background: #eef2ea;
+  }
+}
+
+.planner-block {
+  position: absolute;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  animation: block-in 160ms ease-out;
+}
+.planner-block small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+.planner-block.dragging {
+  cursor: grabbing;
+  opacity: 0.92;
+  z-index: 3;
+  box-shadow: 0 2px 12px rgba(17, 69, 56, 0.35);
+}
+.planner-block input {
+  font: inherit;
+  font-size: 13px;
+  color: var(--on-accent);
+  background: rgba(17, 69, 56, 0.35);
+  border: 1px solid rgba(242, 245, 239, 0.6);
+  border-radius: 4px;
+  padding: 2px 6px;
+  width: 100%;
+  min-width: 0;
+}
+.planner-block-del {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 5px;
+  background: rgba(17, 69, 56, 0.35);
+  color: var(--on-accent);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+.planner-block:hover .planner-block-del,
+.planner-block:focus-within .planner-block-del {
+  opacity: 1;
+}
+@keyframes block-in {
+  from {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.planner-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-size: 15px;
+  text-align: center;
+  padding: 0 18px;
+  pointer-events: none;
+}
+.planner-empty strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.planner-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.planner-actions .ss-secondary {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.planner-status {
+  width: 100%;
+  min-height: 1.3em;
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.planner-status[data-ok="true"] {
+  color: var(--ok-ink);
+  font-weight: 700;
+}
+.planner-status[data-ok="false"] {
+  color: var(--bad-ink);
+  font-weight: 700;
+}
+
+.planner-fields .ss-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.planner-fields .ss-field + .ss-field,
+.planner-fields .ss-fields + .ss-field {
+  margin-top: 14px;
+}
+.planner-fields .ss-field-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.planner-fields input[type="number"],
+.planner-fields textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  padding: 11px 12px;
+  min-height: 44px;
+  background: #fff;
+  transition: border-color 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+.planner-fields textarea {
+  min-height: 118px;
+  resize: vertical;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.planner-fields input:hover,
+.planner-fields textarea:hover {
+  border-color: var(--accent);
+}
+.planner-fields input:focus-visible,
+.planner-fields textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(23, 89, 74, 0.25);
+}
+.planner-fields input[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.planner-field-error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bad-ink);
+  background: var(--bad-soft);
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+}
+
+.ss-hint {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+}
+
+/* ---------- page sections ---------- */
+
+.section-body {
+  max-width: 46rem;
+}
+.section-body p {
+  margin: 0 0 0.9em;
+}
+.example-day {
+  margin: 24px 0 0;
+}
+.example-day figcaption {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.table-checked {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.ss-closing-action {
+  max-width: 46rem;
+  font-size: 1.1rem;
+}
+.ss-closing-action a {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.ss-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  min-height: 48px;
+  padding: 0 20px;
+  width: 100%;
+  margin-top: 14px;
+  transition: background-color 0.12s ease-out;
+}
+.ss-primary:hover {
+  background: var(--accent-deep);
+}
+.ss-primary:active {
+  background: var(--accent-press);
+}
+.ss-primary[aria-disabled="true"],
+.ss-primary:disabled {
+  opacity: 0.45;
+}
+.ss-secondary {
+  background: var(--card);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 16px;
+  transition: background-color 0.12s ease-out;
+}
+.ss-secondary:hover {
+  background: var(--accent-soft);
+}
+.ss-secondary:active {
+  background: #dfe8e0;
+}
+.ss-secondary[aria-disabled="true"],
+.ss-secondary:disabled {
+  opacity: 0.45;
+}
+.planner-actions .ss-secondary[aria-disabled="true"]:hover {
+  background: var(--card);
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  .ss-header,
+  .ss-footer,
+  .ss-skip,
+  .ss-hero-intro,
+  .planner-actions,
+  .planner-pane-fields {
+    display: none !important;
+  }
+  .ss-hero {
+    padding: 0 !important;
+  }
+  .planner-frame {
+    border: none;
+    background: #fff;
+    display: block;
+  }
+  .planner-pane {
+    padding: 0;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+/* The kit draws the open header menus (drop + drawer) as floating sheets with
+   a blur shadow; this design keeps depth to borders, so they float on their
+   border and surface fill alone. */
+.ss-header .ss-header-drop,
+.ss-header .ss-header-drawer {
+  box-shadow: none;
 }
