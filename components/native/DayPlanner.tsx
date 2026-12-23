@@ -178,12 +178,19 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
   };
 
   const onAdd = () => {
+    const bounds = parseDayBounds(startText, endText);
+    if ("error" in bounds) {
+      // A genuinely invalid day range is the error terminal state, empty
+      // tasks field or not.
+      applyTasks(false);
+      return;
+    }
     if (!tasksReady) {
-      // The press is a run that fails validation: report it as an error terminal state,
-      // not only a focus change.
-      setFieldError(t.addTasksHint);
-      setErrorCode("no_tasks");
-      setRunState("error");
+      // An empty tasks field is the tool's own default input, so its first
+      // press is a gentle hint, never an error state.
+      setFieldError(null);
+      setErrorCode(null);
+      setStatus({ text: t.addTasksHint, ok: null });
       tasksRef.current?.focus();
       return;
     }
@@ -193,6 +200,8 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
   /* Typed tasks render live: the plan appears as the visitor types, without a press. */
   useEffect(() => {
     if (!tasksReady) return;
+    // The typed path replaces the empty-field hint as soon as there is input.
+    setStatus((prev) => (prev.ok === null && prev.text ? { text: "", ok: null } : prev));
     applyTasks(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tasksText, startText, endText]);
