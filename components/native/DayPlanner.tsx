@@ -322,7 +322,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
   return (
     <div data-capability="day-planner" data-operation="day-planner">
       <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState} error={errorCode ?? undefined} className="planner-frame">
-      <div className="planner-pane planner-pane-grid">
+      <div className="planner-pane planner-pane-grid" data-tool-output>
         <div className="planner-grid">
           <div className="planner-rail" aria-hidden="true" style={railStyle}>
             {railHours.map((h, index) => (
@@ -483,6 +483,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
           </p>
         ) : null}
         <PrimaryAction
+          data-jtbd-action="add-tasks"
           aria-disabled={!tasksReady}
           hint={tasksReady ? undefined : t.addTasksHint}
           onClick={onAdd}
