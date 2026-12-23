@@ -4,6 +4,7 @@ import { inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import ContactForm from "./ContactForm";
 import { prose } from "./prose";
@@ -17,7 +18,7 @@ export default function ContactPage({ route, content, config }: { route: Route; 
   const rest = sections.filter((section) => section.id !== "what-to-write-about" && section.id !== "what-we-cannot-help-with");
   return (
     <>
-      <SiteHeader active={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <article className="contact">
           <header className="contact-opening">

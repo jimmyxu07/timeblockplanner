@@ -2,25 +2,45 @@
 // Every page renders <SiteHeader /> then its own content, then <SiteFooter />.
 // Words the chrome writes come from lib/ui-strings; the links, groups, brand
 // and note come from lib/site-config (the one config the whole site reads).
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
-import { siteConfig } from "@/lib/site-config";
+import { normalizeRoutePath, siteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 /**
  * The header band: the skip link first, then the brand, the nav links with
  * aria-current on the page's own link, and the kit's drawer for a narrow
- * screen. `active` is the route path the page was rendered for ("/pricing/").
+ * screen. The page's own route comes from usePathname; a page that renders
+ * ahead of the router may pass `currentPath` to override it.
  */
-export function SiteHeader({ active = "" }: { active?: string }) {
-  const t = uiStringsFor(siteConfig.language);
-  const nav = siteConfig.nav ?? [];
+export function SiteHeader({
+  config = siteConfig,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const t = uiStringsFor(config.language);
+  const nav = config.nav ?? [];
+  const pathname = usePathname();
+  const active = normalizeRoutePath(currentPath ?? pathname ?? "");
+  const logo = config.brandLogo
+    ? <img src={config.brandLogo} alt="" className="brand-logo" width={32} height={32} />
+    : undefined;
   return (
     <>
       <a className="ss-skip" href="#main">{t.skipToContent}</a>
       <Header
-        brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ?? undefined} />}
+        brand={<Brand name={config.brandName} logo={logo} />}
         links={nav.map((item) => (
-          <a key={item.href} href={item.href} aria-current={item.href === active ? "page" : undefined}>
+          <a
+            key={item.href}
+            href={item.href}
+            aria-current={normalizeRoutePath(item.href) === active ? "page" : undefined}
+          >
             {item.label}
           </a>
         ))}

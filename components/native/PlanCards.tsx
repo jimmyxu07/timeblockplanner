@@ -3,10 +3,11 @@
 // The plans block on the pricing page: one monthly/annual toggle over the
 // pricing contract's ladder — three cards per period, Free shared — with the
 // recommended tier marked. Paid checkout stays a quiet "coming soon" state
-// until /api/pay/status reports the owner's payment keys bound; then the same
-// slot becomes that tier's checkout link. Words the component itself writes
-// come from lib/ui-strings; the numbers are the pricing contract's.
-import { useEffect, useState } from "react";
+// until sign-in and payment work. Free first (memory, owner-accounts.md): no
+// buy control renders at all while the site launches free; a paid plan shows
+// its quiet "coming soon" state. Words the component itself writes come from
+// lib/ui-strings; the numbers are the pricing contract's.
+import { useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Period = "month" | "year";
@@ -31,29 +32,6 @@ export default function PlanCards({
   freeCta: { label: string; href: string };
 }) {
   const [period, setPeriod] = useState<Period>("month");
-  // owner-accounts.md, payments: where buying needs sign-in and none works
-  // yet, a paid plan's buy control renders from the same readiness (GET
-  // /api/auth/config): while sign_in_ready is false the plan shows as coming
-  // soon, with no buy control. Both reads must agree before a checkout link
-  // appears — pay keys bound AND sign-in ready.
-  const [canBuy, setCanBuy] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    Promise.all([
-      fetch("/api/pay/status", { headers: { accept: "application/json" }, cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null),
-      fetch("/api/auth/config", { headers: { accept: "application/json" }, cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null),
-    ]).then(([pay, auth]: [{ keysBound?: boolean } | null, { sign_in_ready?: boolean } | null]) => {
-      if (alive) setCanBuy(pay?.keysBound === true && auth?.sign_in_ready === true);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
 
   const plusFeatures = ["3 devices", "365 days of plan history", "20 premium templates per month"];
   const proFeatures = ["10 devices", "3650 days of plan history", "200 premium templates per month"];
@@ -139,21 +117,9 @@ export default function PlanCards({
             </ul>
             <div className="plan-action">
               {plan.plan ? (
-                canBuy ? (
-                  <a
-                    className="plan-cta"
-                    href={`/api/pay/checkout?plan=${plan.plan}`}
-                    data-shipsite-checkout
-                    data-product={plan.plan}
-                    data-shipsite-cta
-                    data-shipsite-moment="page"
-                    data-shipsite-offer={plan.plan}
-                  >
-                    {plan.cta}
-                  </a>
-                ) : (
-                  <span className="plan-soon">{t.pricingComingSoon}</span>
-                )
+                // Free first: nothing to buy today, so a paid tier keeps its
+                // quiet coming-soon state and no checkout control renders.
+                <span className="plan-soon">{t.pricingComingSoon}</span>
               ) : (
                 <a className="plan-cta" href={freeCta.href}>
                   {freeCta.label}

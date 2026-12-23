@@ -5,6 +5,7 @@ import { Faq, HeroTool, inline, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { PageContent, PageSection, PageTable } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import DayPlanner from "./DayPlanner";
 import { prose } from "./prose";
@@ -17,7 +18,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
   const before = sections.filter((section) => section.id !== "closing");
   return (
     <>
-      <SiteHeader active={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
           <DayPlanner

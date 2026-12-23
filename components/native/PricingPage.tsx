@@ -8,6 +8,7 @@ import { Faq, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, PageTable } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import PlanCards from "./PlanCards";
 import { prose } from "./prose";
@@ -21,7 +22,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
 
   return (
     <>
-      <SiteHeader active={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="pricing">
           <header className="pricing-opening">
