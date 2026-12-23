@@ -330,7 +330,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
     : "";
 
   return (
-    <div data-capability="day-planner" data-operation="day-planner">
+    <div data-capability="day-planner" data-operation="day-planner" data-state={frameState}>
       <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState as ToolFrameProps["state"]} error={errorCode ?? undefined} className="planner-frame">
       <div className="planner-pane planner-pane-grid" data-tool-output>
         <div className="planner-grid">

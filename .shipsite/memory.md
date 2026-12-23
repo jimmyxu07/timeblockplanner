@@ -20,5 +20,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-23 · DayPlanner tool-sample lines: QA's tool-sample probe reads the surface element (.capability[data-capability][data-operation]) OWN data-state — put data-state={frameState} on that wrapper div (keep ToolFrame's state prop  — why: qa_findings showed all three day-planner samples observed "working" although a sealed-build Playwright repro showed real success/error states — the probe never sees ToolFrame's data-state, so it returns false forever; invalid-range also failed because its erro (from run_82b85483-c87)
 - 2026-12-23 · 全站唯一允许的细线是小时轨网格的行线（真实表格）；页眉页脚用 surface 色带分隔，区块之间用间距或色阶。 — why: 首页渲染被 design-tell:hairline 拦截 12 条细线。 (from run_bce4dd11-59f-design)
 - 2026-12-23 · 工具空态下导出/保存按钮必须 aria-disabled="true" 并降对比（opacity .45、保持形状与颜色），网格出现第一个块后才启用。 — why: 首页渲染时 tool-states:empty-state 拦截：空态导出按钮像已有结果一样可用。 (from run_bce4dd11-59f-design)
