@@ -32,7 +32,7 @@ const primary = {
   skipToContent: "Skip to content",
   menuLabel: "Menu",
   faqTitle: "Frequently asked questions",
-  rangeInvalid: "Day end must come after day start. Set the end hour later than the start.",
+  rangeInvalid: "Day end must come after day start. Set the end hour later than the start, then press Add tasks again.",
   rangeMissing: "Set both the start and the end of your day.",
   savedStatus: "Plan saved in this browser",
   icsFail: "The .ics file could not be created. Try again.",
