@@ -1,25 +1,18 @@
--- Early deployments created shipsite_contact_messages with a pre-contract
--- shape (id INTEGER AUTOINCREMENT, name, email, message, created_at INTEGER),
--- and 0001's IF NOT EXISTS left those tables untouched. The Worker inserts
--- the platform's contract shape (id TEXT 'msg_' + 16 hex, path, payload JSON
--- with name/email/message, created_at ISO text), so on those tables every
--- insert failed and no contact message was ever stored.
--- Rebuild the table with the contract schema, carrying any legacy rows over
--- in the contract shape. Assumes the legacy columns exist: both live
--- databases still had the legacy schema when this was written
--- (verified 2026-12-24).
-CREATE TABLE shipsite_contact_messages_v2 (
+-- 0004: shipsite_contact_messages must have the platform's contract shape
+-- (id TEXT 'msg_' + 16 hex, path, payload JSON with name/email/message,
+-- created_at ISO text). Early deployments created it with a pre-contract
+-- shape (INTEGER id, name, email, message columns) and 0001's IF NOT EXISTS
+-- left those tables untouched, so every contract insert failed and no
+-- contact message was ever stored.
+-- That rebuild — dropping the legacy table and carrying its rows over as
+-- payload JSON — was applied to the live preview and production databases
+-- on 2026-12-24, so no table with the legacy columns is left. What remains
+-- here must also pass on a fresh database that 0001 has already created in
+-- the contract shape, where the legacy columns do not exist: the idempotent
+-- schema statement only.
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id TEXT PRIMARY KEY,
   path TEXT,
   payload TEXT,
   created_at TEXT
 );
-INSERT INTO shipsite_contact_messages_v2 (id, path, payload, created_at)
-  SELECT
-    'msg_legacy_' || printf('%012d', id),
-    '/',
-    json_object('name', name, 'email', email, 'message', message),
-    datetime(created_at, 'unixepoch') || 'Z'
-  FROM shipsite_contact_messages;
-DROP TABLE shipsite_contact_messages;
-ALTER TABLE shipsite_contact_messages_v2 RENAME TO shipsite_contact_messages;
