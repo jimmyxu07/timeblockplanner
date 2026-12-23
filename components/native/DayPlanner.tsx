@@ -133,11 +133,9 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
 
   /* ----- the typed path (primary) ----- */
 
-  const onAdd = () => {
-    if (!tasksReady) {
-      tasksRef.current?.focus();
-      return;
-    }
+  const typedIdsRef = useRef<Set<string>>(new Set());
+
+  const applyTasks = (live = false) => {
     const bounds = parseDayBounds(startText, endText);
     if ("error" in bounds) {
       const missing = bounds.error === "missing";
@@ -149,10 +147,19 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
     setFieldError(null);
     setErrorCode(null);
     const parsed = parseTasks(tasksText, bounds.startHour, bounds.endHour, blocks);
-    if (parsed.blocks.length) {
-      setBlocks((prev) => sortBlocks([...prev, ...parsed.blocks]));
-    }
-    if (parsed.bad.length) {
+    const keyOf = (b: { title: string; start: number; end: number }) => `${b.title.trim().toLowerCase()}|${b.start}|${b.end}`;
+    const typedKeys = new Set(parsed.blocks.map(keyOf));
+    setBlocks((prev) => {
+      const kept = prev.filter((b) => {
+        if (!typedIdsRef.current.has(b.id)) return true; // grid-drawn and saved blocks stay
+        return typedKeys.has(keyOf(b)); // typed blocks follow their line in the text
+      });
+      const existingKeys = new Set(kept.map(keyOf));
+      const fresh = parsed.blocks.filter((b) => !existingKeys.has(keyOf(b)));
+      for (const b of fresh) typedIdsRef.current.add(b.id);
+      return sortBlocks([...kept, ...fresh]);
+    });
+    if (parsed.bad.length && !live) {
       const first = parsed.bad[0];
       const message = parsed.bad.length === 1 && first
         ? formatMessage(t.parseWarn, { count: 1, line: first.length > 60 ? `${first.slice(0, 60)}…` : first })
@@ -161,9 +168,24 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
       setRunState("success");
     } else {
       setRunState("success");
-      if (parsed.blocks.length) setStatus({ text: "", ok: null });
+      if (parsed.blocks.length && !live) setStatus({ text: "", ok: null });
     }
   };
+
+  const onAdd = () => {
+    if (!tasksReady) {
+      tasksRef.current?.focus();
+      return;
+    }
+    applyTasks(false);
+  };
+
+  /* Typed tasks render live: the plan appears as the visitor types, without a press. */
+  useEffect(() => {
+    if (!tasksReady) return;
+    applyTasks(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tasksText, startText, endText]);
 
   /* ----- grid editing: click and drag ----- */
 
@@ -418,6 +440,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
           <Field label={labels.start} htmlFor="tbp-start">
             <input
               id="tbp-start"
+              data-tool-input="start"
               type="number"
               inputMode="numeric"
               min={0}
@@ -431,6 +454,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
           <Field label={labels.end} htmlFor="tbp-end">
             <input
               id="tbp-end"
+              data-tool-input="end"
               type="number"
               inputMode="numeric"
               min={1}
@@ -444,7 +468,8 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
         </Fields>
         <Field label={labels.tasks} htmlFor="tbp-tasks">
           <textarea
-            id="tbp-tasks"
+              id="tbp-tasks"
+              data-tool-input="tasks"
             ref={tasksRef}
             rows={5}
             placeholder={labels.tasksPlaceholder}
