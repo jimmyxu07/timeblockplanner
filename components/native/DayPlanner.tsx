@@ -7,7 +7,7 @@
 // tools. Nothing leaves the browser.
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { Field, Fields, PrimaryAction, ToolFrame, type ToolFrameProps } from "@/components/Layout";
 import { buildPlannerPdf } from "@/lib/pdf";
 import {
   buildIcs,
@@ -111,7 +111,9 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
   const laneCount = Math.max(1, gridBounds.endHour - gridBounds.startHour);
   const laid = useMemo(() => layoutColumns(blocks), [blocks]);
 
-  const frameState = runState === "error" ? "error" : hasBlocks ? "success" : "idle";
+  // "empty" before any input, "success"/"error" once the primary action has run (or the plan exists).
+  const frameState: "empty" | "idle" | "success" | "error" =
+    runState === "error" ? "error" : hasBlocks ? "success" : runState === "idle" ? "empty" : "idle";
 
   function minutesFromEvent(event: ReactPointerEvent<HTMLDivElement>, snap: number): number {
     const lanes = lanesRef.current;
@@ -146,7 +148,10 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
     }
     setFieldError(null);
     setErrorCode(null);
-    const parsed = parseTasks(tasksText, bounds.startHour, bounds.endHour, blocks);
+    // Parse without the current blocks: parseTasks dedupes lines that already
+    // exist, which would empty parsed.blocks on a re-press and make the merge
+    // below drop every typed block. The merge dedupes by key itself.
+    const parsed = parseTasks(tasksText, bounds.startHour, bounds.endHour);
     const keyOf = (b: { title: string; start: number; end: number }) => `${b.title.trim().toLowerCase()}|${b.start}|${b.end}`;
     const typedKeys = new Set(parsed.blocks.map(keyOf));
     setBlocks((prev) => {
@@ -174,6 +179,11 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
 
   const onAdd = () => {
     if (!tasksReady) {
+      // The press is a run that fails validation: report it as an error terminal state,
+      // not only a focus change.
+      setFieldError(t.addTasksHint);
+      setErrorCode("no_tasks");
+      setRunState("error");
       tasksRef.current?.focus();
       return;
     }
@@ -321,7 +331,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
 
   return (
     <div data-capability="day-planner" data-operation="day-planner">
-      <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState} error={errorCode ?? undefined} className="planner-frame">
+      <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState as ToolFrameProps["state"]} error={errorCode ?? undefined} className="planner-frame">
       <div className="planner-pane planner-pane-grid" data-tool-output>
         <div className="planner-grid">
           <div className="planner-rail" aria-hidden="true" style={railStyle}>
