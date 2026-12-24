@@ -56,7 +56,19 @@ function sortBlocks(list: PlannerBlock[]): PlannerBlock[] {
   return [...list].sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
-export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels; t: UiStrings; lang: string }) {
+export default function DayPlanner({
+  labels,
+  t,
+  lang,
+  printable = false,
+}: {
+  labels: PlannerLabels;
+  t: UiStrings;
+  lang: string;
+  /** /printable/ preset: the print action is always live on a valid range and
+   * hands the sheet to the browser's own print dialog, blank sheet included. */
+  printable?: boolean;
+}) {
   const [startText, setStartText] = useState("8");
   const [endText, setEndText] = useState("17");
   const [tasksText, setTasksText] = useState("");
@@ -316,6 +328,13 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
     }
   };
 
+  // The printable page's one action: the browser's own print dialog, with the
+  // sheet — blank or planned — exactly as it stands. "Save as PDF" is a choice
+  // in that same dialog; no block is needed to print a blank sheet.
+  const onPrintSheet = () => {
+    window.print();
+  };
+
   const onIcs = () => {
     if (!hasBlocks) return;
     try {
@@ -437,7 +456,7 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
           <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onSave}>
             {t.savePlan}
           </button>
-          <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onPdf}>
+          <button type="button" className="ss-secondary" aria-disabled={printable ? undefined : !hasBlocks} onClick={printable ? onPrintSheet : onPdf}>
             {t.printPdf}
           </button>
           <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onIcs}>
@@ -503,7 +522,6 @@ export default function DayPlanner({ labels, t, lang }: { labels: PlannerLabels;
         ) : null}
         <PrimaryAction
           data-jtbd-action="add-tasks"
-          aria-disabled={!tasksReady}
           hint={tasksReady ? undefined : t.addTasksHint}
           onClick={onAdd}
         >

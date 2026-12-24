@@ -1,0 +1,71 @@
+{
+  "title": "Printable Time Block Planner — Free Daily Sheet",
+  "description": "Print a free blank time block planner sheet: choose the hour range, get a clean daily time blocking grid to fill in by hand, or plan online and print from there.",
+  "h1": "Printable Time Block Planner",
+  "heroText": "The sheet is already here. The planner embedded on this page generates a blank, print-ready daily time block grid: set your start and end hour, press print, and fill it in by hand. No signup, no account, no download.",
+  "ctas": [
+    {
+      "label": "Open the online planner",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hour-range",
+      "title": "Set the hours of your day",
+      "body": "The two controls above the sheet set its start and end hour. Pick 7 to 7 and the printed grid runs from 7 a.m. to 7 p.m., so the sheet matches your actual day instead of a fixed 24-hour template full of rows you will never use. If a range does not fit — an end hour at or before the start, for example — the tool tells you and falls back to a sensible range rather than printing a broken grid. On any valid range the print action is ready to go; it is never greyed out when the hours are wrong."
+    },
+    {
+      "id": "print-and-pdf",
+      "title": "Print and PDF",
+      "body": "This sheet prints straight from your browser. Set your hour range, press Print, and the browser's print dialog opens with a clean preview of the grid: one row per hour, your block names where you wrote them, and nothing else on the page — no headers, ads or watermarks between you and the paper. If you want a file instead of paper, choose 'Save as PDF' or 'Print to PDF' as the destination in that same dialog, and you get a standard-format PDF of the sheet that opens anywhere and prints identically whenever you need it again. Paper and PDF come from the same dialog, so there is nothing extra to learn: it is one choice in one place, and the preview shows exactly the sheet you will hold."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use a printed time block planner",
+      "body": "The method is the same one taught on our time block planner — the paper just changes where you do it.",
+      "items": [
+        {
+          "title": "Give every hour a job",
+          "body": "Assign each row of the grid something specific — a task, a meeting, lunch, a break. An hour with no job is where the day leaks away."
+        },
+        {
+          "title": "Protect one deep work block",
+          "body": "Mark out at least one uninterrupted stretch for the work that needs real focus, and treat everything else as the thing that moves around it."
+        },
+        {
+          "title": "Fill the grid in by hand at the start of the day",
+          "body": "Sit down before work begins and write the day onto the sheet. Planning on paper at the start beats adjusting a stale plan all afternoon."
+        },
+        {
+          "title": "Let blocks be wrong",
+          "body": "When a meeting overruns, strike the block and move it. The sheet is a plan, not a contract — the grid is there to be redrawn."
+        }
+      ]
+    },
+    {
+      "id": "online-planner",
+      "title": "Paper once, or plan online",
+      "body": "The trade is simple. A printed sheet is filled in by hand once, and tomorrow you copy the blocks onto a fresh sheet. The [online time block planner](/) saves your day in the browser, stays editable, can be reused as-is the next day — and prints from there too."
+    },
+    {
+      "id": "print-your-sheet",
+      "title": "Print your sheet",
+      "body": "Scroll back up, set your start and end hour, and print the sheet as it is."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I choose the hour range for the sheet?",
+      "answer": "Use the start and end hour controls above the grid. The sheet regenerates to cover exactly the hours you pick. If the range doesn't work — say the end hour is at or before the start — the tool warns you and falls back to a sensible range."
+    },
+    {
+      "question": "How do I print the sheet or save it as a PDF?",
+      "answer": "Press the print action on this page. Your browser's print dialog opens: choose your printer for paper, or pick 'Save as PDF' / 'Print to PDF' as the destination to keep a standard-format file of the same sheet."
+    },
+    {
+      "question": "Is the printable time block planner really free?",
+      "answer": "Yes. Generating and printing the blank sheet on this page is free, with no signup, no account and no download. The planner embedded here is the same tool you can use online at timeblockplanner."
+    }
+  ]
+}
