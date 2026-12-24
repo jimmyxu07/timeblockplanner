@@ -361,7 +361,29 @@ export default function DayPlanner({
 
   return (
     <div data-capability="day-planner" data-operation="day-planner" data-state={frameState}>
-      <ToolFrame id="day-planner" label={t.plannerToolLabel} state={frameState as ToolFrameProps["state"]} error={errorCode ?? undefined} className="planner-frame">
+      <ToolFrame
+        id="day-planner"
+        label={t.plannerToolLabel}
+        state={frameState as ToolFrameProps["state"]}
+        error={errorCode ?? undefined}
+        className="planner-frame"
+        options={
+          <div className="planner-actions">
+            <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onSave}>
+              {t.savePlan}
+            </button>
+            {!printable ? (
+              <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onPdf}>
+                {t.printPdf}
+              </button>
+            ) : null}
+            <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onIcs}>
+              {t.exportIcs}
+            </button>
+          </div>
+        }
+        optionsLabel={t.moreOptions}
+      >
       <div className="planner-pane planner-pane-grid" data-tool-output>
         <div className="planner-grid">
           <div className="planner-rail" aria-hidden="true" style={railStyle}>
@@ -454,26 +476,22 @@ export default function DayPlanner({
             ) : null}
           </div>
         </div>
-        <div className="planner-actions">
-          <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onSave}>
-            {t.savePlan}
-          </button>
-          <button type="button" className="ss-secondary" aria-disabled={printable ? undefined : !hasBlocks} onClick={printable ? onPrintSheet : onPdf}>
-            {t.printPdf}
-          </button>
-          <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onIcs}>
-            {t.exportIcs}
-          </button>
-          {status.text ? (
-            <p className="planner-status" role="status" aria-live="polite" data-ok={status.ok === null ? undefined : String(status.ok)}>
-              {status.text}
-            </p>
-          ) : savedLabel ? (
-            <p className="planner-status" role="status">
-              {savedLabel}
-            </p>
-          ) : null}
-        </div>
+        {status.text ? (
+          <p className="planner-status" role="status" aria-live="polite" data-ok={status.ok === null ? undefined : String(status.ok)}>
+            {status.text}
+          </p>
+        ) : savedLabel ? (
+          <p className="planner-status" role="status">
+            {savedLabel}
+          </p>
+        ) : null}
+        {printable ? (
+          <div className="planner-actions">
+            <button type="button" className="ss-secondary" onClick={onPrintSheet}>
+              {t.printPdf}
+            </button>
+          </div>
+        ) : null}
       </div>
       <div className="planner-pane planner-pane-fields planner-fields">
         <Fields columns={2}>

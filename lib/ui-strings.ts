@@ -47,6 +47,7 @@ const primary = {
   parseWarnMany:
     "{count} lines could not be read as tasks. Times must fit the day and end after they start.",
   saveFail: "This browser refused to save. Private windows may block saving.",
+  moreOptions: "More options",
 
   // The contact form.
   contactNameLabel: "Your name",
