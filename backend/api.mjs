@@ -770,7 +770,7 @@ export async function handleApi(request, env) {
     if (path === "/api/sync" && method === "GET") return await syncGet(request, env);
     if (path === "/api/sync" && method === "PUT") return await syncPut(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await contactPost(request, env);
-    if (path === "/api/_site/events" && method === "POST") return await eventsPost(request);
+    if (path === "/api/_site/events" && method === "POST") return await eventsPost(request, env);
     return json({ error: "not_found" }, 404);
   } catch (error) {
     console.error(`api-error:${path}: ${error?.message ?? error}`);
