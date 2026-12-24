@@ -68,7 +68,7 @@ export default function PrintablePage({ content, config }: { route: Route; conte
             </Section>
           ) : null}
           <p className="printable-back">
-            <a href="#tool">Back to the sheet</a>
+            <a href="#tool">Add more tasks to the sheet</a>
           </p>
         </div>
       </main>
