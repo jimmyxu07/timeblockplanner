@@ -68,7 +68,7 @@ export default function PrintablePage({ content, config }: { route: Route; conte
             </Section>
           ) : null}
           <p className="printable-back">
-            <a href="#tool">Add more tasks to the sheet</a>
+            <a href="#tool">Add more tasks in the online planner</a>
           </p>
         </div>
       </main>

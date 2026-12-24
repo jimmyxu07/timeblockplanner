@@ -494,22 +494,7 @@ export default function DayPlanner({
               {t.exportIcs}
             </button>
           </div>
-        ) : (
-          <details className="ss-tool-more">
-            <summary>{t.moreOptions}</summary>
-            <div className="planner-actions">
-              <button type="button" className="ss-secondary" aria-disabled="true" onClick={onSave}>
-                {t.savePlan}
-              </button>
-              <button type="button" className="ss-secondary" aria-disabled="true" onClick={onPdf}>
-                {t.printPdf}
-              </button>
-              <button type="button" className="ss-secondary" aria-disabled="true" onClick={onIcs}>
-                {t.exportIcs}
-              </button>
-            </div>
-          </details>
-        )}
+        ) : null}
       </div>
       <div className="planner-pane planner-pane-fields planner-fields">
         <Fields columns={2}>
