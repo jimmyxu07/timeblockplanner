@@ -23,31 +23,31 @@
       "steps": [
         {
           "title": "Set a block by dragging",
-          "body": "Drag on the timeline to open a block at the hour you want. Every block carries a label and a start and end time, and the grid shows your whole day hour by hour."
+          "body": "Drag on the timeline to open a block at the hour you want; it carries a label and a start and end time."
         },
         {
           "title": "Or type one task per line",
-          "body": "Prefer typing? Paste or type your task list, one task per line, and each line becomes its own block on the grid. Name it once and it stays on the plan."
+          "body": "Prefer typing? Paste your task list, one task per line, and each line becomes its own block on the grid."
         },
         {
           "title": "Adjust until the day fits",
-          "body": "Drag a block to move it, drag its edge to stretch it, click to relabel it. When a meeting overruns, the block moves with one gesture instead of a rewrite."
+          "body": "Drag a block to move it, drag its edge to stretch it, click to relabel it; a meeting that overruns moves with one gesture."
         },
         {
           "title": "Save the plan",
-          "body": "Your plan is saved in this browser as you work, so closing the tab does not lose it. When it looks right, take it off the screen — printing and file export are one click away, covered below."
+          "body": "The plan saves in this browser as you work; when the day looks right, print or export it (below)."
         }
       ]
     },
     {
       "id": "where-your-plan-lives",
       "title": "Your plan stays on your device",
-      "body": "The plan is written to your browser's local storage, the same place a text editor keeps a draft. No account is created, no email is asked for, and no server holds a copy of your day. That is also the privacy story in one line: there is nothing on our side to leak, and the details are in the [privacy policy](/privacy/)."
+      "body": "Plans are written to your browser's local storage — no account, no email, no server copy of your day — so there is nothing on our side to leak; details are in the [privacy policy](/privacy/)."
     },
     {
       "id": "example-day",
       "title": "An hour by hour schedule, worked out",
-      "body": "Time blocking works best when the blocks are honest about what a day can hold. Here is a workday laid out the way a knowledge worker might plan it, with the hardest thinking placed early.",
+      "body": "A workday laid out the way a knowledge worker might plan it, with the hardest thinking placed early.",
       "table": {
         "caption": "Example: one planned workday",
         "columns": [
@@ -72,16 +72,9 @@
           },
           {
             "cells": [
-              "10:00–11:30",
+              "10:00–12:00",
               "Deep work: design work",
               "Second focus block of the morning"
-            ]
-          },
-          {
-            "cells": [
-              "11:30–12:00",
-              "Email",
-              "First inbox pass of the day"
             ]
           },
           {
@@ -93,30 +86,16 @@
           },
           {
             "cells": [
-              "13:00–14:30",
+              "13:00–15:30",
               "Meetings",
               "Grouped so the morning stays open"
             ]
           },
           {
             "cells": [
-              "14:30–15:00",
-              "Break",
-              "Short walk"
-            ]
-          },
-          {
-            "cells": [
-              "15:00–16:30",
-              "Admin and email",
-              "Second inbox pass, small tasks"
-            ]
-          },
-          {
-            "cells": [
-              "16:30–17:00",
-              "Wrap-up",
-              "Plan tomorrow's first block"
+              "15:30–17:00",
+              "Admin, email and wrap-up",
+              "Second inbox pass, then plan tomorrow's first block"
             ]
           }
         ]
@@ -125,7 +104,7 @@
     {
       "id": "the-method",
       "title": "The time blocking method",
-      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. [His own planner page](https://www.timeblockplanner.com/) describes the practice directly.",
+      "body": "Time blocking means giving every working hour a job before the day starts, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport; [his own planner page](https://www.timeblockplanner.com/) describes the practice.",
       "items": [
         {
           "title": "Give every hour a job",
@@ -144,7 +123,7 @@
     {
       "id": "export",
       "title": "Print it, save it as a PDF, or add it to your calendar",
-      "body": "A plan you cannot carry is a plan you abandon, so Timeblockplanner sends the finished grid off this page in three standard formats, all produced by your browser.",
+      "body": "The finished grid leaves this page in three standard formats, all produced by your browser.",
       "items": [
         {
           "title": "Print",
@@ -163,25 +142,21 @@
     {
       "id": "closing",
       "title": "Plan today in minutes",
-      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) in Timeblockplanner now — no signup, nothing to install."
+      "body": "The grid is at the top of this page, already set to today's date. [Add tasks](#day-planner) and take the plan with you — no signup, nothing to install."
     }
   ],
   "faq": [
     {
       "question": "Is the free planner actually free?",
-      "answer": "Yes. Everything on this page — the grid, saving, printing, PDF and calendar export — costs nothing and has no block limit or watermark. Paid plans (Plus and Pro) buy extras such as cross-device sync, longer plan history and premium templates; the details are on the [pricing page](/pricing/)."
+      "answer": "Yes. Everything on this page — the grid, saving, printing, PDF and calendar export — costs nothing, with no block limit or watermark. Paid plans add extras such as cross-device sync and premium templates; details on the [pricing page](/pricing/)."
     },
     {
       "question": "Does it sync between my phone and my computer?",
-      "answer": "Not today. Each device keeps its own saved plan in its own browser storage. To carry a plan to another device or app, export it as a .ics file and import it into your calendar there. Cloud sync across devices is part of what the paid plans sell."
+      "answer": "Not today. Each device keeps its own saved plan in its own browser storage. To carry a plan to another device, export it as a .ics file and import it into your calendar; cloud sync is part of the paid plans."
     },
     {
       "question": "What happens if I clear my browser's data?",
       "answer": "A plan saved in browser storage is deleted when you clear that storage, and there is no server copy to restore it from. If a day's plan matters to you, export it as a PDF or .ics file first — an exported file is yours and outlives the browser."
-    },
-    {
-      "question": "Why not just use a paper template?",
-      "answer": "A printed time block planner template cannot be edited: when a meeting moves, you cross out and rewrite. Here you drag the block and the times update, then print a fresh copy. People often use both — plan on screen, keep the printout at the desk."
     },
     {
       "question": "Is this Cal Newport's planner?",
@@ -238,14 +213,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A plan saved in browser storage is deleted when you clear that storage and there is no server copy. Export a PDF or .ics file first if you want a backup."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why not just use a paper template?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A printed template cannot be edited when a meeting moves. Here you drag the block and the times update, then print a fresh copy."
             }
           },
           {

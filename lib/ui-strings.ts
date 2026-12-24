@@ -72,7 +72,7 @@ const primary = {
   pricingCtaPro: "Start Pro",
   pricingCtaPlusAnnual: "Start Plus annual",
   pricingCtaProAnnual: "Start Pro annual",
-  pricingIntroTerms: "First month $1 for new customers, once, then $4 a month.",
+  pricingIntroTerms: "The intro price is for new customers, once; after the first month the plan renews at the regular monthly rate unless you cancel.",
   pricingPlusYearlyTerms: "Billed $40 yearly — save 17% compared to monthly.",
   pricingProMonthlyTerms: "Billed monthly. Cancel any time.",
   pricingProYearlyTerms: "Billed $80 yearly — save 17% compared to monthly.",
