@@ -256,12 +256,15 @@ a {
   border-radius: 10px;
   position: relative;
 }
+/* The hour rail stays a quiet tone step next to the lanes: a full accent
+   block read as stronger than the primary "Add tasks" button (review, 
+   2026-12-24), and the button must be the loudest thing in the tool. */
 .planner-rail {
   width: 62px;
   flex: none;
-  background: var(--accent);
+  background: var(--surface-alt);
   border-radius: 10px 0 0 10px;
-  color: var(--on-accent);
+  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 700;

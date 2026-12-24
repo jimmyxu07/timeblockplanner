@@ -2,10 +2,11 @@
 
 // The plans block on the pricing page: one monthly/annual toggle over the
 // pricing contract's ladder — three cards per period, Free shared — with the
-// recommended tier marked. Paid checkout stays a quiet "coming soon" state
-// until sign-in and payment work. Free first (memory, owner-accounts.md): no
-// buy control renders at all while the site launches free; a paid plan shows
-// its quiet "coming soon" state. Words the component itself writes come from
+// recommended tier marked. Paid checkout stays closed until sign-in and
+// payment work. Free first (memory, owner-accounts.md): no buy control
+// renders at all while the site launches free, and the coming-soon note is
+// said once under the cards, not once per paid card. Words the component
+// itself writes come from
 // lib/ui-strings; the numbers are the pricing contract's.
 import { useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -117,9 +118,10 @@ export default function PlanCards({
             </ul>
             <div className="plan-action">
               {plan.plan ? (
-                // Free first: nothing to buy today, so a paid tier keeps its
-                // quiet coming-soon state and no checkout control renders.
-                <span className="plan-soon">{t.pricingComingSoon}</span>
+                // Free first: nothing to buy today, so a paid tier renders no
+                // checkout control and no per-card coming-soon text; the single
+                // "coming soon" line below the cards carries it once.
+                null
               ) : (
                 <a className="plan-cta" href={freeCta.href}>
                   {freeCta.label}
@@ -129,6 +131,8 @@ export default function PlanCards({
           </li>
         ))}
       </ul>
+      {/* Said once, where the visitor decides between the tiers. */}
+      <p className="plans-soon">{t.pricingComingSoon}</p>
     </div>
   );
 }
