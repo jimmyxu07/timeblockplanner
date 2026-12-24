@@ -249,6 +249,12 @@ a {
   .planner-frame {
     grid-template-columns: 1fr;
   }
+  /* The tool reads in the order it is used on a phone: inputs and the start
+     button first (they sit first in the frame's grid order), then the result
+     pane with its controls and download — the grid pane is later in the DOM. */
+  .planner-frame > .planner-pane-fields {
+    order: -1;
+  }
 }
 
 .planner-grid {
