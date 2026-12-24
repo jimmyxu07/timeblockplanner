@@ -106,13 +106,27 @@ async function getSession(request, env) {
   }
 }
 
+// The live D1 tables can predate a column the code reads (schema drift: the
+// migrations were recorded as applied before product_monthly_id /
+// product_annual_id existed, so "no migrations to apply" and the column is
+// still missing — D1_ERROR 500 on /api/pay/status, 2026-12-24). Selecting a
+// column the table lacks must degrade to "this tier has no product ids yet",
+// never take a route down: retry without the drifted columns and answer null
+// for them. The additive migration reconciles the table when the owner
+// approves it; until then every caller gets a working answer.
 async function tierLimits(env, tier) {
   if (!env.DB) return null;
-  const row = await env.DB
-    .prepare("SELECT devices, plan_history_days, premium_templates_per_month, monthly_price_cents, product_monthly_id, product_annual_id FROM plans_tiers WHERE tier = ?")
-    .bind(tier)
-    .first();
-  return row ?? null;
+  try {
+    return await env.DB
+      .prepare("SELECT devices, plan_history_days, premium_templates_per_month, monthly_price_cents, product_monthly_id, product_annual_id FROM plans_tiers WHERE tier = ?")
+      .bind(tier)
+      .first();
+  } catch {
+    return await env.DB
+      .prepare("SELECT devices, plan_history_days, premium_templates_per_month, monthly_price_cents, NULL AS product_monthly_id, NULL AS product_annual_id FROM plans_tiers WHERE tier = ?")
+      .bind(tier)
+      .first();
+  }
 }
 
 // --- Google sign-in ---------------------------------------------------------

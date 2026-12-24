@@ -71,7 +71,9 @@ export default function DayPlanner({
 }) {
   const [startText, setStartText] = useState("8");
   const [endText, setEndText] = useState("17");
-  const [tasksText, setTasksText] = useState("");
+  // The spec's example input opens the tool already valid: the first press of
+  // "Add tasks" renders the plan instead of the empty-field hint.
+  const [tasksText, setTasksText] = useState("9:00-10:30 Deep work\n14:00-15:00 Gym");
   const [blocks, setBlocks] = useState<PlannerBlock[]>([]);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [status, setStatus] = useState<{ text: string; ok: boolean | null }>({ text: "", ok: null });
