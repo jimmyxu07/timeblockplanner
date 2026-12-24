@@ -46,6 +46,23 @@ export default function PricingPage({ route, content, config }: { route: Route; 
                 </section>
               );
             }
+            // The trust step under the cards: the planner's own sample output
+            // so a visitor can verify the value before paying.
+            if (section.id === "see-it-work") {
+              return <SeeItWork key={section.id} section={section} />;
+            }
+            // Billing questions answered straight under the plans (refund and
+            // cancellation, the confirmed terms), before anything else.
+            if (section.id === "billing-answers" && section.items?.length) {
+              return (
+                <section key={section.id} id={section.id} className="pricing-note pricing-billing">
+                  <h2>{section.title}</h2>
+                  <Faq
+                    items={section.items.map((item) => ({ question: item.title, answer: item.body }))}
+                  />
+                </section>
+              );
+            }
             if (section.table) {
               return <PricingCompare key={section.id} section={section} />;
             }
@@ -107,6 +124,59 @@ function PricingCompare({ section }: { section: PageSection }) {
           </p>
         ) : null}
       </figure>
+    </section>
+  );
+}
+
+/** The trust block: the planner's real sample output (the day grid's blocks
+    and the printable day table), so a visitor can verify the value before
+    paying. The links go to the working product itself, and the feedback
+    invitation is only ever open-ended — no testimonials, counts, ratings,
+    refund promises or timers are invented anywhere in it. */
+function SeeItWork({ section }: { section: PageSection }) {
+  const table = section.table;
+  return (
+    <section id={section.id} className="pricing-see">
+      <h2>{section.title}</h2>
+      {section.body ? <div className="pricing-note-body">{prose(section.body)}</div> : null}
+      {section.items?.length ? (
+        <ul className="see-blocks">
+          {section.items.map((item) => (
+            <li key={item.title}>
+              <span className="see-block-name">{item.title}</span>
+              <span className="see-block-time">{inline(item.body)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {table ? (
+        <figure className="pricing-table-figure">
+          <div className="ss-scroll">
+            <table className="pricing-table">
+              <caption>{table.caption}</caption>
+              <thead>
+                <tr>
+                  {table.columns.map((column) => (
+                    <th scope="col" key={column}>
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row, rowIndex) => (
+                  <tr key={rowIndex}>
+                    <th scope="row">{row.cells[0]}</th>
+                    {row.cells.slice(1).map((cell, cellIndex) => (
+                      <td key={cellIndex}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      ) : null}
     </section>
   );
 }

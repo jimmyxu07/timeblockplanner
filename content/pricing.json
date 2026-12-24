@@ -39,6 +39,74 @@
       ]
     },
     {
+      "id": "see-it-work",
+      "title": "See it work before you pay",
+      "body": "The planner you would pay for is the one you can use right now, for nothing. Add a few tasks on the [free planner](/) and the day grid fills with blocks exactly like these; [the printable sheet](/printable/) turns a finished day into a table you can print or save as PDF. No account, no card: the plan stays in your browser. Already built a plan? [Tell us what worked](/contact/) — your notes decide what gets built next.",
+      "items": [
+        { "title": "Deep work", "body": "8:00–9:30" },
+        { "title": "Break", "body": "9:30–10:00" },
+        { "title": "Deep work: design work", "body": "10:00–11:30" },
+        { "title": "Email", "body": "11:30–12:00" },
+        { "title": "Admin and email", "body": "15:00–16:30" }
+      ],
+      "table": {
+        "caption": "One planned workday, as the printable sheet shows it",
+        "columns": ["Time", "Focus block", "Notes"],
+        "rows": [
+          {
+            "cells": [
+              "8:00–9:30",
+              "Deep work: write",
+              "One project only, notifications off"
+            ]
+          },
+          {
+            "cells": ["9:30–10:00", "Break", "Away from the screen"]
+          },
+          {
+            "cells": [
+              "10:00–11:30",
+              "Deep work: design work",
+              "Second focus block of the morning"
+            ]
+          },
+          {
+            "cells": [
+              "11:30–12:00",
+              "Email",
+              "First inbox pass of the day"
+            ]
+          },
+          {
+            "cells": [
+              "15:00–16:30",
+              "Admin and email",
+              "Second inbox pass, small tasks"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "billing-answers",
+      "title": "Billing questions",
+      "body": "",
+      "items": [
+        {
+          "title": "What does the free plan cost?",
+          "body": "Nothing, ever. The free tier is $0 with zero cost: no card, no signup, and no trial that later turns into a charge. If you never buy a plan, you never pay anything."
+        },
+        {
+          "title": "Can I cancel a paid plan?",
+          "body": "Yes, yourself, at any time. Cancelling stops billing at the end of the current period: the next charge never happens, and your paid features keep working until the last day you already paid for. There is no cancellation fee."
+        },
+        {
+          "title": "What if a charge went wrong?",
+          "body": "Write to us through the [contact form](/contact/) with the date and the amount, and we will sort it out. The full terms are on the [refund policy page](/refund/)."
+        }
+      ]
+    },
+    {
       "id": "checkout",
       "title": "Get a plan",
       "body": "Checkout is handled by Waffo, our payment provider. You can cancel any plan yourself at any time, and cancelling keeps your paid features until the end of the period you already paid for."

@@ -740,20 +740,23 @@ async function contactPost(request, env) {
 }
 
 // The measurement kit posts single {name, path, props, sid} events; sid may be
-// empty (aggregate mode). Aggregate events carry no identifiers: nothing is
-// stored, the answer only tells the kit the endpoint exists. Consented session
-// events (sid present) are stored in shipsite_events with the sid dropped, so
-// the rows carry no identifier either; storing never fails the request.
+// empty (aggregate mode, this site's mode: anonymous counting, no consent
+// banner). Aggregate events carry no identifiers — the kit's client has already
+// stripped sid/attempt/ref when it may not link — so the row keeps a NULL sid
+// and nothing personal is stored; the privacy page's promise holds. A valid
+// 16-hex sid (session mode, after consent) is stored with its row. Storing
+// never fails the request.
 async function eventsPost(request, env) {
   if (env.DB && request.method === "POST") {
     try {
       const body = await request.json();
-      const sid = typeof body?.sid === "string" ? body.sid : "";
-      if (sid) {
+      const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
+      const name = typeof body?.name === "string" && /^[a-z][a-z0-9_]{1,39}$/.test(body.name) ? body.name : "";
+      if (name) {
         const props = body?.props && typeof body.props === "object" ? { ...body.props } : {};
         if (env.SHIPSITE_EVENT_VERSION) props.site_version_id = env.SHIPSITE_EVENT_VERSION;
-        await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, NULL)")
-          .bind(`evt_${hex(8)}`, String(body?.name ?? "event").slice(0, 100), String(body?.path ?? "").slice(0, 300), JSON.stringify(props), new Date().toISOString())
+        await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(`evt_${hex(8)}`, String(body.name).slice(0, 100), String(body?.path ?? "").slice(0, 300), JSON.stringify(props), new Date().toISOString(), sid)
           .run();
       }
     } catch {

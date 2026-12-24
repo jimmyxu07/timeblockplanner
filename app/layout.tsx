@@ -14,11 +14,13 @@ export const metadata = {
 };
 
 import { AnalyticsTags } from "@/components/site/AnalyticsTags";
+import { FunnelEvents } from "@/components/site/FunnelEvents";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AnalyticsTags />
+      <FunnelEvents />
       {children}
     </>
   );
