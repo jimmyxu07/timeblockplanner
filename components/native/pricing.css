@@ -18,7 +18,8 @@
 }
 
 .pricing-opening h1 {
-  font-size: var(--text-display);
+  /* --text-display (--step-4) is pinned to 2.25rem site-wide and measures flat here; the next display step clears it. */
+  font-size: var(--step-5);
   line-height: 1.15;
   letter-spacing: -0.015em;
   margin: 0 0 1rem;
