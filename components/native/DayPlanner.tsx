@@ -84,6 +84,10 @@ export default function DayPlanner({
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  // False until the visitor types, changes a bound or presses the primary
+  // action: the first screen stays the tool's own empty state (folded export
+  // controls) even though the example tasks ship pre-filled in the textarea.
+  const [touched, setTouched] = useState(false);
 
   const dragRef = useRef<DragState | null>(null);
   const lanesRef = useRef<HTMLDivElement | null>(null);
@@ -192,6 +196,7 @@ export default function DayPlanner({
   };
 
   const onAdd = () => {
+    setTouched(true);
     const bounds = parseDayBounds(startText, endText);
     if ("error" in bounds) {
       // A genuinely invalid day range is the error terminal state, empty
@@ -211,14 +216,16 @@ export default function DayPlanner({
     applyTasks(false);
   };
 
-  /* Typed tasks render live: the plan appears as the visitor types, without a press. */
+  /* Typed tasks render live: the plan appears as the visitor types, without a
+     press. The effect waits for a first interaction, so a fresh load keeps the
+     empty state instead of rendering the example tasks on the visitor's behalf. */
   useEffect(() => {
-    if (!tasksReady) return;
+    if (!touched || !tasksReady) return;
     // The typed path replaces the empty-field hint as soon as there is input.
     setStatus((prev) => (prev.ok === null && prev.text ? { text: "", ok: null } : prev));
     applyTasks(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tasksText, startText, endText]);
+  }, [tasksText, startText, endText, touched]);
 
   /* ----- grid editing: click and drag ----- */
 
@@ -367,22 +374,6 @@ export default function DayPlanner({
         state={frameState as ToolFrameProps["state"]}
         error={errorCode ?? undefined}
         className="planner-frame"
-        options={
-          <div className="planner-actions">
-            <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onSave}>
-              {t.savePlan}
-            </button>
-            {!printable ? (
-              <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onPdf}>
-                {t.printPdf}
-              </button>
-            ) : null}
-            <button type="button" className="ss-secondary" aria-disabled={!hasBlocks} onClick={onIcs}>
-              {t.exportIcs}
-            </button>
-          </div>
-        }
-        optionsLabel={t.moreOptions}
       >
       <div className="planner-pane planner-pane-grid" data-tool-output>
         <div className="planner-grid">
@@ -491,7 +482,34 @@ export default function DayPlanner({
               {t.printPdf}
             </button>
           </div>
-        ) : null}
+        ) : hasBlocks ? (
+          <div className="planner-actions">
+            <button type="button" className="ss-secondary" onClick={onSave}>
+              {t.savePlan}
+            </button>
+            <button type="button" className="ss-secondary" onClick={onPdf}>
+              {t.printPdf}
+            </button>
+            <button type="button" className="ss-secondary" onClick={onIcs}>
+              {t.exportIcs}
+            </button>
+          </div>
+        ) : (
+          <details className="ss-tool-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="planner-actions">
+              <button type="button" className="ss-secondary" aria-disabled="true" onClick={onSave}>
+                {t.savePlan}
+              </button>
+              <button type="button" className="ss-secondary" aria-disabled="true" onClick={onPdf}>
+                {t.printPdf}
+              </button>
+              <button type="button" className="ss-secondary" aria-disabled="true" onClick={onIcs}>
+                {t.exportIcs}
+              </button>
+            </div>
+          </details>
+        )}
       </div>
       <div className="planner-pane planner-pane-fields planner-fields">
         <Fields columns={2}>
@@ -506,7 +524,10 @@ export default function DayPlanner({
               step={1}
               value={startText}
               aria-invalid={errorCode === "invalid_range" || errorCode === "missing_range" ? true : undefined}
-              onChange={(event) => setStartText(event.target.value.replace(/[^\d]/g, ""))}
+              onChange={(event) => {
+                setTouched(true);
+                setStartText(event.target.value.replace(/[^\d]/g, ""));
+              }}
             />
           </Field>
           <Field label={labels.end} htmlFor="tbp-end">
@@ -520,7 +541,10 @@ export default function DayPlanner({
               step={1}
               value={endText}
               aria-invalid={errorCode === "invalid_range" || errorCode === "missing_range" ? true : undefined}
-              onChange={(event) => setEndText(event.target.value.replace(/[^\d]/g, ""))}
+              onChange={(event) => {
+                setTouched(true);
+                setEndText(event.target.value.replace(/[^\d]/g, ""));
+              }}
             />
           </Field>
         </Fields>
@@ -532,7 +556,10 @@ export default function DayPlanner({
             rows={5}
             placeholder={labels.tasksPlaceholder}
             value={tasksText}
-            onChange={(event) => setTasksText(event.target.value)}
+            onChange={(event) => {
+              setTouched(true);
+              setTasksText(event.target.value);
+            }}
           />
         </Field>
         {fieldError ? (
