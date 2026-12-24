@@ -1182,7 +1182,13 @@
     ]
   },
   "analyticsTags": {
-    "clarity": "zy0dmogwo2"
+    "ga4": "G-SM1ELVTXYQ",
+    "clarity": "zy0dmogwo2",
+    "gtm": "GTM-NCH3DS9P",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "timeblockplanner.online"
+    }
   },
   "googleSiteVerification": "FNtWb-QY1PGThTc8dTAVAevlpn5N2fv5MPInHk3kO7Q"
 }
