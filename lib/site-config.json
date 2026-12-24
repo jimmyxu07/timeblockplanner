@@ -209,12 +209,27 @@
       "copyContractRef": "copy:91cf4d0576fa75f38870de389c771d19e301fe90d9e7375c440d78b7ad56a5c5",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/printable/",
+      "contentKey": "printable",
+      "role": "tool_variant",
+      "title": "Printable Time Block Planner — Free Daily Sheet",
+      "description": "Print a free blank time block planner sheet: choose the hour range, get a clean daily time blocking grid to fill in by hand, or plan online and print from there.",
+      "index": true,
+      "navLabel": "Printable",
+      "lastModified": "2026-12-24",
+      "canonical": "/printable/"
     }
   ],
   "nav": [
     {
       "label": "Planner",
       "href": "/"
+    },
+    {
+      "label": "Printable",
+      "href": "/printable/"
     },
     {
       "label": "Pricing",
@@ -1114,6 +1129,10 @@
         {
           "label": "Planner",
           "href": "/"
+        },
+        {
+          "label": "Printable",
+          "href": "/printable/"
         },
         {
           "label": "Pricing",
