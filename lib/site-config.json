@@ -1172,6 +1172,7 @@
     }
   ],
   "footerNote": "Timeblockplanner is an independent site with no affiliation to Cal Newport or any planner publisher. Your plans are saved in your own browser.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1180,6 +1181,8 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
+  "analyticsTags": {
+    "clarity": "zy0dmogwo2"
+  },
   "googleSiteVerification": "FNtWb-QY1PGThTc8dTAVAevlpn5N2fv5MPInHk3kO7Q"
 }
