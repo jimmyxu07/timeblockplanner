@@ -73,7 +73,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-7cfd656b-5f3-timeblockplanne.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://timeblockplanner.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_7cfd656b-5f3"
 WAFFO_STORE_ID = "STO_5pULHf7aVuG9WFsVlU1UtJ"
