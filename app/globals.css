@@ -492,7 +492,9 @@ a {
 /* ---------- page sections ---------- */
 
 .section-body {
-  max-width: 34rem;
+  /* Reading text keeps one measure across the page — the kit's own prose
+     measure, the one the closing and FAQ copy already sit on. */
+  max-width: var(--ss-measure);
 }
 /* The method section: the planned day-rail drawing in a paper-white panel
    beside the cards. */

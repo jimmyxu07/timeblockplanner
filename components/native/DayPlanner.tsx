@@ -344,15 +344,19 @@ export default function DayPlanner({
     window.print();
   };
 
-  const onIcs = () => {
-    if (!hasBlocks) return;
+  // The .ics export is a real anchor whose href always carries the current
+  // plan: the visitor gets a standard calendar file on click, with no hidden
+  // click-and-remove link (owner principle P29: a download must behave like a
+  // normal file a visitor can save).
+  const icsHref = useMemo(() => {
+    if (!hasBlocks) return undefined;
     try {
-      const ics = buildIcs(blocks, new Date());
-      download(new Blob([ics], { type: "text/calendar;charset=utf-8" }), planFileName(new Date(), "ics"));
+      return `data:text/calendar;charset=utf-8,${encodeURIComponent(buildIcs(blocks, new Date()))}`;
     } catch {
-      setStatus({ text: t.icsFail, ok: false });
+      return undefined;
     }
-  };
+  }, [blocks, hasBlocks]);
+  const icsName = useMemo(() => planFileName(new Date(), "ics"), [blocks, hasBlocks]);
 
   /* ----- render ----- */
 
@@ -490,9 +494,9 @@ export default function DayPlanner({
             <button type="button" className="ss-secondary" onClick={onPdf}>
               {t.printPdf}
             </button>
-            <button type="button" className="ss-secondary" onClick={onIcs}>
+            <a className="ss-secondary" href={icsHref} download={icsName}>
               {t.exportIcs}
-            </button>
+            </a>
           </div>
         ) : null}
       </div>
@@ -536,7 +540,7 @@ export default function DayPlanner({
         <Field label={labels.tasks} htmlFor="tbp-tasks">
           <textarea
               id="tbp-tasks"
-              data-tool-input="tasks"
+              data-tool-input="blocks-text"
             ref={tasksRef}
             rows={5}
             placeholder={labels.tasksPlaceholder}

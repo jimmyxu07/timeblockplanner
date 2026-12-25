@@ -9,6 +9,10 @@
   /* main is the frame's grid: without this the item's automatic minimum size
      grows to the compare table's min-content and the page overflows phones. */
   min-width: 0;
+  /* Take the track's own width instead of fitting to the content: the
+     shrink-to-fit width counts the horizontal padding on top of the content's
+     max-content and spills 26px past a 390px phone. */
+  inline-size: 100%;
   margin-inline: auto;
   padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem 4.5rem;
 }

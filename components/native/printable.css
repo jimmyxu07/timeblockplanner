@@ -65,6 +65,13 @@
 .printable-section {
   margin-top: 2.75rem;
 }
+/* One rhythm above every section's content. The kit collapses the top
+   padding of adjacent sections, so the room a section opens with is the
+   previous section's bottom padding; give that to every section here,
+   including the first one after the tool. */
+.ss-section.printable-section {
+  padding-block-start: 0;
+}
 
 .printable-prose {
   max-width: 62ch;

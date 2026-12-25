@@ -123,41 +123,62 @@
       "title": "An hour by hour schedule, worked out"
     },
     {
-      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. He describes the practice in his books and writing; this site makes the grid editable and free.",
-      "id": "the-method",
-      "items": [
-        {
-          "body": "An unplanned hour defaults to email and chat. A labeled block makes the choice once, in advance.",
-          "title": "Give every hour a job"
-        },
-        {
-          "body": "Even a single 90-minute focus block before lunch changes what a day produces.",
-          "title": "Protect one deep work block"
-        },
-        {
-          "body": "A plan that runs over is normal. Move the block, keep the rest of the day honest.",
-          "title": "Let blocks be wrong"
-        }
-      ],
+      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing.",
+   "id": "the-method",
+   "items": [
+    {
+     "body": "An unplanned hour defaults to email and chat. A labeled block makes the choice once, in advance.",
+     "title": "Give every hour a job"
+    },
+    {
+     "body": "Even a single 90-minute focus block before lunch changes what a day produces.",
+     "title": "Protect one deep work block"
+    },
+    {
+     "body": "A plan that runs over is normal. Move the block, keep the rest of the day honest.",
+     "title": "Let blocks be wrong"
+    },
+    {
+     "body": "The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. He describes the practice in his books and writing; this site makes the grid editable and free.",
+     "title": "Where the method comes from"
+    }
+   ],
       "title": "The time blocking method"
     },
     {
       "body": "A plan you cannot carry is a plan you abandon, so the finished grid leaves this page in three standard formats, all produced by your browser.",
-      "id": "export",
-      "items": [
-        {
-          "body": "A clean one-page printout of today's grid, sized for paper, for a desk copy.",
-          "title": "Print"
-        },
-        {
-          "body": "The same one-page layout saved as a PDF file, ready to attach or archive.",
-          "title": "PDF export"
-        },
-        {
-          "body": "The blocks exported as a calendar file, so they appear alongside your existing events.",
-          "title": ".ics file"
-        }
-      ],
+   "id": "export",
+   "table": {
+    "caption": "Three ways the finished plan leaves the page",
+    "columns": [
+     "Format",
+     "What you get",
+     "Best for"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Print",
+       "A clean one-page printout of today's grid, sized for paper",
+       "A desk copy"
+      ]
+     },
+     {
+      "cells": [
+       "PDF export",
+       "The same one-page layout saved as a PDF file",
+       "Attaching or archiving"
+      ]
+     },
+     {
+      "cells": [
+       ".ics file",
+       "The blocks exported as a calendar file",
+       "Placing them alongside your existing events"
+      ]
+     }
+    ]
+   },
       "title": "Print it, save it as a PDF, or add it to your calendar"
     },
     {
