@@ -11,6 +11,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
+import CalNewportPage from "./CalNewportPage";
 import PrintablePage from "./PrintablePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -25,6 +26,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/cal-newport-time-block-planner/": CalNewportPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

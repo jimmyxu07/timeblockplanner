@@ -220,6 +220,17 @@
       "navLabel": "Printable",
       "lastModified": "2026-12-24",
       "canonical": "/printable/"
+    },
+    {
+      "path": "/cal-newport-time-block-planner/",
+      "contentKey": "cal-newport-time-block-planner",
+      "role": "guide",
+      "title": "Cal Newport Time Block Planner: Run the Method Online",
+      "description": "The original planner page is gone. Recreate the time block method here: the rules, a worked 9:00–17:30 example day, and one click to load it into a free online planner.",
+      "index": true,
+      "navLabel": "Cal Newport planner",
+      "lastModified": "2026-12-25",
+      "canonical": "/cal-newport-time-block-planner/"
     }
   ],
   "nav": [
@@ -1133,6 +1144,10 @@
         {
           "label": "Printable",
           "href": "/printable/"
+        },
+        {
+          "label": "Cal Newport planner",
+          "href": "/cal-newport-time-block-planner/"
         },
         {
           "label": "Pricing",

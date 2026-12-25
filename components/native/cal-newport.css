@@ -1,0 +1,143 @@
+/* /cal-newport-time-block-planner/ — the guide page. Same family as
+   /pricing/ and /printable/: an opening header, then the copy sections with
+   equal-width cards, the FAQ, and one closing action back to the tool. No
+   page-specific behaviour beyond the content-page look. */
+
+.calguide {
+  max-width: 72rem;
+  /* main is the frame's grid: without this long unbroken words could push
+     the page wider than phones. */
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem 4.5rem;
+}
+
+.calguide-opening {
+  max-width: 62ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.calguide-opening h1 {
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.calguide-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.calguide-hero-cta {
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.calguide-hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.12s ease-out;
+}
+.calguide-hero-link:hover {
+  background: var(--accent-deep);
+}
+.calguide-hero-link:active {
+  background: var(--accent-press);
+}
+
+.calguide-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.calguide-hero-secondary:hover {
+  color: var(--accent-ink);
+}
+
+.calguide-section {
+  margin-top: 2.75rem;
+}
+
+.calguide-prose {
+  max-width: 62ch;
+}
+.calguide-prose p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+.calguide-prose p:last-child {
+  margin-bottom: 0;
+}
+.calguide-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.calguide-prose a:hover {
+  color: var(--accent-ink);
+}
+
+.calguide-card {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.15rem;
+}
+.calguide-card h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+.calguide-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.calguide-back {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+.calguide-back a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.calguide-back a:hover {
+  color: var(--accent-ink);
+}

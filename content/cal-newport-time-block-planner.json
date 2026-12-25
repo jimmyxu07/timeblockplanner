@@ -1,0 +1,127 @@
+{
+  "title": "Cal Newport Time Block Planner: Run the Method Online",
+  "description": "The original planner page is gone. Recreate the time block method here: the rules, a worked 9:00–17:30 example day, and one click to load it into a free online planner.",
+  "h1": "Cal Newport Time Block Planner: a Working Version You Can Use Now",
+  "heroText": "Cal Newport's planner page returns a 404, and the search results that replaced it offer static PDFs you cannot edit or reuse. This page gives you the method to use right now: the rules behind the time block planner, a worked 9:00–17:30 example day you can read in a minute, and a live planner behind it — load the example with one click and start moving your own blocks.",
+  "ctas": [
+    {
+      "label": "Load the example day into the planner",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the printable version",
+      "href": "/printable/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-time-blocking-is",
+      "title": "What time blocking is",
+      "body": "Time blocking means deciding, before the day starts, which specific hours go to which specific work — not keeping a list of tasks and fitting them in as the day unfolds. Instead of \"write the report sometime today,\" your day says 9:00–10:30: write the report, and the block itself is the commitment. That is the whole idea, and the rest of this page is about running it well."
+    },
+    {
+      "id": "the-rules",
+      "title": "The rules of the method",
+      "body": "The planner works because of one rule that everything else follows: give every hour a job before the day starts. An unplanned hour defaults to email and chat, because unassigned time always gets consumed by whoever or whatever asks loudest. You do not need to fill the day with heroic focus sessions — you need each hour to have an owner. Four practical rules get you there.",
+      "items": [
+        {
+          "title": "Plan the night before or first thing",
+          "body": "Decide the blocks before the workday starts, not during it. A plan made at 9:02 is already negotiating with the morning; a plan made the evening before is a decision you made with a clear head."
+        },
+        {
+          "title": "Batch the shallow work",
+          "body": "Give email and admin one or two named blocks instead of letting them leak into everything else. Two scheduled inbox passes cover the same messages as a day of constant checking, and they leave the other hours untouched."
+        },
+        {
+          "title": "Put the hard work where your energy is",
+          "body": "Most people get their best thinking in the morning hours. Schedule your deep work blocks early in the day and let the afternoon carry meetings, admin and lighter tasks. If your energy runs differently, move the deep blocks to where your focus actually lives."
+        },
+        {
+          "title": "Schedule breaks and a shutdown",
+          "body": "A break is a block like any other: it has a start, an end and a job. And close the day deliberately — a final block that reviews what got done and drafts tomorrow's plan is what turns one planned day into a habit."
+        }
+      ]
+    },
+    {
+      "id": "worked-example-day",
+      "title": "A worked example: 9:00–17:30",
+      "body": "Here is what the rules look like as a real day for a knowledge worker — a product person with a report to advance, a design review to prepare, and the usual inbox and admin. Read it top to bottom and notice two things: every hour has a name, and the shallow work is confined to blocks instead of sprinkled everywhere. This is the actual schedule the planner ships as its editable example day, not a mock-up.",
+      "items": [
+        {
+          "title": "9:00–10:30 — Deep work: draft quarterly report",
+          "body": "First block of the day, hardest thinking, notifications off."
+        },
+        {
+          "title": "10:30–10:45 — Break",
+          "body": "Away from the screen. Short on purpose: enough to reset, not enough to lose momentum."
+        },
+        {
+          "title": "10:45–12:00 — Deep work: draft quarterly report",
+          "body": "Second session on the same project, so the morning produces a real draft rather than a start."
+        },
+        {
+          "title": "12:00–13:00 — Lunch",
+          "body": "A named block. Unnamed lunch becomes a working lunch, and working lunches eat the afternoon."
+        },
+        {
+          "title": "13:00–13:30 — Email, first pass",
+          "body": "First inbox batch of the day. Replies only; anything longer becomes a task for a later block."
+        },
+        {
+          "title": "13:30–14:30 — Meetings and calls",
+          "body": "The day's collaborative work, kept to one window so it cannot fragment the morning."
+        },
+        {
+          "title": "14:30–15:30 — Prep design review",
+          "body": "Focused but lighter than drafting: gather feedback, review specs, build the agenda."
+        },
+        {
+          "title": "15:30–15:45 — Break",
+          "body": "Second reset before the last stretch."
+        },
+        {
+          "title": "15:45–16:30 — Admin and email, second pass",
+          "body": "Small tasks, forms, expenses, second inbox batch. Everything shallow lands here."
+        },
+        {
+          "title": "16:30–17:00 — Slack and follow-ups",
+          "body": "Messages that arrived during the focus blocks get their answers now."
+        },
+        {
+          "title": "17:00–17:30 — Shutdown: review and plan tomorrow",
+          "body": "Check off what got done, carry over what did not, and block tomorrow's hours while today is still fresh."
+        }
+      ]
+    },
+    {
+      "id": "load-the-example",
+      "title": "Load it into the planner in one click",
+      "body": "You do not have to retype any of this. The homepage planner ships this exact day as its built-in example, so a single click loads it into the grid and you are editing real blocks — drag one, rename one, delete one — before you have decided anything about the tool. There is no signup and nothing to install: the planner opens ready to edit. Use the example as scaffolding. Change the project names, move the deep work to your own best hours, trim the meetings you do not have. After a day or two you will be building the schedule from an empty grid in a couple of minutes, which is the point."
+    },
+    {
+      "id": "when-the-day-overruns",
+      "title": "When the day overruns: move the blocks",
+      "body": "The method's honest moment comes when the first block runs long, because a paper planner forces you to either scribble over the schedule or abandon it. The online planner handles overrun with two gestures: drag a block to move it to a new time, or stretch its edge to give it more minutes — and the rest of the day adjusts to stay honest. If the report draft eats forty minutes of the break, you can see exactly which later block now has to yield, and you decide instead of the day deciding for you. This is also where time blocking beats a task list: you find out at 10:30 that the plan no longer fits, not at 17:00."
+    },
+    {
+      "id": "print-or-plan-online",
+      "title": "Print the day or plan online",
+      "body": "Some days you want the schedule on paper next to the keyboard, and the [printable planner sheet](/printable/) turns a finished day into a clean table you can print or save as PDF. Other days you want the schedule to move with reality, which is what the on-screen planner is for: load the example day, run it, and drag the blocks as the day shifts. Most people end up doing both — printing on the deep-work mornings, staying on screen on the meeting-heavy ones — and since the plan you build online is what the printed sheet shows, you never plan twice."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this Cal Newport's official planner?",
+      "answer": "No. Timeblockplanner is an independent tool, not affiliated with or endorsed by Cal Newport. This page explains the time block method he is associated with and provides our own free online planner for running it; no official product is implied."
+    },
+    {
+      "question": "What happens when I click to load the example?",
+      "answer": "The example day opens in the planner's grid as ordinary editable blocks. You can drag them, resize them, rename them or delete them straight away, and then add your own on top."
+    },
+    {
+      "question": "Where is my plan saved?",
+      "answer": "In your browser's local storage on your own device. There is no account and nothing is uploaded; clearing your browser storage clears your saved plans."
+    }
+  ]
+}
