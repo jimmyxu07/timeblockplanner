@@ -1,19 +1,23 @@
 {
   "available": [
-    "/images/entities/8-00-9-30.svg",
-    "/images/entities/9-30-10-00.svg",
-    "/images/entities/10-00-11-30.svg",
-    "/images/entities/11-30-12-00.svg",
-    "/images/entities/12-00-13-00.svg",
-    "/images/entities/13-00-14-30.svg",
-    "/images/entities/14-30-15-00.svg",
-    "/images/entities/15-00-16-30.svg",
-    "/images/entities/16-30-17-00.svg",
-    "/images/entities/price-monthly.svg",
-    "/images/entities/price-yearly.svg",
-    "/images/entities/devices.svg",
-    "/images/entities/history.svg",
-    "/images/entities/templates.svg"
+    "/images/entities/tpl-early-morning.svg",
+    "/images/entities/tpl-work.svg",
+    "/images/entities/tpl-personal.svg",
+    "/images/entities/format-print.svg",
+    "/images/entities/format-pdf.svg",
+    "/images/entities/format-ics.svg",
+    "/images/entities/row-8.svg",
+    "/images/entities/row-9.svg",
+    "/images/entities/row-12.svg",
+    "/images/entities/row-13.svg",
+    "/images/entities/row-15.svg",
+    "/images/entities/row-17.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-yearly.svg",
+    "/images/entities/cmp-presets.svg",
+    "/images/entities/cmp-history.svg",
+    "/images/entities/cmp-devices.svg",
+    "/images/entities/cmp-views.svg"
   ],
   "missing": []
 }

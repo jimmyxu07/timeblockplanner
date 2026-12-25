@@ -1,8 +1,8 @@
 {
-  "title": "Timeblockplanner — Free Online Time Block Planner",
-  "description": "A free online time block planner for your day: labeled, editable blocks, saved in your browser, printable and exportable. No signup.",
+  "title": "Timeblockplanner – Free Online Time Block Planner",
+  "description": "Plan today in time blocks right in your browser. Load a ready-made daily template, adjust the blocks, then print or export your plan — free, no signup.",
   "brandName": "Timeblockplanner",
-  "domain": "timeblockplanner.shipsite-preview.dev",
+  "domain": "timeblockplanner.online",
   "language": "en",
   "locales": [],
   "routes": [
@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:254ee751974f733e4404983ccdea20581d06e03fdf271148104c90956d77935b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/contact/",
@@ -240,46 +240,45 @@
   "navMore": [],
   "design": {
     "background": "#e9ece6",
-    "surface": "#f9faf7",
+    "surface": "#fbfcf9",
     "text": "#1e2a24",
     "accent": "#17594a",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "One centered content column with a single dominant tool card",
-    "navigationModel": "Slim one-row header: mark and wordmark left, three grouped l",
-    "heroComposition": "Tool-stage: one compact H1 line naming the tool, then the to",
-    "radiusFamily": "One generous 14px radius on the tool card and panels, 8px on",
-    "buttonGeometry": "Filled rectangles, 8px radius, 48px minimum height; the prim",
-    "surfaceTreatment": "Flat paper-white surfaces one tone step above the sage groun",
-    "backgroundTexture": "None: flat light sage. The only recurring mark is the deep s",
-    "dataDisplay": "Tabular figures everywhere; the day grid and comparison tabl",
-    "iconLanguage": "Thin 1.5px stroke glyphs in ink green (printer, download, ca",
+    "layoutArchetype": "tool-stage home: the planner is one large paper sheet centre",
+    "navigationModel": "one slim header row, mark and wordmark left, four grouped li",
+    "heroComposition": "one compact h1 that reads as the tool's title, then the plan",
+    "radiusFamily": "one generous 14px radius on the planner sheet and cards, 8px",
+    "buttonGeometry": "filled rectangles, 8px radius, 48px minimum height; the prim",
+    "surfaceTreatment": "the planner sheet is surface #fbfcf9, one tone step above th",
+    "backgroundTexture": "a faint ruled hour-grid: the ground carries the planner page",
+    "dataDisplay": "blocks as colored labeled bars on an hourly timeline; compar",
+    "iconLanguage": "2px-stroke line glyphs drawn to match the paper grid; no fil",
     "sectionSequence": [
-      "tool",
+      "tool-stage",
       "how-it-works",
-      "where-your-plan-lives",
-      "example-day",
-      "the-method",
-      "export",
+      "template",
+      "method",
+      "plans",
       "faq",
       "closing"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "A new block settles onto the rail with a short 160ms ease",
-      "Hover highlights the hour row under the pointer",
-      "Buttons deepen their fill when pressed; nothing else moves"
+      "a new block settles into its slot with a short fade-and-drop",
+      "the amber highlight sweeps across a newly loaded template bl",
+      "button presses deepen their fill, 150ms"
     ],
-    "typeScale": 1.4,
-    "headingWeight": 600,
+    "typeScale": 1.5,
+    "headingWeight": 700,
     "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1160,
+    "contentMeasure": 68,
+    "maxWidth": 1180,
     "colors": {
       "background": "#e9ece6",
-      "surface": "#f9faf7",
+      "surface": "#fbfcf9",
       "text": "#1e2a24",
       "accent": "#17594a",
       "secondary": "#b26206",
@@ -288,36 +287,35 @@
         "from": "#d0dad3",
         "to": "#aac0b7"
       },
-      "font": "'Atkinson Hyperlegible', 'Segoe UI', sans-serif",
-      "headingFont": "'Gantari', 'Avenir Next', 'Segoe UI', sans-serif"
+      "font": "'Atkinson Hyperlegible', system-ui, sans-serif",
+      "headingFont": "Gantari, system-ui, sans-serif"
     },
     "variantDefaults": {
-      "hero": "tool-stage: one H1 line, then the tool card at near-full con",
+      "hero": "one compact line reading as the tool's title, centred, no le",
+      "tool": "paper planner sheet: surface card, hourly timeline left, edi",
       "faq": "quiet accordion on the ground, question rows one tone above",
-      "table": "paper surface, tabular figures, header row in text-soft, no",
-      "tool": "",
-      "nav": "",
-      "footer": ""
+      "cards": "flat surface cards one tone above the ground, no icon tiles",
+      "footer": "deeper sage band with three link groups and the smallprint"
     },
-    "aestheticDirection": "ink-ruler morning",
+    "aestheticDirection": "",
     "customDialect": {
       "space": {
         "related": 1,
         "group": 1.1,
-        "section": 1.15
+        "section": 1.2
       },
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0.08,
       "motion": {
         "duration": 0.8,
-        "distance": 1,
+        "distance": 0.8,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Give every hour a job.",
-      "lede": "Lay out today in labeled time blocks, save it in your browser, and print or export it — free, no signup."
+      "headline": "Every hour a job.",
+      "lede": "Lay today's hours on the grid, drag them into place, and print or export the plan — free, no signup."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -330,9 +328,93 @@
           "type": "nav"
         },
         {
+          "type": "hero",
+          "variant": "tool-stage",
+          "source": "opening",
+          "emphasis": "lead"
+        },
+        {
           "type": "tool",
-          "emphasis": "lead",
+          "variant": "day-grid-paper",
+          "source": "opening",
           "capability": "day-planner"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain-numbered-rows",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "quiet-side-note",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "template"
+                },
+                {
+                  "type": "table",
+                  "source": "template"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "template-aside",
+                  "source": "template",
+                  "label": "Load daily template"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "three-habits",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "variant": "quiet-side-note",
+          "source": "plans"
+        },
+        {
+          "type": "faq",
+          "variant": "quiet-accordion"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-line",
+          "source": "closing"
         },
         {
           "type": "footer"
@@ -341,7 +423,7 @@
     }
   },
   "routeCompositions": {
-    "/": {
+    "/printable/": {
       "root": {
         "type": "shell",
         "children": [
@@ -349,82 +431,41 @@
             "type": "nav"
           },
           {
-            "type": "tool",
-            "emphasis": "lead",
-            "capability": "day-planner"
-          },
-          {
             "type": "hero",
             "variant": "tool-stage",
+            "source": "why-print",
             "emphasis": "lead"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "plain numbered rows",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "where-your-plan-lives"
-                  }
-                ]
-              }
-            ]
+            "type": "tool",
+            "variant": "day-grid-print-preset",
+            "source": "why-print",
+            "capability": "day-planner"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "table",
-                "source": "example-day",
-                "span": 8,
-                "mobilePresentation": "cards"
-              },
-              {
-                "type": "cards",
-                "variant": "stacked export cards",
-                "source": "export",
-                "span": 4
-              }
-            ]
+            "type": "steps",
+            "variant": "plain-numbered-rows",
+            "source": "how-to-print"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "source": "the-method",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "editorial day-rail drawing in a paper panel",
-                "source": "the-method",
-                "span": 5
-              }
-            ]
+            "type": "table",
+            "source": "formats"
+          },
+          {
+            "type": "cards",
+            "variant": "sample-day-blocks",
+            "source": "example-day"
           },
           {
             "type": "faq",
-            "variant": "quiet accordion on the ground"
+            "variant": "quiet-accordion",
+            "source": "faq"
           },
           {
             "type": "actions",
-            "variant": "one closing line whose action says the tool's own verb and s",
-            "source": "closing"
+            "variant": "closing-line",
+            "source": "faq",
+            "label": "Print your day plan"
           },
           {
             "type": "footer"
@@ -441,37 +482,23 @@
           },
           {
             "type": "hero",
-            "variant": "compact one-line headline over the light ground",
+            "variant": "compact",
+            "source": "plans",
             "emphasis": "lead"
           },
           {
             "type": "cards",
-            "variant": "side-by-side plan cards with a monthly/annual billing toggle",
-            "source": "plans",
-            "span": 12,
-            "motion": "the toggle swaps prices and checkout actions together"
-          },
-          {
-            "type": "actions",
-            "variant": "one checkout action per plan, attached to its card",
-            "source": "checkout"
+            "variant": "plan-cards",
+            "source": "plans"
           },
           {
             "type": "table",
-            "variant": "difference rows only, recommended column tinted",
-            "source": "compare",
-            "span": 12,
-            "mobilePresentation": "cards"
+            "source": "comparison"
           },
           {
             "type": "prose",
-            "source": "trust",
-            "emphasis": "quiet",
-            "span": 8
-          },
-          {
-            "type": "faq",
-            "variant": "collapsed accordion"
+            "variant": "quiet-side-note",
+            "source": "checkout"
           },
           {
             "type": "footer"
@@ -487,51 +514,63 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "compact",
-            "emphasis": "lead"
-          },
-          {
             "type": "row",
             "children": [
               {
-                "type": "form",
-                "span": 6,
-                "capability": "contact-message",
+                "type": "group",
+                "span": 7,
                 "children": [
                   {
-                    "type": "input",
-                    "label": "Your name",
-                    "name": "name",
-                    "required": true
+                    "type": "prose",
+                    "source": "write-about"
                   },
                   {
-                    "type": "input",
-                    "label": "Your email",
-                    "name": "email",
-                    "required": true,
-                    "inputType": "email"
-                  },
-                  {
-                    "type": "textarea",
-                    "label": "Your message",
-                    "name": "message",
-                    "required": true
+                    "type": "form",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "select",
+                        "label": "What is this about",
+                        "name": "topic",
+                        "required": true,
+                        "options": [
+                          "[object Object]",
+                          "[object Object]",
+                          "[object Object]",
+                          "[object Object]"
+                        ]
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "type": "group",
-                "span": 6,
+                "span": 5,
                 "children": [
                   {
                     "type": "prose",
-                    "source": "what-to-write-about"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cannot-help-with",
-                    "emphasis": "quiet"
+                    "variant": "quiet-side-note",
+                    "source": "not-covered"
                   }
                 ]
               }
@@ -543,7 +582,7 @@
         ]
       }
     },
-    "/privacy/": {
+    "/": {
       "root": {
         "type": "shell",
         "children": [
@@ -552,114 +591,92 @@
           },
           {
             "type": "hero",
-            "variant": "compact",
+            "variant": "tool-stage",
+            "source": "opening",
             "emphasis": "lead"
           },
           {
-            "type": "prose",
-            "source": "your-plans"
+            "type": "tool",
+            "variant": "day-grid-paper",
+            "source": "opening",
+            "capability": "day-planner"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain-numbered-rows",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "quiet-side-note",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "template"
+                  },
+                  {
+                    "type": "table",
+                    "source": "template"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "template-aside",
+                    "source": "template",
+                    "label": "Load daily template"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "three-habits",
+            "source": "method"
           },
           {
             "type": "prose",
-            "source": "what-we-collect"
+            "variant": "quiet-side-note",
+            "source": "plans"
           },
           {
-            "type": "prose",
-            "source": "cookies"
+            "type": "faq",
+            "variant": "quiet-accordion"
           },
           {
-            "type": "prose",
-            "source": "your-choices"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "paid-plans"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-store"
-          },
-          {
-            "type": "prose",
-            "source": "clearing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "compact",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "cancelling"
-          },
-          {
-            "type": "prose",
-            "source": "refunds"
-          },
-          {
-            "type": "prose",
-            "source": "where-to-write"
+            "type": "actions",
+            "variant": "closing-line",
+            "source": "closing"
           },
           {
             "type": "footer"
@@ -671,18 +688,19 @@
   "capabilities": [
     {
       "id": "contact-message",
-      "title": "Contact form",
-      "summary": "Collects the visitor's name, email and message for the site's contact endpoint; the endpoint delivers the message and returns the sent confirmation.",
+      "title": "Message form",
+      "summary": "Hands the visitor's message to the platform contact delivery: the composed message is normalized client-side and sent through the site's contact form (data-shipsite-contact) to the owner's monitored inbox.",
       "operation": "text-transform",
       "params": {
         "pipeline": [
           "trim",
           "collapse-whitespace"
-        ]
+        ],
+        "sourceInput": "message"
       },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Only the fields you type are sent; nothing else is collected.",
+      "privacyNote": "The message goes only to the site owner's contact inbox; nothing is added to a marketing list.",
       "inputs": [
         {
           "id": "name",
@@ -697,6 +715,30 @@
           "required": true
         },
         {
+          "id": "topic",
+          "kind": "select",
+          "label": "What is this about",
+          "required": true,
+          "options": [
+            {
+              "value": "bug",
+              "label": "Something looks wrong"
+            },
+            {
+              "value": "feature",
+              "label": "A feature I wish existed"
+            },
+            {
+              "value": "billing",
+              "label": "Plan or billing"
+            },
+            {
+              "value": "privacy",
+              "label": "Privacy request"
+            }
+          ]
+        },
+        {
           "id": "message",
           "kind": "text",
           "label": "Your message",
@@ -706,26 +748,26 @@
       "outputs": [
         {
           "kind": "text",
-          "label": "Confirmation"
+          "label": "Sent confirmation"
         }
       ],
       "states": {
-        "idle": "Empty form with labeled fields",
-        "working": "Sending…",
-        "success": "Your message has been sent. We reply within two working days.",
-        "error": "Something went wrong — write to hello@ instead.",
-        "empty": "No result yet"
+        "idle": "The form waits with labeled empty fields",
+        "working": "A status line says the message is being sent",
+        "success": "The status line confirms the message was sent and when to expect a reply",
+        "error": "The status line names the missing or invalid field",
+        "empty": "unused"
       },
       "validation": [
         {
           "id": "email-shape",
-          "rule": "email must contain @",
-          "message": "Enter a valid email address so we can reply."
+          "rule": "email contains @",
+          "message": "Enter an email address we can reply to."
         }
       ],
       "limits": {
         "maxInputBytes": 20000,
-        "notes": "One message per submission."
+        "notes": "Long messages are truncated at the limit with a visible notice."
       },
       "telemetry": [
         "contact-submit"
@@ -735,49 +777,84 @@
   "toolSpecs": [
     {
       "id": "day-planner",
-      "title": "Day planner",
+      "title": "Day planner grid",
       "jtbd": "The visitor lays today's hours onto an editable day grid as labeled, draggable time blocks (by dragging the timeline, clicking, or typing one task per line), saves the plan in the browser, and prints it or exports it as a PDF or .ics file.",
       "inputs": [
         {
-          "id": "start",
-          "kind": "number",
-          "label": "Day starts at",
-          "required": true
-        },
-        {
-          "id": "end",
-          "kind": "number",
-          "label": "Day ends at",
-          "required": true
-        },
-        {
-          "id": "tasks",
+          "id": "blocks-text",
           "kind": "text",
-          "label": "One task per line",
-          "placeholder": "9:00-10:30 Deep work 14:00-15:00 Gym",
+          "label": "Type blocks",
+          "placeholder": "06:30-07:30 Morning routine 09:00-12:00 Deep work one task per line, start-end label",
           "multiline": true
         }
       ],
       "output": {
-        "label": "Today's plan",
-        "description": "An hour-by-hour grid of labeled blocks beside the inputs, with Save plan, Print / Save as PDF and Export .ics attached to it."
+        "label": "Day plan",
+        "description": "An hourly grid where each parsed line becomes a labeled draggable block with its start and end time; Save plan stores it in the browser, Print / PDF and Export .ics hand the same plan over as a file."
       },
       "acceptance": [
         {
-          "id": "typed-blocks-render",
+          "id": "type-two-blocks",
           "given": {
-            "start": "8",
-            "end": "17",
-            "tasks": "9:00-10:30 Deep work\n14:00-15:00 Gym"
+            "blocks-text": "09:00-12:00 Deep work\n13:00-14:00 Email"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "9:00"
+              "value": "Deep work"
             },
             {
               "kind": "contains",
-              "value": "10:30"
+              "value": "13:00"
+            },
+            {
+              "kind": "contains",
+              "value": "12:00"
+            },
+            {
+              "kind": "contains",
+              "value": "Email"
+            }
+          ]
+        },
+        {
+          "id": "ics-export",
+          "given": {
+            "blocks-text": "09:00-12:00 Deep work\n13:00-14:00 Email"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "BEGIN:VCALENDAR"
+            },
+            {
+              "kind": "contains",
+              "value": "Deep work"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Everything runs in the visitor's browser; the plan is stored in local browser storage and never sent to a server."
+    },
+    {
+      "id": "daily-template-loader",
+      "title": "Daily template loader",
+      "jtbd": "The visitor loads a ready-made daily template of early-morning, work and personal blocks into the planner grid with one click and adjusts each block to their own day.",
+      "inputs": [],
+      "output": {
+        "label": "Filled day grid",
+        "description": "One click fills the grid with early-morning, work and personal blocks (for example 06:30-07:30 Morning routine, 09:00-12:00 Deep work, 18:00-19:00 Wind down), each editable and draggable like any othe"
+      },
+      "acceptance": [
+        {
+          "id": "load-template",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Morning routine"
             },
             {
               "kind": "contains",
@@ -785,62 +862,26 @@
             },
             {
               "kind": "contains",
-              "value": "14:00"
+              "value": "Wind down"
             },
             {
-              "kind": "contains",
-              "value": "Gym"
+              "kind": "not-contains",
+              "value": "VCALENDAR"
             }
           ]
-        },
-        {
-          "id": "plan-persists-and-exports",
-          "given": {
-            "start": "8",
-            "end": "17",
-            "tasks": "9:00-10:30 Deep work"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Save plan"
-            },
-            {
-              "kind": "contains",
-              "value": "Export .ics"
-            },
-            {
-              "kind": "contains",
-              "value": "Print / Save as PDF"
-            }
-          ]
-        },
-        {
-          "id": "invalid-range-errors",
-          "given": {
-            "start": "15",
-            "end": "9",
-            "tasks": "9:00-10:30 Deep work"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Add tasks"
-            }
-          ],
-          "expectedState": "error"
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The plan is stored only in the visitor's own browser; nothing is uploaded."
+      "privacyNote": "Template data ships with the page and fills the grid client-side; nothing is sent anywhere."
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "The visitor lays today's hours onto an editable day grid as labeled, draggable time blocks (by dragging the timeline, clicking, or typing one task per line), saves the plan in the browser, and prints it or exports it as a PDF or .ics file."
+      "The visitor lays today's hours onto an editable day grid as labeled, draggable time blocks (by dragging the timeline, clicking, or typing one task per line), saves the plan in the browser, and prints it or exports it as a PDF or .ics file.",
+      "The visitor loads a ready-made daily template of early-morning, work and personal blocks into the planner grid with one click and adjusts each block to their own day."
     ],
     "requiresAuth": true,
     "requiresBilling": false
@@ -850,13 +891,13 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "0e48142a6e145b2f881205c200fe0aac5506f26257c1c34f4bcc83c59fb7b8a6",
+  "demandSelectionHash": "13f7163a6a686e56aa98c6bdd4d8ceaab51c4d71352e62086a7df9735f44bb8f",
   "assetPlan": [
     {
-      "path": "/images/entities/8-00-9-30.svg",
-      "subject": "8:00–9:30",
+      "path": "/images/entities/tpl-early-morning.svg",
+      "subject": "Early morning",
       "purpose": "",
-      "alt": "8:00–9:30",
+      "alt": "Early morning",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -865,16 +906,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "8:00–9:30",
+      "recordKey": "tpl-early-morning",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/9-30-10-00.svg",
-      "subject": "9:30–10:00",
+      "path": "/images/entities/tpl-work.svg",
+      "subject": "Work",
       "purpose": "",
-      "alt": "9:30–10:00",
+      "alt": "Work",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -883,16 +924,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "9:30–10:00",
+      "recordKey": "tpl-work",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/10-00-11-30.svg",
-      "subject": "10:00–11:30",
+      "path": "/images/entities/tpl-personal.svg",
+      "subject": "Personal",
       "purpose": "",
-      "alt": "10:00–11:30",
+      "alt": "Personal",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -901,16 +942,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "10:00–11:30",
+      "recordKey": "tpl-personal",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/11-30-12-00.svg",
-      "subject": "11:30–12:00",
+      "path": "/images/entities/format-print.svg",
+      "subject": "Print",
       "purpose": "",
-      "alt": "11:30–12:00",
+      "alt": "Print",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -919,13 +960,85 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "11:30–12:00",
+      "recordKey": "format-print",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/12-00-13-00.svg",
+      "path": "/images/entities/format-pdf.svg",
+      "subject": "PDF",
+      "purpose": "",
+      "alt": "PDF",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-pdf",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/format-ics.svg",
+      "subject": ".ics file",
+      "purpose": "",
+      "alt": ".ics file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-ics",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-8.svg",
+      "subject": "8:00–9:00",
+      "purpose": "",
+      "alt": "8:00–9:00",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-8",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-9.svg",
+      "subject": "9:00–12:00",
+      "purpose": "",
+      "alt": "9:00–12:00",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-9",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-12.svg",
       "subject": "12:00–13:00",
       "purpose": "",
       "alt": "12:00–13:00",
@@ -937,16 +1050,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "12:00–13:00",
+      "recordKey": "row-12",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/13-00-14-30.svg",
-      "subject": "13:00–14:30",
+      "path": "/images/entities/row-13.svg",
+      "subject": "13:00–15:00",
       "purpose": "",
-      "alt": "13:00–14:30",
+      "alt": "13:00–15:00",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -955,16 +1068,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "13:00–14:30",
+      "recordKey": "row-13",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/14-30-15-00.svg",
-      "subject": "14:30–15:00",
+      "path": "/images/entities/row-15.svg",
+      "subject": "15:00–17:00",
       "purpose": "",
-      "alt": "14:30–15:00",
+      "alt": "15:00–17:00",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -973,16 +1086,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "14:30–15:00",
+      "recordKey": "row-15",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/15-00-16-30.svg",
-      "subject": "15:00–16:30",
+      "path": "/images/entities/row-17.svg",
+      "subject": "17:00–18:00",
       "purpose": "",
-      "alt": "15:00–16:30",
+      "alt": "17:00–18:00",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -991,31 +1104,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "15:00–16:30",
+      "recordKey": "row-17",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/16-30-17-00.svg",
-      "subject": "16:30–17:00",
-      "purpose": "",
-      "alt": "16:30–17:00",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "16:30–17:00",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/price-monthly.svg",
+      "path": "/images/entities/cmp-price.svg",
       "subject": "Monthly price",
       "purpose": "",
       "alt": "Monthly price",
@@ -1027,13 +1122,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "price-monthly",
+      "recordKey": "cmp-price",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/price-yearly.svg",
+      "path": "/images/entities/cmp-yearly.svg",
       "subject": "Yearly price",
       "purpose": "",
       "alt": "Yearly price",
@@ -1045,16 +1140,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "price-yearly",
+      "recordKey": "cmp-yearly",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/devices.svg",
-      "subject": "Devices",
+      "path": "/images/entities/cmp-presets.svg",
+      "subject": "Template presets",
       "purpose": "",
-      "alt": "Devices",
+      "alt": "Template presets",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1063,16 +1158,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "devices",
+      "recordKey": "cmp-presets",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/history.svg",
-      "subject": "Plan history",
+      "path": "/images/entities/cmp-history.svg",
+      "subject": "Saved days history",
       "purpose": "",
-      "alt": "Plan history",
+      "alt": "Saved days history",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1081,16 +1176,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "history",
+      "recordKey": "cmp-history",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/templates.svg",
-      "subject": "Premium templates per month",
+      "path": "/images/entities/cmp-devices.svg",
+      "subject": "Sync devices",
       "purpose": "",
-      "alt": "Premium templates per month",
+      "alt": "Sync devices",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1099,18 +1194,37 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "templates",
+      "recordKey": "cmp-devices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-views.svg",
+      "subject": "Calendar views",
+      "purpose": "",
+      "alt": "Calendar views",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-views",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#e9ece6;--surface:#f9faf7;--text:#1e2a24;--accent:#17594a;--accent-deep:#114538;--secondary:#b26206;--line:#c6cfbf;--text-soft:#516157;--radius-card:14px;--radius-ctl:8px;}",
+  "recipeCss": ":root{--background:#e9ece6;--surface:#fbfcf9;--text:#1e2a24;--text-soft:#516157;--accent:#17594a;--accent-deep:#114538;--on-accent:#f6f4ec;--secondary:#b26206;--line:#d6dcd2;--radius-card:14px;--radius-ctl:8px}\nhtml{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;line-height:1.6}\nbody{background-image:repeating-linear-gradient(to bottom, transparent 0 96px, rgba(30,42,36,0.06) 96px 97px)}\nh1,h2,h3{font-family:Gantari,system-ui,sans-serif;font-weight:700;letter-spacing:-0.015em;color:var(--text)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-ctl);min-height:48px;font-weight:700}\n.ss-primary:hover{background:var(--accent-deep)}\n.ss-primary:active{background:#0d382d}\n.ss-primary[aria-disabled=\"true\"]{opacity:.5}\n.ss-secondary{color:var(--accent);text-decoration:underline;text-underline-offset:3px}\n.ss-tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card)}\n.ss-field input,.ss-field textarea,.ss-field select{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-ctl);color:var(--text);min-height:44px}\n.ss-field input:focus-visible,.ss-field textarea:focus-visible,.ss-field select:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}\n.ss-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}\ninput[type=range]{accent-color:var(--accent);height:44px}\ninput[type=range]::-webkit-slider-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--surface)}\n.block{background:var(--secondary);color:#2b1600;border-radius:6px}\n.block--work{background:#cfe3db;color:#114538}\n.block--personal{background:#e5d9c3;color:#3a2c12}\n.block[draggable=true]:active{outline:2px solid var(--accent-deep)}\na:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n@media print{.ss-header,.ss-hero-intro,.ss-section,footer{display:none}.ss-tool{border:none}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
       "contact-message",
-      "day-planner"
+      "day-planner",
+      "daily-template-loader"
     ],
     "authE2E": false,
     "billingE2E": false,
@@ -1171,15 +1285,14 @@
       ]
     }
   ],
-  "footerNote": "Timeblockplanner is an independent site with no affiliation to Cal Newport or any planner publisher. Your plans are saved in your own browser.",
+  "footerNote": "Timeblockplanner is an independent site, not affiliated with the published Time-Block Planner book. Plans are saved in your own browser; nothing you type is uploaded.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
+      "google_sign_in"
+    ],
+    "reviewPricing": true
   },
   "analyticsTags": {
     "ga4": "G-SM1ELVTXYQ",

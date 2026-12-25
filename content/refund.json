@@ -1,33 +1,53 @@
 {
-  "title": "Refund Policy — Timeblockplanner",
-  "description": "How refunds and cancellations work for Timeblockplanner Plus and Pro plans, including the $1 first month.",
-  "h1": "Refund Policy",
-  "heroText": "How to cancel a paid plan and what happens to a charge.",
+  "title": "Refunds – Timeblockplanner",
+  "description": "Refund and cancellation terms for Timeblockplanner paid plans. Cancel a monthly or yearly plan anytime; refunds are handled through the contact page.",
+  "h1": "Refunds",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
+      "id": "plans",
+      "title": "What the paid plans are",
+      "body": "Timeblockplanner is free to use, and two paid plans add more room: Plus at $5 a month or $50 a year, and Pro at $10 a month or $100 a year. Paid features include longer saved days history, more synced devices and extra planner views. These are subscriptions that renew until you cancel."
+    },
+    {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "You can cancel any plan yourself, at any time, from your account. Cancelling stops all future charges immediately, and your paid features stay on until the end of the period you already paid for."
+      "body": "You can cancel a paid plan at any time. Cancelling stops the next charge; your plan stays active until the end of the period you already paid for. You keep your saved days history for that time, so there is no need to wait until just before renewal."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "If a renewal charge went out by mistake, or the plan is not what this site described, write to us through the form on the [contact page](/contact/) within 14 days of the charge, naming the date, the amount and the email address on the plan, and we will refund it. The $1 first-month offer is charged once and only to new customers; after the first month the plan renews at its regular price unless cancelled."
+      "id": "refund-policy",
+      "title": "When we refund",
+      "body": "If a charge went out in error, if you were billed after cancelling, or if the tool did not work for you, write to us through the form on the [contact page](/contact/) within 30 days of the charge and we will refund it. Include the email address you paid with and the date of the charge so we can find the payment. Refunds go back to the original payment method and usually appear within a few business days, depending on your bank."
     },
     {
-      "id": "where-to-write",
-      "title": "Where to write",
-      "body": "Every refund or billing question goes through the contact form. Please include the email address the plan is on so the charge can be found; no other channel is monitored for billing."
+      "id": "no-refund-needed",
+      "title": "No charge to reverse",
+      "body": "The free planner needs no account and no payment method, so there is nothing to cancel or refund for normal use of the daily planner, the printable planner export or a loaded template."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel my plan?",
+      "answer": "Cancel from your account settings, or write to us through the [contact page](/contact/) form if you cannot find it. Cancelling stops future charges, and your plan runs until the end of the period you paid for. You are not charged again after that."
+    },
+    {
+      "question": "Can I get a refund after I forgot to cancel?",
+      "answer": "Write to us within 30 days of the charge through the [contact page](/contact/) and include the email you paid with. Charges made in error or shortly after you meant to cancel are refunded. We judge each request on its own facts and err on the side of the customer."
+    },
+    {
+      "question": "Do I need an account for the free planner?",
+      "answer": "No. The free planner runs without an account, a sign-in or a payment method, and your plan is saved in your own browser. Payment only comes in if you choose a paid plan for the longer history and extra views."
+    },
+    {
+      "question": "Where do refunds go?",
+      "answer": "Back to the card or payment method you paid with. Banks usually show the refund within a few business days; if it has not arrived after ten, contact us again with the same details and we will check with the payment provider."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Timeblockplanner"
-    }
+    "@type": "WebPage",
+    "name": "Refunds – Timeblockplanner",
+    "url": "https://timeblockplanner.online/refund/"
   }
 }

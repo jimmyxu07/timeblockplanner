@@ -5,18 +5,19 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Contact form",
-    "summary": "Collects the visitor's name, email and message for the site's contact endpoint; the endpoint delivers the message and returns the sent confirmation.",
+    "title": "Message form",
+    "summary": "Hands the visitor's message to the platform contact delivery: the composed message is normalized client-side and sent through the site's contact form (data-shipsite-contact) to the owner's monitored inbox.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
         "trim",
         "collapse-whitespace"
-      ]
+      ],
+      "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Only the fields you type are sent; nothing else is collected.",
+    "privacyNote": "The message goes only to the site owner's contact inbox; nothing is added to a marketing list.",
     "inputs": [
       {
         "id": "name",
@@ -31,6 +32,30 @@ export const capabilityContracts: CapabilityContract[] = [
         "required": true
       },
       {
+        "id": "topic",
+        "kind": "select",
+        "label": "What is this about",
+        "required": true,
+        "options": [
+          {
+            "value": "bug",
+            "label": "Something looks wrong"
+          },
+          {
+            "value": "feature",
+            "label": "A feature I wish existed"
+          },
+          {
+            "value": "billing",
+            "label": "Plan or billing"
+          },
+          {
+            "value": "privacy",
+            "label": "Privacy request"
+          }
+        ]
+      },
+      {
         "id": "message",
         "kind": "text",
         "label": "Your message",
@@ -40,26 +65,26 @@ export const capabilityContracts: CapabilityContract[] = [
     "outputs": [
       {
         "kind": "text",
-        "label": "Confirmation"
+        "label": "Sent confirmation"
       }
     ],
     "states": {
-      "idle": "Empty form with labeled fields",
-      "working": "Sending…",
-      "success": "Your message has been sent. We reply within two working days.",
-      "error": "Something went wrong — write to hello@ instead.",
-      "empty": "No result yet"
+      "idle": "The form waits with labeled empty fields",
+      "working": "A status line says the message is being sent",
+      "success": "The status line confirms the message was sent and when to expect a reply",
+      "error": "The status line names the missing or invalid field",
+      "empty": "unused"
     },
     "validation": [
       {
         "id": "email-shape",
-        "rule": "email must contain @",
-        "message": "Enter a valid email address so we can reply."
+        "rule": "email contains @",
+        "message": "Enter an email address we can reply to."
       }
     ],
     "limits": {
       "maxInputBytes": 20000,
-      "notes": "One message per submission."
+      "notes": "Long messages are truncated at the limit with a visible notice."
     },
     "telemetry": [
       "contact-submit"

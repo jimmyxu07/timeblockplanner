@@ -17,37 +17,36 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Four steps, all on this page. No download, no account, nothing to configure.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Set a block by dragging",
-          "body": "Drag on the timeline to open a block at the hour you want. Every block carries a label and a start and end time, and the grid shows your whole day hour by hour."
+          "body": "Drag on the timeline to open a block at the hour you want. Every block carries a label and a start and end time, and the grid shows your whole day hour by hour.",
+          "title": "Set a block by dragging"
         },
         {
-          "title": "Or type one task per line",
-          "body": "Prefer typing? Paste or type your task list, one task per line, and each line becomes its own block on the grid. Name it once and it stays on the plan."
+          "body": "Prefer typing? Paste or type your task list, one task per line, and each line becomes its own block on the grid. Name it once and it stays on the plan.",
+          "title": "Or type one task per line"
         },
         {
-          "title": "Adjust until the day fits",
-          "body": "Drag a block to move it, drag its edge to stretch it, click to relabel it. When a meeting overruns, the block moves with one gesture instead of a rewrite."
+          "body": "Drag a block to move it, drag its edge to stretch it, click to relabel it. When a meeting overruns, the block moves with one gesture instead of a rewrite.",
+          "title": "Adjust until the day fits"
         },
         {
-          "title": "Save the plan",
-          "body": "Your plan is saved in this browser as you work, so closing the tab does not lose it. When it looks right, take it off the screen — printing and file export are one click away, covered below."
+          "body": "Your plan is saved in this browser as you work, so closing the tab does not lose it. When it looks right, take it off the screen — printing and file export are one click away, covered below.",
+          "title": "Save the plan"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
+      "body": "The plan is written to your browser's local storage, the same place a text editor keeps a draft. No account is created, no email is asked for, and no server holds a copy of your day. That is also the privacy story in one line: there is nothing on our side to leak, and the details are in the [privacy policy](/privacy/).",
       "id": "where-your-plan-lives",
-      "title": "Your plan stays on your device",
-      "body": "The plan is written to your browser's local storage, the same place a text editor keeps a draft. No account is created, no email is asked for, and no server holds a copy of your day. That is also the privacy story in one line: there is nothing on our side to leak, and the details are in the [privacy policy](/privacy/)."
+      "title": "Your plan stays on your device"
     },
     {
-      "id": "example-day",
-      "title": "An hour by hour schedule, worked out",
       "body": "Time blocking works best when the blocks are honest about what a day can hold. Here is a workday laid out the way a knowledge worker might plan it, with the hardest thinking placed early.",
+      "id": "example-day",
       "table": {
         "caption": "Example: one planned workday",
         "columns": [
@@ -120,50 +119,51 @@
             ]
           }
         ]
-      }
+      },
+      "title": "An hour by hour schedule, worked out"
     },
     {
+      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. He describes the practice in his books and writing; this site makes the grid editable and free.",
       "id": "the-method",
-      "title": "The time blocking method",
-      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. [His own planner page](https://www.timeblockplanner.com/) describes the practice directly.",
       "items": [
         {
-          "title": "Give every hour a job",
-          "body": "An unplanned hour defaults to email and chat. A labeled block makes the choice once, in advance."
+          "body": "An unplanned hour defaults to email and chat. A labeled block makes the choice once, in advance.",
+          "title": "Give every hour a job"
         },
         {
-          "title": "Protect one deep work block",
-          "body": "Even a single 90-minute focus block before lunch changes what a day produces."
+          "body": "Even a single 90-minute focus block before lunch changes what a day produces.",
+          "title": "Protect one deep work block"
         },
         {
-          "title": "Let blocks be wrong",
-          "body": "A plan that runs over is normal. Move the block, keep the rest of the day honest."
+          "body": "A plan that runs over is normal. Move the block, keep the rest of the day honest.",
+          "title": "Let blocks be wrong"
         }
-      ]
+      ],
+      "title": "The time blocking method"
     },
     {
-      "id": "export",
-      "title": "Print it, save it as a PDF, or add it to your calendar",
       "body": "A plan you cannot carry is a plan you abandon, so the finished grid leaves this page in three standard formats, all produced by your browser.",
+      "id": "export",
       "items": [
         {
-          "title": "Print",
-          "body": "A clean one-page printout of today's grid, sized for paper, for a desk copy."
+          "body": "A clean one-page printout of today's grid, sized for paper, for a desk copy.",
+          "title": "Print"
         },
         {
-          "title": "PDF export",
-          "body": "The same one-page layout saved as a PDF file, ready to attach or archive."
+          "body": "The same one-page layout saved as a PDF file, ready to attach or archive.",
+          "title": "PDF export"
         },
         {
-          "title": ".ics file",
-          "body": "The blocks exported as a calendar file, so they appear alongside your existing events."
+          "body": "The blocks exported as a calendar file, so they appear alongside your existing events.",
+          "title": ".ics file"
         }
-      ]
+      ],
+      "title": "Print it, save it as a PDF, or add it to your calendar"
     },
     {
+      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) now — no signup, nothing to install.",
       "id": "closing",
-      "title": "Plan today in minutes",
-      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) now — no signup, nothing to install."
+      "title": "Plan today in minutes"
     }
   ],
   "faq": [

@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-25 · Home first-screen render cannot run: owner Cloudflare browser unavailable (cloud_browser_held); the corrected draft (h1 "Timeblockplanner", linky hover fix) is kept as the last draft of / and waits for a render when the  — why: render_draft and self_check_draft both refused with owner_browser_unavailable:cloud_browser_held on run day 2026-12-25; the design contract itself passed check_design cleanly. (from run_c8087c5b-77b-design)
 
 ## Lessons
 - 2026-12-24 · Analytics tags load client-side via components/site/AnalyticsTags.tsx (useEffect, gated on NEXT_PUBLIC_BUILD_ENV=production, reads lib/site-config.json analyticsTags): curl of a served page never shows the script tag — v — why: QA reported Clarity missing on the live page; the injected tag is invisible to server-side fetches, so the absence in curl output is not a regression. (from run_a7359d61-ffa)

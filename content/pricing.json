@@ -1,6 +1,6 @@
 {
   "title": "Pricing — Timeblockplanner Plus and Pro",
-  "description": "Free plans in your browser. Plus and Pro add more devices, longer plan history and premium templates. Try Plus for $1 in your first month.",
+  "description": "Free plans in your browser. Plus and Pro add more devices, longer plan history and premium templates. Plus is $5 a month, Pro is $10 a month.",
   "h1": "Timeblockplanner pricing",
   "heroText": "Plans for people who run their day on a time blocking planner: you build a daily schedule in the browser for free, and the paid plans add room to keep more history, plan on more devices and use premium printable planner templates.",
   "ctas": [
@@ -22,19 +22,19 @@
         },
         {
           "title": "Plus",
-          "body": "For one person planning every day. Your first month is $1, then $4 a month. 3 devices, 365 days of plan history, 20 premium templates per month."
+          "body": "For one person planning every day. $5 a month. 3 devices, 365 days of plan history, 20 premium templates per month."
         },
         {
           "title": "Plus Yearly",
-          "body": "Same as Plus, billed once a year. $3.33 a month, save 17%, billed $40 yearly. 3 devices, 365 days of plan history, 20 premium templates per month."
+          "body": "Same as Plus, billed once a year. $4.17 a month, save 17%, billed $50 yearly. 3 devices, 365 days of plan history, 20 premium templates per month."
         },
         {
           "title": "Pro",
-          "body": "For heavy planners who keep years of history. $8 a month. 10 devices, 3650 days of plan history, 200 premium templates per month."
+          "body": "For heavy planners who keep years of history. $10 a month. 10 devices, 3650 days of plan history, 200 premium templates per month."
         },
         {
           "title": "Pro Yearly",
-          "body": "Same as Pro, billed once a year. $6.67 a month, save 17%, billed $80 yearly. 10 devices, 3650 days of plan history, 200 premium templates per month."
+          "body": "Same as Pro, billed once a year. $8.33 a month, save 17%, billed $100 yearly. 10 devices, 3650 days of plan history, 200 premium templates per month."
         }
       ]
     },
@@ -127,8 +127,8 @@
             "cells": [
               "Monthly price",
               "$0",
-              "$4 a month",
-              "$8 a month"
+              "$5 a month",
+              "$10 a month"
             ],
             "status": "working",
             "recordKey": "price-monthly",
@@ -138,8 +138,8 @@
             "cells": [
               "Yearly price",
               "—",
-              "$40 a year ($3.33 a month)",
-              "$80 a year ($6.67 a month)"
+              "$50 a year ($4.17 a month)",
+              "$100 a year ($8.33 a month)"
             ],
             "status": "working",
             "recordKey": "price-yearly",
@@ -192,10 +192,6 @@
     {
       "question": "Is the planner really free?",
       "answer": "Yes. Building a daily schedule in the browser, dragging focus blocks onto the grid, printing the day planner and exporting PDF or .ics files are free with no signup. The paid plans add devices, plan history and premium printable planner templates; nothing about the planner itself is locked."
-    },
-    {
-      "question": "How does the intro price work?",
-      "answer": "New customers pay the intro price shown on the Plus card for their first month, once per customer: cancel and subscribe again later and you pay the going rate, not the deal. The first full-price charge lands exactly one month after the day you subscribe. Yearly plans do not have an intro price; they simply cost less per month than monthly billing."
     },
     {
       "question": "Can I cancel?",

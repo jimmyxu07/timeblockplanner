@@ -1,38 +1,64 @@
 {
-  "title": "Terms of Use — Timeblockplanner",
-  "description": "The terms for using Timeblockplanner's free planner and its Plus and Pro plans: what the service provides, billing and cancellation.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover both the free planner and the paid plans on Timeblockplanner.",
+  "title": "Terms of Use – Timeblockplanner",
+  "description": "The terms that govern use of Timeblockplanner and its paid plans.",
+  "h1": "Terms of use",
+  "heroText": "Short terms for a simple product: use the planner freely, pay for a plan only if you want what it adds, and cancel any time.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Timeblockplanner is an independent site run by its owner. It gives you a browser tool for time blocking: you lay labeled blocks onto a day grid, save the plan locally, and print or export it. The tool is provided as it is, and the site does not promise any particular result from following your plan."
+      "id": "use",
+      "title": "Using the site",
+      "body": "Timeblockplanner is offered as it stands, free to use without an account. You use the site for your own planning, not to resell or rebuild it, and you keep the rights to the plans you make."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans and billing",
-      "body": "Plus and Pro are subscriptions that renew automatically each billing period at the price shown at checkout until you cancel. You can cancel at any time; cancellation stops future charges and your paid features run to the end of the period you paid for. Prices are in US dollars."
+      "id": "subscriptions",
+      "title": "Paid plans",
+      "body": "A paid plan renews at its stated price for its billing period until cancelled, and cancelling stops the next charge. What each plan includes and limits is listed on the [pricing page](/pricing/). Refunds follow the [refund policy](/refund/)."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site for planning your own work. Do not attempt to break, overload or resell the service. Templates and other paid content are for your own use, not for redistribution."
+      "id": "independence",
+      "title": "Independence",
+      "body": "Timeblockplanner is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Sunsama, Motion, Reclaim.ai or any other planner or calendar product named on the site."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "Plans live in your browser, so clearing or losing browser data deletes them; keep exports of anything you need. To the extent the law allows, the site is not liable for lost plans or missed schedules, and billing questions are handled through the [contact page](/contact/) under the refund policy."
+      "id": "changes",
+      "title": "Changes",
+      "body": "These terms and the plans can change as the product changes; the prices shown at checkout are the ones that apply to your purchase."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Terms of Use",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Timeblockplanner"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of Use – Timeblockplanner",
+        "author": {
+          "@type": "Organization",
+          "name": "Timeblockplanner"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Timeblockplanner",
+          "url": "https://timeblockplanner.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Timeblockplanner",
+            "item": "https://timeblockplanner.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://timeblockplanner.online/terms/"
+          }
+        ]
+      }
+    ]
   }
 }

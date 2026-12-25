@@ -1,46 +1,68 @@
 {
   "title": "Contact Timeblockplanner",
-  "description": "Write to Timeblockplanner about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+  "description": "Write to Timeblockplanner about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Every message is read.",
   "h1": "Contact Timeblockplanner",
-  "heroText": "Use the form on this page to reach the person who runs Timeblockplanner. Every message is read by a human, and most get a reply within a few days.",
+  "heroText": "Use the message form on this page. Tell us what you were doing in the planner and what you expected, and we can actually fix or answer it.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "One subject per message helps a reply come faster.",
+      "id": "write-about",
+      "title": "What you can write about",
+      "body": "One subject per message works best.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us what you entered, what the tool produced, and what you expected instead."
+          "body": "Say what you entered, what the planner showed, and what you expected instead. A screenshot helps but the two details matter most."
         },
         {
           "title": "A missing feature",
-          "body": "Describe the job you were trying to finish; concrete requests shape what gets built next."
+          "body": "Tell us the task you were trying to finish. Requests shape what gets built next."
         },
         {
           "title": "A plan or billing question",
-          "body": "Include the email address used at checkout and roughly when the payment happened."
+          "body": "Include the plan name, the date of the charge and the amount, and what you expected to be charged."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what was shared and where, and we will confirm what is held and act on it. Your plan itself is saved only in your own browser."
+          "body": "Say what you want removed and the email the account is under, and we will confirm once it is done."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
+      "id": "not-covered",
       "title": "What we cannot help with",
-      "body": "We do not offer time-management coaching or productivity advice, and we cannot recover a plan deleted from your browser's storage — see the [privacy policy](/privacy/) for what is and is not stored. We also cannot speak for other planners or calendar apps mentioned on this site."
+      "body": "This is an independent site for its own planner, so we cannot help with accounts or data in other calendar or planner apps, and charge disputes outside the [refund policy](/refund/) are for your bank."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Timeblockplanner",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Timeblockplanner"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact Timeblockplanner",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Timeblockplanner",
+          "url": "https://timeblockplanner.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Timeblockplanner",
+            "item": "https://timeblockplanner.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://timeblockplanner.online/contact/"
+          }
+        ]
+      }
+    ]
   }
 }

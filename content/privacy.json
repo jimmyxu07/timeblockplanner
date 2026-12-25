@@ -1,43 +1,57 @@
 {
   "title": "Privacy Policy — Timeblockplanner",
-  "description": "How Timeblockplanner handles your plans and data: plans saved in your own browser, no tracking ads, and how to reach us.",
+  "description": "Privacy Policy for Timeblockplanner: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This page explains what Timeblockplanner stores and what it never collects.",
+  "heroText": "This page states the privacy policy for Timeblockplanner. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "your-plans",
-      "title": "Your plans stay in your browser",
-      "body": "The planner saves your time blocks in your own browser's local storage. Nothing you build on the free planner is uploaded to us; clear your browser data and the plans go with it, so export a PDF or .ics copy of anything you care about."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings and other inputs you enter to build a plan); technical data needed to serve the site (your IP address and basic request logs, kept briefly for security and abuse prevention); local storage on your own device, where a plan you build while signed out is saved and never sent to a server; and, for a paid account, your email address and your saved days, so the plan can keep history and sync between your devices. Clearing your browser data removes anything stored locally."
     },
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "The free planner needs no account. If you buy a paid plan, our payment provider Waffo processes the payment and we keep the email address and billing records tied to the subscription, so the plan and its history allowance work across your devices."
+      "id": "sharing",
+      "title": "Data Sharing and Sale",
+      "body": "We do not sell or share your data. Card payments are handled by our payment provider; we see only the fact and amount of a charge, never your card details."
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "The site runs no advertising trackers. The few technical cookies and local entries it uses are listed on the [cookie policy page](/cookies/)."
+      "id": "requests",
+      "title": "Deletion Requests",
+      "body": "Ask through the [contact form](/contact/) with the email the account is under, and we delete the account and its saved days and confirm by reply."
     },
     {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "Clear your browser storage at any time to remove local plans. To delete an account or ask anything else about this policy, write to us through the form on the [contact page](/contact/) and include the email address the plan is on."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "contact",
+      "title": "Contact",
+      "body": "Questions about this policy go to the operator through the [contact form](/contact/). This page states the policy in force; any change takes effect only when this page is updated."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Privacy Policy",
+    "dateModified": "2026-12-25",
     "publisher": {
       "@type": "Organization",
-      "name": "Timeblockplanner"
+      "name": "Timeblockplanner",
+      "url": "https://timeblockplanner.online/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Timeblockplanner",
+          "item": "https://timeblockplanner.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://timeblockplanner.online/privacy/"
+        }
+      ]
     }
   }
 }
