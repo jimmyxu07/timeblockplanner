@@ -217,35 +217,18 @@
 .plan-cta:active {
   background: var(--accent-press);
 }
-.plans-soon {
-  margin-top: 1rem;
-  text-align: center;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* A paid tier's inline answer to a click: the same coming-soon line, shown
-   briefly on that card with the focus moved onto it. A status note, styled to
-   fill the CTA row's place — not a button. */
-.plan-soon-inline {
+/* A paid tier's coming-soon state: quiet text in the CTA slot, no border,
+   no button styling, no click behaviour — so nothing on the card looks
+   clickable when it does nothing. */
+.plan-soon {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
   margin: 0;
-  padding: 10px 14px;
-  border: 2px dashed var(--accent);
-  border-radius: var(--radius-control);
-  color: var(--text);
+  color: var(--text-muted);
   font-weight: 600;
   text-align: center;
-}
-.plan-soon-inline:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.plan-soon-inline:focus:not(:focus-visible) {
-  outline: none;
 }
 
 /* ---------- notes and the comparison table ---------- */

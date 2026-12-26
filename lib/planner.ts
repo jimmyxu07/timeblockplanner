@@ -197,7 +197,7 @@ function stamp(date: Date, minutes: number): string {
 /** A floating-time .ics calendar (local times, no time zone offset) for today's blocks. */
 export function buildIcs(blocks: PlannerBlock[], date: Date): string {
   const now = new Date();
-  const ds = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}T${String(now.getUTCHours()).padStart(2, "0")}${String(now.getUTCMinutes()).padStart(2, "0")}Z`;
+  const ds = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}T${String(now.getUTCHours()).padStart(2, "0")}${String(now.getUTCMinutes()).padStart(2, "0")}00Z`;
   const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const lines: string[] = [
     "BEGIN:VCALENDAR",
