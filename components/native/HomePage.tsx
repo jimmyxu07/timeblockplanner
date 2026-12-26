@@ -44,6 +44,19 @@ export default function HomePage({ route, content, config }: { route: Route; con
         {closing ? (
           <Section id="closing" title={closing.title} band level={2} className="ss-closing">
             <div className="ss-closing-action ss-closing-prose">{prose(closing.body)}</div>
+            {content.dateModified ? (
+              <p className="page-updated">
+                Last updated{" "}
+                <time dateTime={content.dateModified}>
+                  {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-US", {
+                    timeZone: "UTC",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </time>
+              </p>
+            ) : null}
           </Section>
         ) : null}
       </main>

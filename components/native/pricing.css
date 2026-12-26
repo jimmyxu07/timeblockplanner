@@ -307,6 +307,10 @@
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.95rem;
+  /* Keep the short column labels ("Focus block") on one line on phones: the
+     body cells wrap instead, and the header column never squeezes its words
+     into two lines at ~390px. */
+  white-space: nowrap;
 }
 .pricing-table tbody th {
   font-weight: 600;

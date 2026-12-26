@@ -74,6 +74,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** ISO date (YYYY-MM-DD) the page's content was last meaningfully updated; renders as a visible marker. */
+  dateModified?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

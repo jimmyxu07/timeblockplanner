@@ -188,6 +188,7 @@
       "answer": "No. Timeblockplanner is an independent site with no affiliation to Cal Newport or the publishers of his books. The method this tool supports is the one his writing popularized, and his own planner page explains it; this site just makes the grid editable and free."
     }
   ],
+  "dateModified": "2026-12-25",
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
@@ -212,6 +213,11 @@
           "price": "0",
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "WebPage",
+        "name": "Timeblockplanner",
+        "dateModified": "2026-12-25"
       },
       {
         "@type": "FAQPage",

@@ -92,6 +92,7 @@ function latestCheckedAt(content: PageContent): string | null {
       if (match) candidates.push(match[0]);
     }
   };
+  add(content.dateModified);
   add(content.heroText);
   for (const section of content.sections ?? []) {
     add(section.body);
