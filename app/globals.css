@@ -540,6 +540,13 @@ a {
 .section-body p {
   margin: 0 0 0.9em;
 }
+/* Small entry link under a section's content (e.g. how-it-works → the guide). */
+.section-more {
+  margin: var(--space-m) 0 0;
+  max-width: 34rem;
+  font-size: 15px;
+  color: var(--text-muted);
+}
 .example-day {
   margin: 24px 0 0;
 }

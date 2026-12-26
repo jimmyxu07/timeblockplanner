@@ -89,6 +89,9 @@ function HomePageSection({ section }: { section: PageSection }) {
         <>
           <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
           <HowItWorksSketch />
+          <p className="section-more">
+            <a href="/cal-newport-time-block-planner/">Learn the method</a> — the time blocking practice behind this planner, step by step.
+          </p>
         </>
       ) : null}
       {section.items?.length ? (
