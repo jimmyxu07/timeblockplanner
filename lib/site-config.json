@@ -231,6 +231,17 @@
       "navLabel": "Cal Newport planner",
       "lastModified": "2026-12-25",
       "canonical": "/cal-newport-time-block-planner/"
+    },
+    {
+      "path": "/time-blocking/",
+      "contentKey": "time-blocking",
+      "role": "guide",
+      "title": "Time Blocking: The Hour-by-Hour Method, Step by Step",
+      "description": "What time blocking is, four rules for planning your day hour by hour, and how to run the method in a free online time block planner. No signup.",
+      "index": true,
+      "navLabel": "Time blocking",
+      "lastModified": "2026-12-26",
+      "canonical": "/time-blocking/"
     }
   ],
   "nav": [
@@ -241,6 +252,10 @@
     {
       "label": "Printable",
       "href": "/printable/"
+    },
+    {
+      "label": "Time blocking",
+      "href": "/time-blocking/"
     },
     {
       "label": "Pricing",
@@ -1144,6 +1159,10 @@
         {
           "label": "Printable",
           "href": "/printable/"
+        },
+        {
+          "label": "Time blocking",
+          "href": "/time-blocking/"
         },
         {
           "label": "Cal Newport planner",

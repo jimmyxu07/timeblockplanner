@@ -1,0 +1,128 @@
+{
+  "title": "Time Blocking: The Hour-by-Hour Method, Step by Step",
+  "description": "What time blocking is, four rules for planning your day hour by hour, and how to run the method in a free online time block planner. No signup.",
+  "h1": "Time Blocking: The Hour-by-Hour Planning Method, Step by Step",
+  "heroText": "Time blocking is the habit of giving every working hour a job before the day starts. Instead of managing a to-do list and hoping the hours sort themselves out, you assign each hour a named block — and the block is the commitment. This page teaches the method in four rules, walks through a full planned day, and shows you how to build it in a free online time block planner. No signup: open the planner and cut your first blocks as you read.",
+  "ctas": [
+    {
+      "label": "Open the free planner",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get the printable planner sheet",
+      "href": "/printable/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-time-blocking-is",
+      "title": "What time blocking is",
+      "body": "Before the day starts, you look at the hours you intend to work and give each one a task: 9:00–10:30 draft the report, 10:30–10:45 break, 10:45–12:00 keep drafting. That is the whole method. You are no longer managing a list of things that need doing — you are managing hours, and each hour has a name. The reason it works is what happens to an hour with no name: it defaults to email and chat, because unassigned time gets consumed by whatever asks loudest. A labeled time block makes that choice once, in advance, when your head is clear — instead of re-deciding it every time you glance at the clock. The rest of this page is about doing it well and then doing it, on an hourly schedule you can actually edit."
+    },
+    {
+      "id": "the-four-rules",
+      "title": "Four rules for a day that holds",
+      "body": "You do not need to fill the day with heroic focus sessions. You need each hour to have an owner, and four practical rules get you there. Apply them in order when you sit down to build your daily schedule.",
+      "items": [
+        {
+          "title": "Plan the blocks before the day starts",
+          "body": "Decide the blocks the evening before or first thing, never mid-morning. A plan made after the workday has begun is already negotiating with it — the inbox has opinions. Ten quiet minutes in advance is what turns the schedule from a wish into a decision."
+        },
+        {
+          "title": "Batch small errands and shallow work into their own blocks",
+          "body": "Give email, messages, forms and admin one or two named blocks instead of letting them leak into every hour. Batching does two things: it confines the shallow work to windows you chose, and it gives you a legitimate answer when a small task appears at 10:15 — \"that is what the 15:45 block is for.\""
+        },
+        {
+          "title": "Put deep work where your energy is highest",
+          "body": "Most people think best in the morning hours; some don't. Whichever is true for you, the deep work — the drafting, the building, the hard problem — goes in your best hours, and meetings, admin and lighter tasks fill the rest. Guard those hours on the grid before anything else claims them."
+        },
+        {
+          "title": "Schedule breaks and an end-of-day shutdown",
+          "body": "A break is a block like any other: a start, an end, a job. Unnamed pauses turn into unplanned browsing, so give them names. And close the day deliberately with a shutdown block — review what got done, carry over what did not, and block tomorrow's hours while today is still fresh. That final block is what turns one planned day into a habit."
+        }
+      ]
+    },
+    {
+      "id": "building-blocks-in-the-planner",
+      "title": "Two ways to build blocks in the planner",
+      "body": "The rules produce a list of assignments; the planner turns them into a schedule you can see and move. There are two ways in, and most days you will use both.",
+      "items": [
+        {
+          "title": "Drag on the hour-by-hour grid",
+          "body": "Drag across the grid to open a block at the hour you want, then type its label. This is the direct way: you are cutting the day into pieces by hand, exactly the gesture the method asks for. The grid shows the whole day hour by hour, so you can see at a glance whether every hour has a name."
+        },
+        {
+          "title": "Paste or type one task per line",
+          "body": "If your plan already exists as a list, paste it in — one task per line — and each line becomes its own block on the hourly schedule, ready to drag into position. This is the fastest path from a to-do list to time blocking: the tasks you were going to reorder by priority become blocks you reorder by time."
+        }
+      ]
+    },
+    {
+      "id": "adjusting-the-schedule",
+      "title": "Adjusting as the day moves",
+      "body": "Every block stays editable, which is the point of planning on screen rather than on paper. Drag a block to move it to a new time. Drag its edge to stretch it when a task needs more minutes. Click it to relabel it when the work changes. The schedule adjusts around your changes, so the rest of the day stays honest instead of quietly going stale. When something overruns, you move the block rather than rewriting the plan — and you can see immediately which later block has to yield."
+    },
+    {
+      "id": "a-full-day-with-the-tool",
+      "title": "One full day with the tool, start to print",
+      "body": "Here is the method end to end. Suppose it is Sunday evening and Monday holds a report to draft, a design review to prep, a meeting, and the usual inbox. Open the planner and you are on an empty grid immediately — no signup, no account, nothing to install. Now cut the day: drag out 9:00–10:30 and label it deep work on the report, 10:30–10:45 break, 10:45–12:00 more report, 12:00–13:00 lunch. Rather than typing the afternoon line by line, paste your remaining tasks in — design review prep, email, meeting, admin, shutdown — one per line, and each becomes a block you drag into its slot. Two minutes in, every hour has a name, the shallow work sits in its own blocks, and the deep work owns the morning, exactly as the rules ask.",
+      "items": [
+        {
+          "title": "Monday, 10:20 — the meeting overruns",
+          "body": "The 13:00 meeting runs twenty minutes long. Instead of scribbling over a paper schedule, you drag the 14:00 block down by twenty minutes and stretch the next one to close the gap. The plan absorbs reality in two gestures, and the afternoon still fits."
+        },
+        {
+          "title": "All day — the plan saves itself",
+          "body": "As you work, the plan saves automatically in your browser. There is nothing to click and nothing to lose mid-edit; close the tab and the schedule is there when you come back."
+        },
+        {
+          "title": "17:00 — print or export the finished day",
+          "body": "At the shutdown block, the day is done. Print it for a clean sheet next to the keyboard, or export it to keep — and for the paper-first version of the same workflow, [the printable planner sheet at /printable/](/printable/) turns a finished day into a tidy table you can print or save as PDF."
+        }
+      ]
+    },
+    {
+      "id": "templates-and-variations",
+      "title": "Starting tomorrow from a time block template",
+      "body": "The second day is where the habit forms. Because yesterday's plan persists, you do not start from an empty grid — you start from yesterday, delete what is done, keep the shape that worked, and relabel the hours. That reusable shape is your time block template: the deep work in the morning, the batched email windows, the lunch, the shutdown. Most people settle on a template within a week and stop planning from scratch entirely. If you want a deeper treatment of the original workflow this method descends from — its shutdown ritual, its block-minutes notation, its rules for deep work — our Cal Newport guide at /cal-newport-time-block-planner/ walks that specific version step by step, with its own worked example day you can load straight into the planner."
+    },
+    {
+      "id": "three-ways-to-run-the-method",
+      "title": "Three ways to run the method",
+      "body": "The method is the same however you run it; only the surface changes. Pick the one that matches where you work.",
+      "items": [
+        {
+          "title": "The free online planner",
+          "body": "The interactive grid on the homepage: drag blocks, paste tasks, edit all day, save locally, print or export when done. Best for days that move."
+        },
+        {
+          "title": "The printable daily sheet",
+          "body": "[A clean paper sheet at /printable/](/printable/) for the hours you want off-screen. Plan online, print, work on paper."
+        },
+        {
+          "title": "The Cal Newport workflow guide",
+          "body": "[The specific version of the method at /cal-newport-time-block-planner/](/cal-newport-time-block-planner/), for readers who want the original rules and notation explained in full."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where are my plans stored?",
+      "answer": "In your browser's local storage, on your own device. There is no server involved and nothing is uploaded — which also means clearing your browser storage clears your saved plans."
+    },
+    {
+      "question": "Do I need an account to use the planner?",
+      "answer": "No. The planner opens ready to edit with no signup, no login and nothing to install. You can build and adjust a full day before ever being asked to identify yourself — and you never are."
+    },
+    {
+      "question": "How is this different from filling in a printable paper sheet?",
+      "answer": "A paper sheet is written once, by hand, and corrected by scribbling. Here the schedule is editable on screen — drag a block to move it, stretch its edge, click to relabel — it is reusable tomorrow as the starting point for a new day, and it still produces a clean print when you want paper at the end."
+    },
+    {
+      "question": "How is time blocking different from a to-do list?",
+      "answer": "A to-do list says what needs doing but never says when, so the hours get claimed by email, chat and whatever interrupts first. Time blocking adds the when: each task becomes a block on an hourly schedule, and the day's capacity — not the list's length — is what decides how much fits. The overrun you would discover at 17:00 with a list, you discover at 10:30 with blocks."
+    }
+  ]
+}

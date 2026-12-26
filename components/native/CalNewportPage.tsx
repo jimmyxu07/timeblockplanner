@@ -67,6 +67,8 @@ export default function CalNewportPage({ route, content, config }: { route: Rout
           {primaryCta ? (
             <p className="calguide-back">
               <a href={primaryCta.href}>{primaryCta.label}</a>
+              {" "}
+              <a href="/time-blocking/">Time blocking: the full step-by-step method</a>
             </p>
           ) : null}
         </div>

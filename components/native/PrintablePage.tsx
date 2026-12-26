@@ -69,6 +69,8 @@ export default function PrintablePage({ content, config }: { route: Route; conte
           ) : null}
           <p className="printable-back">
             <a href="#tool">Add more tasks in the online planner</a>
+            {" "}
+            <a href="/time-blocking/">Time blocking: the full step-by-step method</a>
           </p>
         </div>
       </main>
