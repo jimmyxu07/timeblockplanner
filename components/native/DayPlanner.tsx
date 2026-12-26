@@ -20,6 +20,7 @@ import {
   planFileName,
   type PlannerBlock,
 } from "@/lib/planner";
+import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 export type PlannerLabels = {
@@ -155,13 +156,30 @@ export default function DayPlanner({
 
   const typedIdsRef = useRef<Set<string>>(new Set());
 
+  // The measurement kit reports task_start/task_complete from data-state moves
+  // into "working", which this tool never takes (parsing is instant: the state
+  // jumps straight to success). The kit's own contract for an instant action is
+  // to call its one helper in the action itself — so the site reports the
+  // attempt at the press and its outcome at the actual result (never on a
+  // render, and never for a plan restored from a saved visit: an end with no
+  // start reports nothing).
+  const attemptRef = useRef<"idle" | "open" | "done">("idle");
+
   const applyTasks = (live = false) => {
+    if (!live && attemptRef.current === "idle") {
+      attemptRef.current = "open";
+      track("task_start");
+    }
     const bounds = parseDayBounds(startText, endText);
     if ("error" in bounds) {
       const missing = bounds.error === "missing";
       setFieldError(missing ? t.rangeMissing : t.rangeInvalid);
       setErrorCode(missing ? "missing_range" : "invalid_range");
       setRunState("error");
+      if (!live && attemptRef.current === "open") {
+        attemptRef.current = "done";
+        track("task_error", { reason: missing ? "missing_range" : "invalid_range" });
+      }
       return;
     }
     setFieldError(null);
@@ -215,6 +233,17 @@ export default function DayPlanner({
     }
     applyTasks(false);
   };
+
+  // The attempt's outcome: the moment the plan exists on the grid after a
+  // started press. A plan restored from a saved visit reaches this state
+  // without a started attempt, so it reports nothing — matching the kit's own
+  // rule that an end with no start is not a run.
+  useEffect(() => {
+    if (attemptRef.current === "open" && blocks.length > 0) {
+      attemptRef.current = "done";
+      track("task_complete");
+    }
+  }, [blocks]);
 
   /* Typed tasks render live: the plan appears as the visitor types, without a
      press. The effect waits for a first interaction, so a fresh load keeps the
