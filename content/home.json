@@ -40,7 +40,7 @@
       "title": "How it works"
     },
     {
-      "body": "The plan is written to your browser's local storage, the same place a text editor keeps a draft. No account is created, no email is asked for, and no server holds a copy of your day. That is also the privacy story in one line: there is nothing on our side to leak, and the details are in the [privacy policy](/privacy/).",
+      "body": "The plan is written to your browser's local storage — no account, no email, no server copy of your day. There is nothing on our side to leak; the details are in the [privacy policy](/privacy/).",
       "id": "where-your-plan-lives",
       "title": "Your plan stays on your device"
     },
@@ -123,22 +123,8 @@
       "title": "An hour by hour schedule, worked out"
     },
     {
-      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The version most people know comes from Cal Newport, who plans his day on a paper grid and reserves his longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus. He describes the practice in his books and writing; this site makes the grid editable and free.",
+      "body": "Time blocking means giving every working hour a job before the day starts: you decide at 8 a.m. what 8 a.m. is for, so the morning is spent working instead of choosing. The [full method](/cal-newport-time-block-planner/), from Cal Newport's practice, reserves the longest unbroken stretches for deep work — demanding, single-task work that needs sustained focus.",
       "id": "the-method",
-      "items": [
-        {
-          "body": "An unplanned hour defaults to email and chat. A labeled block makes the choice once, in advance.",
-          "title": "Give every hour a job"
-        },
-        {
-          "body": "Even a single 90-minute focus block before lunch changes what a day produces.",
-          "title": "Protect one deep work block"
-        },
-        {
-          "body": "A plan that runs over is normal. Move the block, keep the rest of the day honest.",
-          "title": "Let blocks be wrong"
-        }
-      ],
       "title": "The time blocking method"
     },
     {
@@ -161,7 +147,7 @@
       "title": "Print it, save it as a PDF, or add it to your calendar"
     },
     {
-      "body": "The grid is at the top of this page, already set to today's date. [Plan today's blocks](/) now — no signup, nothing to install.",
+      "body": "The grid is at the top of this page, already set to today's date and saved in your browser as you work.",
       "id": "closing",
       "title": "Plan today in minutes"
     }

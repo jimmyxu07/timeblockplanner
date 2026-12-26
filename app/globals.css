@@ -494,35 +494,6 @@ a {
 .section-body {
   max-width: 34rem;
 }
-/* The method section: the planned day-rail drawing in a paper-white panel
-   beside the cards. */
-.method-grid {
-  display: grid;
-  gap: var(--space-l);
-}
-@media (min-width: 900px) {
-  .method-grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    align-items: start;
-  }
-}
-.method-figure {
-  margin: 0;
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: var(--space-m);
-}
-.method-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-.method-figure figcaption {
-  margin: 10px 0 0;
-  font-size: 14px;
-  color: var(--text-muted);
-}
 .how-sketch {
   margin: var(--space-m) 0 0;
   max-width: 44rem;
@@ -570,11 +541,6 @@ a {
   max-width: 46rem;
   font-size: 1.1rem;
 }
-.ss-closing-action a {
-  color: var(--accent-ink);
-  font-weight: 700;
-}
-
 /* ---------- buttons ---------- */
 
 button {

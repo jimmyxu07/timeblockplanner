@@ -20,7 +20,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <HeroTool title={content.h1} intro={content.heroText}>
+        <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <DayPlanner
             labels={{
               start: t.plannerStartLabel,
@@ -42,8 +42,10 @@ export default function HomePage({ route, content, config }: { route: Route; con
           </Section>
         ) : null}
         {closing ? (
-          <Section id="closing" title={closing.title} band level={2} className="ss-closing">
-            <div className="ss-closing-action ss-closing-prose">{prose(closing.body)}</div>
+          <Section id="closing" className="ss-closing" band title={closing.title} lead={closing.body}>
+            <div className="ss-closing-action">
+              <a className="ss-primary" href="#tool">{t.plannerAddTasks}</a>
+            </div>
             {content.dateModified ? (
               <p className="page-updated">
                 Last updated{" "}
@@ -68,33 +70,6 @@ export default function HomePage({ route, content, config }: { route: Route; con
 /** One content section, mapped onto the kit: prose, then steps or points, then a table. */
 function HomePageSection({ section }: { section: PageSection }) {
   const band = section.id === "example-day";
-  if (section.id === "the-method") {
-    // The method section carries the planned day-rail drawing
-    // (asset plan: /images/method-day-rail.png) beside the cards.
-    return (
-      <Section id="the-method" title={section.title}>
-        <div className="method-grid">
-          <div>
-            {section.body ? <div className="section-body">{prose(section.body)}</div> : null}
-            {section.items?.length ? (
-              <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
-            ) : null}
-          </div>
-          <figure className="method-figure">
-            <img
-              src="/images/method-day-rail.png"
-              alt="Abstract illustration of a vertical ruler with colored blocks hung along it"
-              width={400}
-              height={520}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Hours on a rail, blocks hung on the hours — the way the planner draws a day.</figcaption>
-          </figure>
-        </div>
-      </Section>
-    );
-  }
   return (
     <Section id={section.id} title={section.title} band={band || undefined}>
       {section.body ? <div className="section-body">{prose(section.body)}</div> : null}
@@ -102,9 +77,6 @@ function HomePageSection({ section }: { section: PageSection }) {
         <>
           <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
           <HowItWorksSketch />
-          <p className="section-more">
-            <a href="/cal-newport-time-block-planner/">Learn the method</a> — the time blocking practice behind this planner, step by step.
-          </p>
         </>
       ) : null}
       {section.items?.length ? (
