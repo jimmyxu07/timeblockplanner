@@ -1,0 +1,154 @@
+/* Code-drawn figures for the long guide sections. They sit in the same
+   reading column as the prose, use the site's type and surface, and give a
+   scanning eye a table or diagram between blocks of text. */
+
+.guide-figure {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: var(--surface);
+  border-radius: var(--radius, 14px);
+  max-width: var(--ss-measure);
+}
+
+.guide-figure figcaption {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.85rem;
+}
+
+.guide-steps,
+.guide-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.guide-steps li,
+.guide-path li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.975rem;
+  line-height: 1.4;
+}
+
+.guide-step-n {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 0.8125rem;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+  line-height: 1.4;
+}
+
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  padding: 0.4rem 0.7rem 0.4rem 0;
+  vertical-align: baseline;
+}
+
+.guide-table th {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.guide-table td:first-child,
+.guide-table th:first-child {
+  width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.guide-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.guide-compare-label {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+  font-size: 0.975rem;
+  line-height: 1.35;
+}
+
+.guide-compare-note,
+.guide-compare p {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.guide-hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.guide-hours li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.7rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.guide-hour-dead {
+  background: var(--card);
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.guide-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+}
+
+.guide-path li {
+  gap: 0.45rem;
+}
+
+.guide-path-arrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .guide-compare {
+    grid-template-columns: 1fr;
+  }
+}

@@ -21,9 +21,11 @@
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--text-muted);
-  max-width: var(--ss-measure);
+  /* Narrower than the 665px wrap that left a 166px orphan. Balance keeps
+     the two lines even. */
+  max-width: 38rem;
   margin: 0;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .doc-meta {
@@ -63,7 +65,9 @@
 }
 
 .doc-section {
-  margin-top: 2.75rem;
+  /* One vertical rhythm with every other page section: 72px above the
+     content, never a second amount. */
+  margin-top: 4.5rem;
   scroll-margin-top: 5.5rem;
 }
 

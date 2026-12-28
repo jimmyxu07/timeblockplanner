@@ -8,6 +8,7 @@ import type { PageContent, PageSection, PageTable } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import DayPlanner from "./DayPlanner";
+import { MethodSteps } from "./GuideFigures";
 import { prose } from "./prose";
 
 export default function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
@@ -73,7 +74,12 @@ function HomePageSection({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title} band={band || undefined}>
       {section.body ? <div className="section-body">{prose(section.body)}</div> : null}
-      {section.id === "the-method" ? <MethodDayRail /> : null}
+      {section.id === "the-method" ? (
+        <>
+          <MethodSteps />
+          <MethodDayRail />
+        </>
+      ) : null}
       {section.steps?.length ? (
         <>
           <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />

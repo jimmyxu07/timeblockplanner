@@ -558,8 +558,12 @@ main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-con
     }
   }
 }
-:where(main) :is(h1, h2, h3) {
+:where(main) :is(h1, h2, h3, .doc-lead, .pricing-lead, .contact-lead, .printable-lead, .calguide-lead) {
   max-inline-size: var(--ss-lead);
+  text-wrap: balance;
+}
+:where(main) :is(p, li) {
+  text-wrap: pretty;
 }
 :where(main) :is(p, .section-body, .doc-prose, .pricing-opening, .contact-lead, .printable-lead, .cal-lead, .doc-lead) {
   max-inline-size: var(--ss-measure);
