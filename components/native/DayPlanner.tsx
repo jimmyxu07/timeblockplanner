@@ -333,8 +333,13 @@ export default function DayPlanner({
 
   /* ----- save, print, export ----- */
 
+  const recordExport = (format: string) => {
+    track("export", { format, tool: "day-planner" });
+  };
+
   const onSave = () => {
     if (!hasBlocks) return;
+    recordExport("plan");
     const at = Date.now();
     try {
       window.localStorage.setItem(
@@ -350,6 +355,7 @@ export default function DayPlanner({
 
   const onPdf = () => {
     if (!hasBlocks) return;
+    recordExport("pdf");
     try {
       const now = new Date();
       const dateLabel = now.toLocaleDateString(lang, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
@@ -370,11 +376,13 @@ export default function DayPlanner({
   // sheet — blank or planned — exactly as it stands. "Save as PDF" is a choice
   // in that same dialog; no block is needed to print a blank sheet.
   const onPrintSheet = () => {
+    recordExport("print");
     window.print();
   };
 
   const onIcs = () => {
     if (!hasBlocks) return;
+    recordExport("ics");
     try {
       const ics = buildIcs(blocks, new Date());
       download(new Blob([ics], { type: "text/calendar;charset=utf-8" }), planFileName(new Date(), "ics"));
@@ -507,19 +515,19 @@ export default function DayPlanner({
         ) : null}
         {printable ? (
           <div className="planner-actions">
-            <button type="button" className="ss-secondary" onClick={onPrintSheet}>
+            <button type="button" className="ss-secondary" data-shipsite-export onClick={onPrintSheet}>
               {t.printPdf}
             </button>
           </div>
         ) : hasBlocks ? (
           <div className="planner-actions">
-            <button type="button" className="ss-secondary" onClick={onSave}>
+            <button type="button" className="ss-secondary" data-shipsite-export onClick={onSave}>
               {t.savePlan}
             </button>
-            <button type="button" className="ss-secondary" onClick={onPdf}>
+            <button type="button" className="ss-secondary" data-shipsite-export onClick={onPdf}>
               {t.printPdf}
             </button>
-            <button type="button" className="ss-secondary" onClick={onIcs}>
+            <button type="button" className="ss-secondary" data-shipsite-export onClick={onIcs}>
               {t.exportIcs}
             </button>
           </div>

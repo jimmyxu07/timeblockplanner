@@ -36,6 +36,11 @@ export default function PrintablePage({ content, config }: { route: Route; conte
           <header className="printable-opening">
             <h1>{content.h1 ?? content.title}</h1>
             {content.heroText ? <p className="printable-lead">{inline(content.heroText)}</p> : null}
+            {content.dateModified ? (
+              <p className="page-updated">
+                <time dateTime={content.dateModified}>Last updated {content.dateModified}</time>
+              </p>
+            ) : null}
             {cta?.label ? (
               <p className="printable-hero-cta">
                 <a className="printable-hero-link" href={cta.href}>

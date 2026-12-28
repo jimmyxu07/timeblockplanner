@@ -13,7 +13,7 @@
 }
 
 .printable-opening {
-  max-width: 62ch;
+  max-width: var(--ss-lead);
   margin-inline: auto;
   text-align: center;
 }
@@ -67,7 +67,7 @@
 }
 
 .printable-prose {
-  max-width: 62ch;
+  max-width: var(--ss-measure);
 }
 .printable-prose p {
   font-size: 1.0625rem;

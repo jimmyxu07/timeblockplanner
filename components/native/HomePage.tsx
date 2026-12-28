@@ -73,6 +73,7 @@ function HomePageSection({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title} band={band || undefined}>
       {section.body ? <div className="section-body">{prose(section.body)}</div> : null}
+      {section.id === "the-method" ? <MethodDayRail /> : null}
       {section.steps?.length ? (
         <>
           <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
@@ -84,6 +85,25 @@ function HomePageSection({ section }: { section: PageSection }) {
       ) : null}
       {section.table ? <ExampleTable table={section.table} /> : null}
     </Section>
+  );
+}
+
+/** The method's hour rail: the planned page image, shown beside the method copy. */
+function MethodDayRail() {
+  return (
+    <figure className="method-day-rail">
+      <picture>
+        <source type="image/avif" srcSet="/images/derived/method-day-rail.w480.avif" />
+        <source type="image/webp" srcSet="/images/derived/method-day-rail.w480.webp" />
+        <img
+          src="/images/method-day-rail.png"
+          width={800}
+          height={1040}
+          alt="A day's hour rail with labeled time blocks from morning deep work through the afternoon"
+        />
+      </picture>
+      <figcaption>The hour rail the method uses: each block owns a stretch of the day.</figcaption>
+    </figure>
   );
 }
 
