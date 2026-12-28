@@ -124,6 +124,11 @@
 
 .calguide-back {
   margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 .calguide-back a {

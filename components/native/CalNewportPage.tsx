@@ -69,6 +69,8 @@ export default function CalNewportPage({ route, content, config }: { route: Rout
               <a href={primaryCta.href}>{primaryCta.label}</a>
               {" "}
               <a href="/time-blocking/">Time blocking: the full step-by-step method</a>
+              {" "}
+              <a href="/printable-time-blocking-planner/">Free printable time blocking planner</a>
             </p>
           ) : null}
         </div>
