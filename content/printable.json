@@ -2,18 +2,19 @@
   "title": "Printable Time Block Planner — Free Daily Sheet",
   "description": "Print a free blank time block planner sheet: choose the hour range, get a clean daily time blocking grid to fill in by hand, or plan online and print from there.",
   "h1": "Printable Time Block Planner",
-  "heroText": "The sheet is already here. The planner embedded on this page generates a blank, print-ready daily time block grid: set your start and end hour, press print, and fill it in by hand. No signup, no account, no download.",
+  "heroText": "The sheet is already here. The planner embedded on this page generates a blank, print-ready daily time block grid: set your start and end hour, press print, and fill it in by hand. No signup, no account, no download. A time block planner printable is the paper half of the same method: every hour gets a job you can write by hand after the grid is printed.",
   "ctas": [
     {
       "label": "Open the online planner",
       "href": "/"
     }
   ],
+  "dateModified": "2026-12-25",
   "sections": [
     {
       "id": "hour-range",
       "title": "Set the hours of your day",
-      "body": "The two controls above the sheet set its start and end hour. Pick 7 to 7 and the printed grid runs from 7 a.m. to 7 p.m., so the sheet matches your actual day instead of a fixed 24-hour template full of rows you will never use. If a range does not fit — an end hour at or before the start, for example — the tool tells you and falls back to a sensible range rather than printing a broken grid. On any valid range the print action is ready to go; it is never greyed out when the hours are wrong."
+      "body": "A time block planner printable is only useful if the rows match the hours you actually work. The two controls above the sheet set its start and end hour. Pick 7 to 7 and the printed grid runs from 7 a.m. to 7 p.m., so the sheet matches your actual day instead of a fixed 24-hour template full of rows you will never use. If a range does not fit — an end hour at or before the start, for example — the tool tells you and falls back to a sensible range rather than printing a broken grid. On any valid range the print action is ready to go; it is never greyed out when the hours are wrong."
     },
     {
       "id": "print-and-pdf",

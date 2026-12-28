@@ -77,7 +77,6 @@
   --step-4: 2.25rem;
   --step-5: 2.85rem;
 
-  --ss-measure: 68ch;
   --ss-feature: 1160px;
 
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -496,7 +495,7 @@ a {
 /* ---------- page sections ---------- */
 
 .section-body {
-  max-width: 34rem;
+  max-width: var(--ss-measure);
 }
 .how-sketch {
   margin: var(--space-m) 0 0;
@@ -518,7 +517,7 @@ a {
 /* Small entry link under a section's content (e.g. how-it-works → the guide). */
 .section-more {
   margin: var(--space-m) 0 0;
-  max-width: 34rem;
+  max-width: var(--ss-measure);
   font-size: 15px;
   color: var(--text-muted);
 }
@@ -541,8 +540,46 @@ a {
   font-size: 14px;
   color: var(--text-muted);
 }
+/* One measure for stacked headings and one for stacked reading text. The kit
+   nests this rule, so a flat selector never matches it; the same nesting, later
+   in the cascade, drops the 48rem cap that split the column. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)) {
+  &:has(> .ss-head > h2 + .ss-lead) {
+    & > .ss-head > :where(h2, .ss-lead), & > .ss-body > .ss-flow > p {
+      inline-size: min(100%, var(--ss-measure));
+      max-inline-size: min(100%, var(--ss-measure));
+    }
+    & > .ss-head > h2 {
+      max-inline-size: min(100%, var(--ss-measure));
+    }
+  }
+}
+:where(main) :is(h1, h2, h3) {
+  max-inline-size: var(--ss-lead);
+}
+:where(main) :is(p, .section-body, .doc-prose, .pricing-opening, .contact-lead, .printable-lead, .cal-lead, .doc-lead) {
+  max-inline-size: var(--ss-measure);
+}
+.method-day-rail {
+  margin: var(--space-m) 0 0;
+  max-width: 22rem;
+}
+.method-day-rail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.method-day-rail figcaption {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
 .ss-closing-action {
-  max-width: 46rem;
+  max-width: var(--ss-measure);
   font-size: 1.1rem;
 }
 /* ---------- buttons ---------- */

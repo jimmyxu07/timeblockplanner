@@ -2,7 +2,7 @@
   "title": "Time Block Planner — Free Online, No Signup | Timeblockplanner",
   "description": "Plan your day with a free online time block planner: draggable blocks on an hour by hour grid, PDF export, saved in your browser. No signup.",
   "h1": "Time Block Planner",
-  "heroText": "Lay today's hours onto the grid, drag each block into place, and print or export the plan. Timeblockplanner is free, needs no signup, and saves your plan in your own browser — nothing is uploaded to a server.",
+  "heroText": "Lay today's hours onto the grid, drag each block into place, and print or export the plan. Timeblockplanner is free, needs no signup, and saves your plan in your own browser — nothing is uploaded to a server. Timeblockplanner keeps the day's plan on this device even after you close the tab, so the next visit starts from the same blocks.",
   "ctas": [
     {
       "label": "Plan today free",
@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "body": "Four steps, all on this page. No download, no account, nothing to configure.",
+      "body": "Timeblockplanner is the free grid on this page, not a separate download. Four steps, all on this page. No download, no account, nothing to configure.",
       "id": "how-it-works",
       "steps": [
         {
@@ -171,7 +171,7 @@
     },
     {
       "question": "Is this Cal Newport's planner?",
-      "answer": "No. Timeblockplanner is an independent site with no affiliation to Cal Newport or the publishers of his books. The method this tool supports is the one his writing popularized, and his own planner page explains it; this site just makes the grid editable and free."
+      "answer": "No. Timeblockplanner is an independent site with no affiliation to Cal Newport or the publishers of his books. The method this tool supports is the one his writing popularized in [Deep Work](https://www.calnewport.com/books/deep-work/), and his own planner page explains it; this site just makes the grid editable and free."
     }
   ],
   "dateModified": "2026-12-25",
