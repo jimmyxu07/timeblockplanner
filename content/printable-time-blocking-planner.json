@@ -1,0 +1,77 @@
+{
+  "title": "Free Printable Time Blocking Planner: Hour Grid Sheet",
+  "description": "Print a free hour grid sheet for time blocking, plan your day on paper, then carry the blocks into the free online planner. A paper-first guide.",
+  "h1": "Free Printable Time Blocking Planner: The Hour Grid Sheet",
+  "heroText": "A good printable time blocking planner is not a decorated to-do list — it is an hour grid that forces every stretch of your day to have a name. This page shows you how to use the free printable sheet well: how to cut your day into blocks on paper, a worked example you can copy, and how to carry the finished plan into the free online planner so it can be adjusted, saved and printed again. Start with the sheet, or open the planner straight away.",
+  "ctas": [
+    {
+      "label": "Get the printable sheet",
+      "href": "/printable/",
+      "primary": true
+    },
+    {
+      "label": "Open the online planner",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-makes-it-work",
+      "title": "What makes a printable time blocking planner work",
+      "body": "Plenty of printable planners look the part and fail in practice, because time blocking only works when the sheet itself enforces the method. Three features do that, and any sheet you use should have all of them.\n\nFirst, an hour-by-hour grid. The grid is what separates time blocking from a task list: when every hour is a visible cell, you cannot leave an hour unassigned without noticing. The empty rows do the persuading — an unplanned stretch of day looks unfinished on a grid in a way it never does on a list.\n\nSecond, a named block for every stretch of time. The sheet needs room to write not just a task but a label with a time range, so \"report\" becomes \"9:00–10:30: draft report.\" The name and the range together are the commitment; a task without a time is a wish.\n\nThird, space at the bottom of the sheet to sketch tomorrow's plan. This is the feature most templates leave out, and it is the one that turns a single planned day into a habit. Time blocking works best when the plan is made before the day starts, so a section for tomorrow — sketched while today is still fresh — means you never sit down at a blank page."
+    },
+    {
+      "id": "get-the-sheet",
+      "title": "Get the sheet",
+      "body": "The free printable daily sheet on the [printable planner page](/printable/) has all three of those features built in: the hour grid, room for block names and time ranges, and a tomorrow section at the bottom. Download it, print it, and keep a few copies on the desk — one sheet per day, no file to manage.\n\nThe paper copy and the online planner are designed to work beside each other, not instead of each other. Plan on paper when you want to think away from a screen; when you want the plan to move with a shifting day, recreate it on the [online planner](/) in a couple of minutes. The rest of this page walks through both halves: building the plan on paper first, then carrying it into the grid."
+    },
+    {
+      "id": "step-by-step-on-paper",
+      "title": "Step by step: planning the day on paper",
+      "body": "The whole exercise takes about five minutes once you have done it a few times. Work through it in four steps.",
+      "items": [
+        {
+          "title": "Step 1: draw or print the hour grid",
+          "body": "Print the sheet from the [printable planner page](/printable/), or rule your own if you are caught without one: hours down the side, one row per hour, covering the waking day. The printed sheet saves the ruler work and keeps the tomorrow section in the right place."
+        },
+        {
+          "title": "Step 2: cut the day into blocks",
+          "body": "Draw lines across the grid to split the day into stretches of work, starting with the fixed ones — meetings, lunch, the school run — and then placing the deep work where your energy is best. Blocks of one to two hours suit focused work; thirty to forty-five minutes suit email and admin. Leave gaps where you honestly expect overrun rather than pretending the day is seamless."
+        },
+        {
+          "title": "Step 3: name every block with a time range",
+          "body": "Give each stretch a label that says what done looks like, plus its start and end. \"9:00–10:30: draft report intro\" is a block; \"report\" is not. Batch the shallow work into one or two named passes instead of letting it leak into everything."
+        },
+        {
+          "title": "Step 4: leave a small section for tomorrow's plan",
+          "body": "At the end of the day, use the bottom section to sketch tomorrow's blocks while today's outcome is fresh in your mind — what carried over, what starts the morning. Ten seconds of sketching at 17:00 saves a cold start the next day."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: from a task list to a checked-off day",
+      "body": "Say your input, scrawled from a notebook, looks like this: \"report, meeting at 1, inbox a mess, gym maybe.\" Here is how it becomes a sheet you can actually follow, block by block:\n\n- 9:00–10:30 — Deep work: draft quarterly report. Hardest thing first, notifications off.\n- 10:30–10:45 — Break. Away from the desk.\n- 10:45–12:00 — Deep work: finish draft and edit. Second session on the same project.\n- 12:00–13:00 — Lunch. Named, so it cannot become a working lunch.\n- 13:00–13:30 — Meetings and calls. The 1 o'clock meeting, now with edges.\n- 13:30–14:00 — Email, first pass. Replies only; anything longer becomes a task in a later block.\n- 14:00–15:30 — Admin: expenses, forms, second inbox pass. All the shallow work lands here.\n- 15:30–16:00 — Gym. \"Maybe\" became a block with a time; that is the difference the grid makes.\n- 16:00–16:15 — Tomorrow's plan. Sketch the next sheet.\n\nChecking the output against the sheet: every row from 9:00 to 16:15 has a name, the shallow work sits in three confined blocks instead of leaking across the day, and the hardest work owns the morning. If a block overruns — the report eats forty minutes of the break — cross out the affected edges on paper and move the following blocks down. The visible adjustment is the method working: you find out at 10:30 that the plan no longer fits, not at the end of the day."
+    },
+    {
+      "id": "carry-it-into-the-planner",
+      "title": "Carry the paper plan into the online planner",
+      "body": "A paper plan is perfect until the day disagrees with it. This is where the online planner earns its place beside the sheet: open the [planner](/), recreate each block from your sheet by dragging on the timeline — press at the block's start time, release at its end — and give it the same name as the paper label. Stretch or trim a block's edges to match the sheet exactly, and add the breaks too, so the whole day transfers rather than just the work.\n\nOnce the blocks match the sheet, save. The plan persists in your browser, so tomorrow you open the planner and the day is still there — adjust it rather than rebuild it. And the saved plan prints cleanly, so you can run the day from a fresh paper copy again: the sheet you carry into the planner comes back out of it, updated."
+    },
+    {
+      "id": "who-this-suits",
+      "title": "Who this paper-first setup suits best",
+      "body": "This way of working suits people who plan away from a screen: a desk copy on paper for the deep-work morning, the reusable editable grid online for the days that will not sit still. If you think best with a pen, the sheet is the thinking tool and the planner is the filing system — the paper holds the decision, the grid holds the adjustment.\n\nIf you want to go deeper on the method behind the grid — where the hour-by-hour discipline comes from and how the strictest version of it is run — the [Cal Newport time block planner guide](/cal-newport-time-block-planner/) covers the rules and a full example day. Otherwise, take the sheet from the [printable page](/printable/), plan tomorrow tonight, and [open the planner](/) when the day starts moving."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account or an install to use the online planner?",
+      "answer": "No. The planner opens in your browser ready to edit — no signup, nothing to install — and your saved plan lives in your own browser's storage on your own device."
+    },
+    {
+      "question": "Can I start in the online planner and print a sheet, instead of planning on paper first?",
+      "answer": "Yes, the loop runs both directions. Build the blocks on the online grid, save, and print — the printed sheet shows the same plan, so you can run the day from paper and edit the grid when reality shifts."
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import CalNewportPage from "./CalNewportPage";
 import PrintablePage from "./PrintablePage";
+import PrintableTimeBlockingPlannerPage from "./PrintableTimeBlockingPlannerPage";
 import TimeBlockingPage from "./TimeBlockingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/printable/": PrintablePage,
+  "/printable-time-blocking-planner/": PrintableTimeBlockingPlannerPage,
   "/time-blocking/": TimeBlockingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

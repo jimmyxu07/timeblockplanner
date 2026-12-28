@@ -242,6 +242,17 @@
       "navLabel": "Time blocking",
       "lastModified": "2026-12-26",
       "canonical": "/time-blocking/"
+    },
+    {
+      "path": "/printable-time-blocking-planner/",
+      "contentKey": "printable-time-blocking-planner",
+      "role": "guide",
+      "title": "Free Printable Time Blocking Planner: Hour Grid Sheet",
+      "description": "Print a free hour grid sheet for time blocking, plan your day on paper, then carry the blocks into the free online planner. A paper-first guide.",
+      "index": true,
+      "navLabel": "Printable guide",
+      "lastModified": "2026-12-28",
+      "canonical": "/printable-time-blocking-planner/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "Printable",
       "href": "/printable/"
+    },
+    {
+      "label": "Printable guide",
+      "href": "/printable-time-blocking-planner/"
     },
     {
       "label": "Time blocking",
@@ -1159,6 +1174,10 @@
         {
           "label": "Printable",
           "href": "/printable/"
+        },
+        {
+          "label": "Printable guide",
+          "href": "/printable-time-blocking-planner/"
         },
         {
           "label": "Time blocking",
