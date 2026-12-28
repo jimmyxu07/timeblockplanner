@@ -62,7 +62,8 @@
 /* ---------- the plans ---------- */
 
 .pricing-plans {
-  margin-top: 2.75rem;
+  /* One vertical rhythm with every other page section: 72px above the content. */
+  margin-top: 4.5rem;
 }
 .pricing-plans h2 {
   font-size: 1.375rem;
@@ -168,8 +169,18 @@
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--text-muted);
-  min-height: 3.6em;
   text-wrap: pretty;
+}
+.plan-terms strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  margin-bottom: 0.2rem;
+}
+.plan-terms-rest {
+  display: block;
+  margin-top: 0.35rem;
 }
 
 .plan-features {
@@ -235,7 +246,8 @@
 /* ---------- notes and the comparison table ---------- */
 
 .pricing-note {
-  margin-top: 2.75rem;
+  /* One vertical rhythm with every other page section: 72px above the content. */
+  margin-top: 4.5rem;
   max-width: var(--ss-lead);
 }
 .pricing-note h2 {
@@ -266,7 +278,8 @@
 }
 
 .pricing-compare {
-  margin-top: 2.75rem;
+  /* One vertical rhythm with every other page section: 72px above the content. */
+  margin-top: 4.5rem;
 }
 .pricing-compare h2 {
   font-size: 1.375rem;
@@ -348,7 +361,8 @@
    printable day table) under the cards, so a visitor can verify the value
    before paying. */
 .pricing-see {
-  margin-top: 2.75rem;
+  /* One vertical rhythm with every other page section: 72px above the content. */
+  margin-top: 4.5rem;
 }
 .pricing-see > h2 {
   font-size: var(--text-title);

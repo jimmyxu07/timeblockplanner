@@ -12,8 +12,10 @@ import type { PageContent, PageSection } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import DayPlanner, { type PlannerLabels } from "./DayPlanner";
+import { guideFigure, HourRangeCompare } from "./GuideFigures";
 import { prose } from "./prose";
 import "./printable.css";
+import "./guide-figures.css";
 
 export default function PrintablePage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
@@ -55,6 +57,7 @@ export default function PrintablePage({ content, config }: { route: Route; conte
           {sections.map((section) => (
             <Section key={section.id} id={section.id} title={section.title} className="printable-section">
               {section.body ? <div className="printable-prose">{prose(section.body)}</div> : null}
+              {guideFigure(section.id)}
               {section.items?.length ? (
                 <Cards>
                   {section.items.map((item) => (

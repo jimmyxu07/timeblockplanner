@@ -14,12 +14,12 @@
     {
       "id": "hour-range",
       "title": "Set the hours of your day",
-      "body": "A time block planner printable is only useful if the rows match the hours you actually work. The two controls above the sheet set its start and end hour. Pick 7 to 7 and the printed grid runs from 7 a.m. to 7 p.m., so the sheet matches your actual day instead of a fixed 24-hour template full of rows you will never use. If a range does not fit — an end hour at or before the start, for example — the tool tells you and falls back to a sensible range rather than printing a broken grid. On any valid range the print action is ready to go; it is never greyed out when the hours are wrong."
+      "body": "A time block planner printable is only useful if the rows match the hours you actually work. The two controls above the sheet set its start and end hour.\n\nPick 7 to 7 and the printed grid runs from 7 a.m. to 7 p.m., so the sheet matches your actual day instead of a fixed 24-hour template full of rows you will never use.\n\nIf a range does not fit — an end hour at or before the start, for example — the tool tells you and falls back to a sensible range rather than printing a broken grid. On any valid range the print action is ready to go; it is never greyed out when the hours are wrong."
     },
     {
       "id": "print-and-pdf",
       "title": "Print and PDF",
-      "body": "This sheet prints straight from your browser. Set your hour range, press Print, and the browser's print dialog opens with a clean preview of the grid: one row per hour, your block names where you wrote them, and nothing else on the page — no headers, ads or watermarks between you and the paper. If you want a file instead of paper, choose 'Save as PDF' or 'Print to PDF' as the destination in that same dialog, and you get a standard-format PDF of the sheet that opens anywhere and prints identically whenever you need it again. Paper and PDF come from the same dialog, so there is nothing extra to learn: it is one choice in one place, and the preview shows exactly the sheet you will hold."
+      "body": "This sheet prints straight from your browser. Set your hour range, press Print, and the browser's print dialog opens with a clean preview of the grid: one row per hour, your block names where you wrote them, and nothing else on the page — no headers, ads or watermarks between you and the paper.\n\nIf you want a file instead of paper, choose 'Save as PDF' or 'Print to PDF' as the destination in that same dialog, and you get a standard-format PDF of the sheet that opens anywhere and prints identically whenever you need it again.\n\nPaper and PDF come from the same dialog, so there is nothing extra to learn: it is one choice in one place, and the preview shows exactly the sheet you will hold."
     },
     {
       "id": "how-to-use",

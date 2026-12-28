@@ -10,8 +10,10 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
+import { guideFigure, PaperOrScreen } from "./GuideFigures";
 import { prose } from "./prose";
 import "./cal-newport.css";
+import "./guide-figures.css";
 
 export default function CalNewportPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   void route;
@@ -47,6 +49,7 @@ export default function CalNewportPage({ route, content, config }: { route: Rout
           {sections.map((section) => (
             <Section key={section.id} id={section.id} title={section.title} className="calguide-section">
               {section.body ? <div className="calguide-prose">{prose(section.body)}</div> : null}
+              {guideFigure(section.id)}
               {section.items?.length ? (
                 <Cards>
                   {section.items.map((item) => (

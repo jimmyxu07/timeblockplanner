@@ -77,7 +77,8 @@
 }
 
 .calguide-section {
-  margin-top: 2.75rem;
+  /* One vertical rhythm with every other page section: 72px above the content. */
+  margin-top: 4.5rem;
 }
 
 .calguide-prose {

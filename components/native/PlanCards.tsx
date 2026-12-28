@@ -20,6 +20,7 @@ type PlanView = {
   figure: string;
   unit: string;
   terms: string;
+  termsRest?: string;
   features: string[];
   recommended?: boolean;
   plan?: string;
@@ -47,6 +48,7 @@ export default function PlanCards({
         figure: "$1",
         unit: t.pricingFirstMonth,
         terms: t.pricingIntroTerms,
+        termsRest: t.pricingIntroTermsRest,
         features: plusFeatures,
         recommended: true,
         plan: "plus",
@@ -109,7 +111,10 @@ export default function PlanCards({
               <span className="plan-figure">{plan.figure}</span>
               <span className="plan-unit">{plan.unit}</span>
             </p>
-            <p className="plan-terms">{plan.terms}</p>
+            <p className="plan-terms">
+              <strong>{plan.terms}</strong>
+              {plan.termsRest ? <span className="plan-terms-rest">{plan.termsRest}</span> : null}
+            </p>
             <ul className="plan-features">
               {plan.features.map((feature) => (
                 <li key={feature}>{feature}</li>
