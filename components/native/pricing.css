@@ -15,6 +15,7 @@
 
 .pricing-opening {
   max-width: 62ch;
+  min-width: 0;
 }
 
 .pricing-opening h1 {
