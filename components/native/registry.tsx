@@ -15,6 +15,7 @@ import CalNewportPage from "./CalNewportPage";
 import PrintablePage from "./PrintablePage";
 import PrintableTimeBlockingPlannerPage from "./PrintableTimeBlockingPlannerPage";
 import TimeBlockingPage from "./TimeBlockingPage";
+import AdhdTimeBlockingPage from "./AdhdTimeBlockingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/printable/": PrintablePage,
   "/printable-time-blocking-planner/": PrintableTimeBlockingPlannerPage,
   "/time-blocking/": TimeBlockingPage,
+  "/time-blocking-for-adhd/": AdhdTimeBlockingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

@@ -1,0 +1,77 @@
+{
+  "title": "Time Blocking for ADHD: A Short Editable Day",
+  "description": "Open an ADHD time blocking planner already filled with a short sample day. Edit the hour grid, keep buffers, and replan only the next block. No signup.",
+  "h1": "Time blocking for ADHD",
+  "heroText": "A short sample day is already on the hour grid. Edit a block, or change the hours, with no signup.",
+  "dateModified": "2026-12-25",
+  "ctas": [
+    {
+      "label": "Plan the next day in the planner",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the time blocking method",
+      "href": "/time-blocking/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-short-blocks",
+      "title": "Why short blocks beat a long list",
+      "body": "A long list is a menu. Attention that scatters treats a menu as twelve decisions, so the day starts with choosing instead of doing. A short block is one decision already made: this task, this clock time, then stop.\n\nTwenty-five to forty-five minutes is long enough to start and short enough to finish before the next interruption. A two-hour block looks efficient and then becomes a place to hide. When the block is short, leaving it is the plan, not a failure.\n\nName the task in the block, not the category. \"Email\" is a door. \"Reply to the three messages from yesterday\" is a door with a handle. The grid above uses that naming so the sample is already executable.\n\nOne kind of work per block. Mixing deep work and messages in the same half hour recreates the list inside the clock. The sample keeps messages in their own pass and deep work in its own span.\n\nA list still has a job. Keep it off the clock, and pull one item into the next empty block when a block ends. The clock stays short. The list can stay long.\n\nWrite the first verb in the title. \"Draft the opening paragraph\" starts. \"Think about the report\" does not. Put that hardest named task in the first work block, before messages. The sample starts at 9:00 for that reason."
+    },
+    {
+      "id": "sample-day",
+      "title": "Sample day: tasks, buffers, and a stop time",
+      "body": "The grid at the top is this day, already loaded. Change a title or drag an edge if your hours differ. The table is the same day written out, so you can read it without hovering the grid.\n\nMorning holds the harder work, in two short spans with a buffer between them. Messages get one pass, not an open inbox. Lunch is a block so the afternoon does not start hungry and late. Admin is one pile, not every loose end.\n\nBuffers are empty on purpose. Ten or fifteen minutes between blocks absorbs the overrun. A late call lands in the next gap instead of eating the following task. Without them, one late block slides the rest of the day.\n\nThe stop is 16:00. After that, the only block is writing tomorrow's first task, then closing the planner. This ADHD time blocking planner treats the stop as a block, not a wish.\n\nThis day has six work blocks, three buffers, lunch, one meeting, and a stop. Six is enough. Leave a gap unclaimed so a late meeting has somewhere to land. If you start at 10:00, move the first task and keep the same shape: short work, a buffer, a stop before you are done wanting more.",
+      "table": {
+        "caption": "The sample day already loaded in the grid above.",
+        "columns": ["Clock", "Block"],
+        "rows": [
+          { "cells": ["9:00–9:25", "Start: one named task"] },
+          { "cells": ["9:25–9:35", "Buffer"] },
+          { "cells": ["9:35–10:20", "Deep work"] },
+          { "cells": ["10:20–10:35", "Buffer"] },
+          { "cells": ["10:35–11:00", "Messages, one pass"] },
+          { "cells": ["11:00–11:45", "Deep work"] },
+          { "cells": ["12:00–13:00", "Lunch and a walk"] },
+          { "cells": ["13:00–13:40", "Admin, one pile"] },
+          { "cells": ["13:40–14:00", "Buffer"] },
+          { "cells": ["14:00–14:45", "Meeting or call"] },
+          { "cells": ["14:45–15:00", "Buffer"] },
+          { "cells": ["15:00–15:40", "Finish the morning task"] },
+          { "cells": ["16:00–16:15", "Stop. Tomorrow's first block only"] }
+        ]
+      }
+    },
+    {
+      "id": "after-interruption",
+      "title": "After an interruption, only replan the next block",
+      "body": "An interruption will land. Rebuilding the whole day from that minute is another long list. Keep the current block's end time and change only its title. Leave every later block alone until you reach it. If the block is already gone, start the next one at its written time. Unfinished work returns as tomorrow's first block, not as a reason to redraw the grid.\n\nOne exception: a meeting that moved. Drag that one block to the new hour and shorten or drop the block it now overlaps. Do not reshuffle the morning because the afternoon changed.\n\nThe grid stays editable so this repair is a drag or a rename, not a new document.\n\nName the interruption in one phrase, then close it. \"The call ran long\" is enough. The next block needs a title and an end time, not the story.\n\nIf two blocks in a row were eaten, still do not redraw. Drop the second and keep the third at its written start. A day with three finished blocks is a finished day. A day you redrew at 14:00 is a day you spent planning.\n\nWhen you return, edit the next block's title in place. A new list beside the grid is how the interruption wins twice."
+    },
+    {
+      "id": "keep-or-print",
+      "title": "Keep it on screen, or print this day",
+      "body": "Some days the grid should stay on the screen you are already looking at. Edit the next block there and leave the rest. Saving stays on this device. There is no account on this page.\n\nOther days the phone is the interruption. Then paper is the plan. The [printable sheet](/printable/) is a blank hour sheet you can print from the browser. The [printable time blocking planner](/printable-time-blocking-planner/) is the same idea with the method written beside the sheet, if you want the steps next to the paper.\n\nPrint the day you already edited, not a second version you have to keep in sync. If the paper and the grid disagree, the one in front of you wins until tomorrow. Keep the sheet on the desk, not in a bag. At the stop block, write tomorrow's first task in one line, then stop."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an ADHD time blocking planner or a method article?",
+      "answer": "It is the planner. The sample day is already in the hour grid. The sections below only explain why the blocks are short, where the buffers sit, and what to do after an interruption."
+    },
+    {
+      "question": "Do I need an account to edit the sample day?",
+      "answer": "No. The grid opens filled in, and you can change titles, times, and hours before any signup. What you save stays in this browser on this device."
+    },
+    {
+      "question": "What if twenty-five minutes is too short?",
+      "answer": "Stretch the block. Keep it under an hour if attention usually drops before then, and keep the buffer after it. The length is a starting guess, not a rule."
+    },
+    {
+      "question": "Where do I plan tomorrow?",
+      "answer": "Use the same grid, or open the home planner for a fresh day. The method hub at /time-blocking/ is the longer explanation if you want the rules without the sample."
+    }
+  ]
+}

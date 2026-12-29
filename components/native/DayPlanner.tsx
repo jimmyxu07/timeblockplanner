@@ -57,11 +57,18 @@ function sortBlocks(list: PlannerBlock[]): PlannerBlock[] {
   return [...list].sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
+export type PlannerSeed = {
+  startHour: number;
+  endHour: number;
+  blocks: PlannerBlock[];
+};
+
 export default function DayPlanner({
   labels,
   t,
   lang,
   printable = false,
+  seed,
 }: {
   labels: PlannerLabels;
   t: UiStrings;
@@ -69,19 +76,23 @@ export default function DayPlanner({
   /** /printable/ preset: the print action is always live on a valid range and
    * hands the sheet to the browser's own print dialog, blank sheet included. */
   printable?: boolean;
+  /** A page that opens with a ready day. Home and /printable/ pass nothing. */
+  seed?: PlannerSeed;
 }) {
-  const [startText, setStartText] = useState("8");
-  const [endText, setEndText] = useState("17");
+  const [startText, setStartText] = useState(seed ? String(seed.startHour) : "8");
+  const [endText, setEndText] = useState(seed ? String(seed.endHour) : "17");
   // The spec's example input opens the tool already valid: the first press of
   // "Add tasks" renders the plan instead of the empty-field hint.
   const [tasksText, setTasksText] = useState("9:00-10:30 Deep work\n14:00-15:00 Gym");
-  const [blocks, setBlocks] = useState<PlannerBlock[]>([]);
+  const [blocks, setBlocks] = useState<PlannerBlock[]>(seed ? sortBlocks(seed.blocks) : []);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [status, setStatus] = useState<{ text: string; ok: boolean | null }>({ text: "", ok: null });
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
-  const [runState, setRunState] = useState<"idle" | "success" | "error">("idle");
-  const [gridBounds, setGridBounds] = useState({ startHour: 8, endHour: 17 });
+  const [runState, setRunState] = useState<"idle" | "success" | "error">(seed?.blocks.length ? "success" : "idle");
+  const [gridBounds, setGridBounds] = useState(
+    seed ? { startHour: seed.startHour, endHour: seed.endHour } : { startHour: 8, endHour: 17 },
+  );
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -95,7 +106,9 @@ export default function DayPlanner({
   const tasksRef = useRef<HTMLTextAreaElement | null>(null);
 
   // The saved plan is loaded once, after mount: the server render is the empty state.
+  // A seeded page already shows its sample day and must not swap it for a saved plan.
   useEffect(() => {
+    if (seed) return;
     try {
       const raw = window.localStorage.getItem(STORE_KEY);
       if (!raw) return;
