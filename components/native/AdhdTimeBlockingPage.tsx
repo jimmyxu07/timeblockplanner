@@ -46,7 +46,6 @@ export default function AdhdTimeBlockingPage({
   const t = uiStringsFor(config.language);
   const sections: PageSection[] = content.sections ?? [];
   const faq = content.faq ?? [];
-  const ctas = content.ctas ?? [];
   const labels: PlannerLabels = {
     start: t.plannerStartLabel,
     end: t.plannerEndLabel,
@@ -90,15 +89,11 @@ export default function AdhdTimeBlockingPage({
               <Faq items={faq} />
             </Section>
           ) : null}
-          {ctas.length ? (
-            <p className="calguide-back">
-              {ctas.map((cta) => (
-                <a key={cta.href} href={cta.href}>
-                  {cta.label}
-                </a>
-              ))}
-            </p>
-          ) : null}
+          <Section id="closing" className="ss-closing" band title="Back to today's grid" lead="The sample day is still on the hour grid above. Edit a block, or add your own.">
+            <div className="ss-closing-action">
+              <a className="ss-primary" href="#tool">{t.plannerAddTasks}</a>
+            </div>
+          </Section>
         </div>
       </main>
       <SiteFooter config={siteConfig} />
