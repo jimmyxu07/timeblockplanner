@@ -33,6 +33,10 @@ export type PlannerLabels = {
 
 const STORE_KEY = "timeblockplanner.plan.v1";
 const SNAP = 15;
+/** Shortest painted block. A 14px title at line-height 1.2 plus 6px of padding needs 23px; 44px leaves the title fully inside even a 25-minute block. */
+const MIN_BLOCK_PX = 44;
+/** Title (up to two wrapped lines at 17px) plus the time range (14px) plus padding only fits once the box is this tall. A 44px box holds the title; the range would spill, so shorter boxes omit it. */
+const RANGE_MIN_PX = 56;
 
 type SavedPlan = { start?: number; end?: number; blocks?: PlannerBlock[]; savedAt?: number };
 
@@ -449,7 +453,7 @@ export default function DayPlanner({
             {laid.map(({ block, col, cols }) => {
               const editing = editingId === block.id;
               const top = ((block.start - dayStart) / 60) * HOUR_PX;
-              const height = Math.max(18, ((block.end - block.start) / 60) * HOUR_PX);
+              const height = Math.max(MIN_BLOCK_PX, ((block.end - block.start) / 60) * HOUR_PX);
               const left = `calc(10px + (${col} * (100% - 24px)) / ${cols})`;
               const width = `calc((100% - 24px) / ${cols} - ${cols > 1 ? 8 : 0}px)`;
               return (
@@ -485,7 +489,7 @@ export default function DayPlanner({
                   ) : (
                     <span className="planner-block-title">{block.title}</span>
                   )}
-                  {height >= 30 ? <small>{fmtRange(block)}</small> : null}
+                  {height >= RANGE_MIN_PX ? <small>{fmtRange(block)}</small> : null}
                   <button
                     type="button"
                     className="planner-block-del"

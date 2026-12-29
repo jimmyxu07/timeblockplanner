@@ -306,7 +306,7 @@ a {
   touch-action: none;
 }
 .planner-lane {
-  height: 44px;
+  height: 88px;
 }
 .planner-lane:nth-child(odd) {
   background: color-mix(in srgb, var(--line) 32%, var(--card));
@@ -322,21 +322,34 @@ a {
   background: var(--accent);
   color: var(--on-accent);
   border-radius: 6px;
-  padding: 6px 12px;
+  padding: 3px 28px 3px 8px;
   font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  line-height: 1.2;
   overflow: hidden;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
   cursor: grab;
   touch-action: none;
   animation: block-in 160ms ease-out;
+}
+.planner-block-title {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
 }
 .planner-block small {
   display: block;
   font-weight: 400;
   font-size: 12px;
-  opacity: 0.85;
+  color: var(--on-accent);
+  opacity: 1;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .planner-block.dragging {
   cursor: grabbing;

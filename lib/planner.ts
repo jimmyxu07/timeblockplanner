@@ -17,7 +17,8 @@ export type ParseResult = {
   bad: string[];
 };
 
-export const HOUR_PX = 44;
+/** Pixels per hour on the day grid. A 25-minute block (the ADHD sample's "Start: one task") needs at least 44px so the title is not clipped. 88px/hour paints that block at 36.7px, then the 44px floor holds the title; 108px/hour made a 9-hour home grid 972px and pushed the tool off a 900px screen. */
+export const HOUR_PX = 88;
 
 export function fmtTime(minutes: number): string {
   const h = Math.floor(minutes / 60);
