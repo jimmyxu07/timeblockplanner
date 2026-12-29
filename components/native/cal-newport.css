@@ -13,9 +13,9 @@
 }
 
 .calguide-opening {
-  max-width: var(--ss-lead);
-  margin-inline: auto;
-  text-align: center;
+  max-width: var(--ss-column);
+  margin-inline: 0;
+  text-align: start;
 }
 
 .calguide-opening h1 {
@@ -82,7 +82,7 @@
 }
 
 .calguide-prose {
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
 }
 .calguide-prose p {
   font-size: 1.0625rem;

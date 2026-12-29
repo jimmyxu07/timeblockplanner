@@ -5,7 +5,7 @@
 // own print dialog — paper or "Save as PDF" from the same dialog. The page's
 // words come from content/printable.json, rendered as written; the layout
 // follows the /pricing/ family: opening header, the tool, the copy sections.
-import { Cards, Faq, Section, inline } from "@/components/Layout";
+import { Cards, Faq, HeroTool, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
@@ -35,25 +35,21 @@ export default function PrintablePage({ content, config }: { route: Route; conte
       <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="printable">
-          <header className="printable-opening">
-            <h1>{content.h1 ?? content.title}</h1>
-            {content.heroText ? <p className="printable-lead">{inline(content.heroText)}</p> : null}
-            {content.dateModified ? (
-              <p className="page-updated">
-                <time dateTime={content.dateModified}>Last updated {content.dateModified}</time>
-              </p>
-            ) : null}
-            {cta?.label ? (
-              <p className="printable-hero-cta">
-                <a className="printable-hero-link" href={cta.href}>
-                  {cta.label}
-                </a>
-              </p>
-            ) : null}
-          </header>
-          <section id="tool" className="printable-tool" aria-label={t.plannerToolLabel}>
+          <HeroTool id="tool" title={content.h1 ?? content.title} intro={content.heroText}>
             <DayPlanner labels={labels} t={t} lang={config.language} printable />
-          </section>
+          </HeroTool>
+          {content.dateModified ? (
+            <p className="page-updated printable-moved">
+              <time dateTime={content.dateModified}>Last updated {content.dateModified}</time>
+            </p>
+          ) : null}
+          {cta?.label ? (
+            <p className="printable-hero-cta">
+              <a className="printable-hero-link" href={cta.href}>
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
           {sections.map((section) => (
             <Section key={section.id} id={section.id} title={section.title} className="printable-section">
               {section.body ? <div className="printable-prose">{prose(section.body)}</div> : null}

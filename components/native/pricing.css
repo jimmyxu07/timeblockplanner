@@ -14,7 +14,7 @@
 }
 
 .pricing-opening {
-  max-width: var(--ss-lead);
+  max-width: var(--ss-column);
   min-width: 0;
 }
 
@@ -248,7 +248,7 @@
 .pricing-note {
   /* One vertical rhythm with every other page section: 72px above the content. */
   margin-top: 4.5rem;
-  max-width: var(--ss-lead);
+  max-width: var(--ss-column);
 }
 .pricing-note h2 {
   font-size: 1.375rem;
@@ -257,7 +257,7 @@
 }
 
 .pricing-note-body {
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
 }
 .pricing-note-body p {
   font-size: 1.0625rem;
@@ -368,7 +368,7 @@
   font-size: var(--text-title);
 }
 .pricing-see .pricing-note-body {
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
 }
 .pricing-see .ss-scroll {
   contain: inline-size;
