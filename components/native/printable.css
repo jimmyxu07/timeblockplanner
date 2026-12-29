@@ -13,9 +13,9 @@
 }
 
 .printable-opening {
-  max-width: var(--ss-lead);
-  margin-inline: auto;
-  text-align: center;
+  max-width: var(--ss-column);
+  margin-inline: 0;
+  text-align: start;
 }
 
 .printable-opening h1 {
@@ -58,8 +58,13 @@
   background: var(--accent-press);
 }
 
-.printable-tool {
-  margin-top: 2.5rem;
+.printable .ss-hero-tool {
+  margin-top: 0;
+  padding-inline: 0;
+}
+.printable-moved {
+  max-width: var(--ss-column);
+  margin-top: 1.5rem;
 }
 
 .printable-section {
@@ -68,7 +73,7 @@
 }
 
 .printable-prose {
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
 }
 .printable-prose p {
   font-size: 1.0625rem;

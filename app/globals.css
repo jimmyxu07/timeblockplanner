@@ -78,6 +78,12 @@
   --step-5: 2.85rem;
 
   --ss-feature: 1160px;
+  /* One reading column for stacked headings and stacked paragraphs (px, not ch).
+     Page sheets still name --ss-lead (880px) and --ss-measure (80ch). Those tokens
+     now resolve to this one column, so a later rule cannot paint a second edge. */
+  --ss-column: 52rem;
+  --ss-lead: var(--ss-column);
+  --ss-measure: var(--ss-column);
 
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --font-heading: "Gantari", "Avenir Next", "Segoe UI", sans-serif;
@@ -495,7 +501,7 @@ a {
 /* ---------- page sections ---------- */
 
 .section-body {
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
 }
 .how-sketch {
   margin: var(--space-m) 0 0;
@@ -517,7 +523,7 @@ a {
 /* Small entry link under a section's content (e.g. how-it-works → the guide). */
 .section-more {
   margin: var(--space-m) 0 0;
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
   font-size: 15px;
   color: var(--text-muted);
 }
@@ -539,34 +545,45 @@ a {
   margin: 18px 0 0;
   font-size: 14px;
   color: var(--text-muted);
+  max-inline-size: min(100%, var(--ss-column));
 }
-/* One measure for stacked headings and one for stacked reading text. The kit
-   nests this rule, so a flat selector never matches it; the same nesting, later
-   in the cascade, drops the 48rem cap that split the column. */
-main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
-  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
-  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
-  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
-)) {
-  &:has(> .ss-head > h2 + .ss-lead) {
-    & > .ss-head > :where(h2, .ss-lead), & > .ss-body > .ss-flow > p {
-      inline-size: min(100%, var(--ss-measure));
-      max-inline-size: min(100%, var(--ss-measure));
-    }
-    & > .ss-head > h2 {
-      max-inline-size: min(100%, var(--ss-measure));
-    }
-  }
-}
+/* One reading measure for every stacked heading and every stacked paragraph.
+   --ss-lead (880px) and --ss-measure (80ch, which shrinks with the 14px date)
+   were three different right edges. A px measure does not follow font-size. */
 :where(main) :is(h1, h2, h3, .doc-lead, .pricing-lead, .contact-lead, .printable-lead, .calguide-lead) {
-  max-inline-size: var(--ss-lead);
+  max-inline-size: min(100%, var(--ss-column));
   text-wrap: balance;
 }
 :where(main) :is(p, li) {
   text-wrap: pretty;
 }
 :where(main) :is(p, .section-body, .doc-prose, .pricing-opening, .contact-lead, .printable-lead, .cal-lead, .doc-lead) {
-  max-inline-size: var(--ss-measure);
+  max-inline-size: min(100%, var(--ss-column));
+}
+/* Page columns that still name 46rem / 38rem / --ss-lead (880px) / --ss-measure
+   (80ch) would otherwise paint a second and third right edge. */
+:where(main) :is(.doc, .doc-lead, .doc-prose, .printable-opening, .printable-prose, .pricing-opening, .contact-lead, .cal-lead, .calguide-lead) {
+  max-width: var(--ss-column);
+}
+/* The kit's unlayered reading-edge rule caps stacked headings and paragraphs at
+   min(100%, var(--ss-measure), 48rem). 48rem is a second right edge beside
+   --ss-column. Same specificity, later in the cascade, one measure. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-head > h2 + .ss-lead) > :is(.ss-head, .ss-body) > :where(h2, .ss-lead, .ss-flow) > :where(h2, .ss-lead, p),
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-head > h2 + .ss-lead) > .ss-head > :where(h2, .ss-lead),
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-head > h2 + .ss-lead) > .ss-body > .ss-flow > p {
+  max-inline-size: min(100%, var(--ss-column));
 }
 .method-day-rail {
   margin: var(--space-m) 0 0;
@@ -583,7 +600,7 @@ main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-con
   color: var(--text-muted);
 }
 .ss-closing-action {
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
   font-size: 1.1rem;
 }
 /* ---------- buttons ---------- */
@@ -700,4 +717,14 @@ main details.ss-faq-item {
 main .ss-faq-item > :not(summary),
 main details.ss-faq-item > :not(summary) {
   padding-inline: 0;
+}
+/* Card padding insets the answer 40px inside the column the heading uses.
+   The answer itself stretches back to that column so stacked right edges match. */
+main .ss-faq-item > :not(summary),
+main details.ss-faq-item > :not(summary),
+main .ss-faq-answer {
+  margin-inline: calc(-1 * var(--space-s-m));
+  inline-size: calc(100% + 2 * var(--space-s-m));
+  max-inline-size: none;
+  box-sizing: border-box;
 }

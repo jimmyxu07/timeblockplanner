@@ -3,9 +3,11 @@
    dividers: sections separate by space and scale. */
 
 .doc {
-  max-width: 46rem;
+  /* Same reading measure as every other page (--ss-column), not a second column.
+     Side padding would inset headings and the contents list to a second edge. */
+  max-width: var(--ss-column);
   margin-inline: auto;
-  padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem 4.5rem;
+  padding: clamp(2.25rem, 5vw, 3.5rem) 0 4.5rem;
 }
 
 .doc-opening h1 {
@@ -21,9 +23,8 @@
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--text-muted);
-  /* Narrower than the 665px wrap that left a 166px orphan. Balance keeps
-     the two lines even. */
-  max-width: 38rem;
+  /* Same right edge as the headings and paragraphs under it. */
+  max-width: var(--ss-column);
   margin: 0;
   text-wrap: balance;
 }
@@ -36,7 +37,9 @@
 
 .doc-toc {
   margin: 2.25rem 0 0;
-  padding: 1.1rem 1.4rem;
+  /* No side padding: the list text meets the same right edge as the headings
+     and paragraphs in this padded sheet. */
+  padding: 1.1rem 0;
   background: var(--surface);
   border-radius: var(--radius, 14px);
 }
@@ -83,7 +86,7 @@
   font-size: 1.0625rem;
   line-height: 1.65;
   margin: 0 0 1rem;
-  max-width: var(--ss-measure);
+  max-width: var(--ss-column);
   text-wrap: pretty;
 }
 
