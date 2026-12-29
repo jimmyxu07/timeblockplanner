@@ -244,6 +244,17 @@
       "canonical": "/time-blocking/"
     },
     {
+      "path": "/time-blocking-for-adhd/",
+      "contentKey": "time-blocking-for-adhd",
+      "role": "tool_variant",
+      "title": "Time Blocking for ADHD: A Short Editable Day",
+      "description": "Open an ADHD time blocking planner already filled with a short sample day. Edit the hour grid, keep buffers, and replan only the next block. No signup.",
+      "index": true,
+      "navLabel": "ADHD day",
+      "lastModified": "2026-12-28",
+      "canonical": "/time-blocking-for-adhd/"
+    },
+    {
       "path": "/printable-time-blocking-planner/",
       "contentKey": "printable-time-blocking-planner",
       "role": "guide",
@@ -271,6 +282,10 @@
     {
       "label": "Time blocking",
       "href": "/time-blocking/"
+    },
+    {
+      "label": "ADHD day",
+      "href": "/time-blocking-for-adhd/"
     },
     {
       "label": "Pricing",
@@ -1182,6 +1197,10 @@
         {
           "label": "Time blocking",
           "href": "/time-blocking/"
+        },
+        {
+          "label": "ADHD day",
+          "href": "/time-blocking-for-adhd/"
         },
         {
           "label": "Cal Newport planner",
