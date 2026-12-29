@@ -207,27 +207,39 @@ export default function DayPlanner({
     const parsed = parseTasks(tasksText, bounds.startHour, bounds.endHour);
     const keyOf = (b: { title: string; start: number; end: number }) => `${b.title.trim().toLowerCase()}|${b.start}|${b.end}`;
     const typedKeys = new Set(parsed.blocks.map(keyOf));
-    setBlocks((prev) => {
-      const kept = prev.filter((b) => {
-        if (!typedIdsRef.current.has(b.id)) return true; // grid-drawn and saved blocks stay
-        return typedKeys.has(keyOf(b)); // typed blocks follow their line in the text
-      });
-      const existingKeys = new Set(kept.map(keyOf));
-      const fresh = parsed.blocks.filter((b) => !existingKeys.has(keyOf(b)));
-      for (const b of fresh) typedIdsRef.current.add(b.id);
-      return sortBlocks([...kept, ...fresh]);
-    });
-    if (parsed.bad.length && !live) {
-      const first = parsed.bad[0];
-      const message = parsed.bad.length === 1 && first
-        ? formatMessage(t.parseWarn, { count: 1, line: first.length > 60 ? `${first.slice(0, 60)}…` : first })
-        : formatMessage(t.parseWarnMany, { count: parsed.bad.length });
-      setStatus({ text: message, ok: false });
-      setRunState("success");
-    } else {
-      setRunState("success");
-      if (parsed.blocks.length && !live) setStatus({ text: "", ok: null });
+    // Count against the current plan before setBlocks. The updater may run
+    // later (or twice in Strict Mode); reading `added` after it would miss
+    // the click message. A live keystroke only adds (deleting a line never
+    // silently removes a block the visitor already placed). A press replaces
+    // typed blocks that no longer match a line, so the textarea stays the
+    // source for tasks that came from it.
+    const kept = live
+      ? blocks
+      : blocks.filter((b) => {
+          if (!typedIdsRef.current.has(b.id)) return true;
+          return typedKeys.has(keyOf(b));
+        });
+    const existingKeys = new Set(kept.map(keyOf));
+    const fresh = parsed.blocks.filter((b) => !existingKeys.has(keyOf(b)));
+    const added = fresh.length;
+    for (const b of fresh) typedIdsRef.current.add(b.id);
+    if (fresh.length || kept.length !== blocks.length) setBlocks(sortBlocks([...kept, ...fresh]));
+    if (!live) {
+      const warn = parsed.bad.length
+        ? parsed.bad.length === 1 && parsed.bad[0]
+          ? formatMessage(t.parseWarn, { count: 1, line: parsed.bad[0].length > 60 ? `${parsed.bad[0].slice(0, 60)}…` : parsed.bad[0] })
+          : formatMessage(t.parseWarnMany, { count: parsed.bad.length })
+        : "";
+      if (added > 0) {
+        const addedText = added === 1 ? t.tasksAddedOne : formatMessage(t.tasksAddedMany, { count: added });
+        setStatus({ text: warn ? `${warn} ${addedText}` : addedText, ok: true });
+      } else if (parsed.blocks.length > 0) {
+        setStatus({ text: t.tasksAlreadyOnPlan, ok: false });
+      } else if (warn) {
+        setStatus({ text: warn, ok: false });
+      }
     }
+    setRunState("success");
   };
 
   const onAdd = () => {

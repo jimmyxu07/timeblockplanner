@@ -46,6 +46,9 @@ const primary = {
     "{count} line could not be read as a task: “{line}”. Times must fit the day and end after they start.",
   parseWarnMany:
     "{count} lines could not be read as tasks. Times must fit the day and end after they start.",
+  tasksAddedOne: "1 task added to today's plan.",
+  tasksAddedMany: "{count} tasks added to today's plan.",
+  tasksAlreadyOnPlan: "Nothing new was added — these tasks are already on today's plan.",
   saveFail: "This browser refused to save. Private windows may block saving.",
   moreOptions: "More options",
 
