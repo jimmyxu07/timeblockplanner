@@ -74,6 +74,8 @@ export default function CalNewportPage({ route, content, config }: { route: Rout
               <a href="/time-blocking/">Time blocking: the full step-by-step method</a>
               {" "}
               <a href="/printable-time-blocking-planner/">Free printable time blocking planner</a>
+              {" "}
+              <a href="/time-blocking-for-adhd/">Time blocking for an ADHD day</a>
             </p>
           ) : null}
         </div>

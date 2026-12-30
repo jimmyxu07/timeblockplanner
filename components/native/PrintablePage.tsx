@@ -77,6 +77,8 @@ export default function PrintablePage({ content, config }: { route: Route; conte
             <a href="/time-blocking/">Time blocking: the full step-by-step method</a>
             {" "}
             <a href="/printable-time-blocking-planner/">Free printable time blocking planner: the hour grid sheet</a>
+            {" "}
+            <a href="/time-blocking-for-adhd/">Time blocking for an ADHD day</a>
           </p>
         </div>
       </main>
