@@ -21,6 +21,11 @@
       "body": "Use the site for planning your own work. Do not attempt to break, overload or resell the service. Templates and other paid content are for your own use, not for redistribution."
     },
     {
+      "id": "user-breach",
+      "title": "If you break these terms",
+      "body": "If you break these terms, including by abusing, breaking or overloading the service, reselling access, or forwarding or redistributing paid templates, we may warn you, suspend or end your access, cancel your subscription, and remove the related content. We will tell you by the email on your plan, or through the contact page if there is no plan email. When we end access because you broke these terms, or cancel the subscription for that reason, paid features stop at once and fees already paid for the current period are not refunded. If we end the service for a reason other than your breach, we refund the unused prepaid part of that period. You can write to us about a decision through the contact page."
+    },
+    {
       "id": "liability",
       "title": "Liability",
       "body": "Plans live in your browser, so clearing or losing browser data deletes them; keep exports of anything you need. To the extent the law allows, the site is not liable for lost plans or missed schedules, and billing questions are handled through the [contact page](/contact/) under the refund policy."

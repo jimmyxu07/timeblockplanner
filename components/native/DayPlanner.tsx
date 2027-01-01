@@ -91,6 +91,8 @@ export default function DayPlanner({
   const [blocks, setBlocks] = useState<PlannerBlock[]>(seed ? sortBlocks(seed.blocks) : []);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [status, setStatus] = useState<{ text: string; ok: boolean | null }>({ text: "", ok: null });
+  // Bumps on every non-live press so a repeated identical message is announced again.
+  const [statusTick, setStatusTick] = useState(0);
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [runState, setRunState] = useState<"idle" | "success" | "error">(seed?.blocks.length ? "success" : "idle");
@@ -197,6 +199,10 @@ export default function DayPlanner({
         attemptRef.current = "done";
         track("task_error", { reason: missing ? "missing_range" : "invalid_range" });
       }
+      if (!live) {
+        setStatus({ text: missing ? t.rangeMissing : t.rangeInvalid, ok: false });
+        setStatusTick((n) => n + 1);
+      }
       return;
     }
     setFieldError(null);
@@ -237,7 +243,11 @@ export default function DayPlanner({
         setStatus({ text: t.tasksAlreadyOnPlan, ok: false });
       } else if (warn) {
         setStatus({ text: warn, ok: false });
+      } else {
+        // Zero blocks and zero bad lines (blank or unreadable input): never leave status empty.
+        setStatus({ text: t.addTasksHint, ok: null });
       }
+      setStatusTick((n) => n + 1);
     }
     setRunState("success");
   };
@@ -257,6 +267,7 @@ export default function DayPlanner({
       setFieldError(null);
       setErrorCode(null);
       setStatus({ text: t.addTasksHint, ok: null });
+      setStatusTick((n) => n + 1);
       tasksRef.current?.focus();
       return;
     }
@@ -279,8 +290,7 @@ export default function DayPlanner({
      empty state instead of rendering the example tasks on the visitor's behalf. */
   useEffect(() => {
     if (!touched || !tasksReady) return;
-    // The typed path replaces the empty-field hint as soon as there is input.
-    setStatus((prev) => (prev.ok === null && prev.text ? { text: "", ok: null } : prev));
+    // Live typing updates the grid only. It must not clear a message a press just set.
     applyTasks(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tasksText, startText, endText, touched]);
@@ -618,13 +628,16 @@ export default function DayPlanner({
             {fieldError}
           </p>
         ) : null}
-        <PrimaryAction
-          data-jtbd-action="add-tasks"
-          hint={tasksReady ? undefined : t.addTasksHint}
-          onClick={onAdd}
-        >
-          {labels.primary}
-        </PrimaryAction>
+        <div className="ss-action">
+          <button type="button" className="ss-primary" data-jtbd-action="add-tasks" onClick={onAdd}>
+            {labels.primary}
+          </button>
+          {!tasksReady ? <p className="ss-hint">{t.addTasksHint}</p> : null}
+          <p className="planner-status planner-status-by-action" role="status" aria-live="polite" data-ok={status.ok === null ? undefined : String(status.ok)}>
+            {status.text}
+            <span className="ss-visually-hidden">{statusTick}</span>
+          </p>
+        </div>
       </div>
       </ToolFrame>
     </div>

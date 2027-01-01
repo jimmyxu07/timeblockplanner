@@ -446,6 +446,17 @@ a {
   color: var(--bad-ink);
   font-weight: 700;
 }
+.planner-status .ss-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .planner-fields .ss-fields {
   display: grid;
