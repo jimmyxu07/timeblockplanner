@@ -4,12 +4,31 @@
    page-specific behaviour beyond the content-page look. */
 
 .calguide {
-  max-width: 72rem;
+  /* The page sits on the frame's lines. Sections draw the same grid on the
+     full track, so the opening, the prose, the figures and the cards share
+     one left edge instead of two nested containers. */
+  display: grid;
+  grid-template-columns: var(--ss-lines);
   /* main is the frame's grid: without this long unbroken words could push
      the page wider than phones. */
   min-width: 0;
-  margin-inline: auto;
-  padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem 4.5rem;
+  padding: clamp(2.25rem, 5vw, 3.5rem) 0 4.5rem;
+}
+
+.calguide > * {
+  grid-column: content;
+  min-inline-size: 0;
+}
+
+/* A section spans the full track and draws its own lines, so its prose
+   starts exactly where the opening does. */
+.calguide > section.ss-section {
+  grid-column: full;
+}
+
+/* The FAQ answers sit in the same reading measure as the prose. */
+.calguide .ss-faq-answer p {
+  max-width: 80ch;
 }
 
 .calguide-opening {
@@ -27,6 +46,7 @@
 }
 
 .calguide-lead {
+  max-width: 80ch;
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--text-muted);
@@ -85,6 +105,7 @@
   max-width: var(--ss-column);
 }
 .calguide-prose p {
+  max-width: 80ch;
   font-size: 1.0625rem;
   line-height: 1.65;
   margin: 0 0 1rem;

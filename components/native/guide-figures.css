@@ -81,6 +81,12 @@
   font-weight: 700;
 }
 
+/* A table whose first column holds words, not hours, sizes it to its words. */
+.guide-table--wide th:first-child,
+.guide-table--wide td:first-child {
+  width: auto;
+}
+
 .guide-compare {
   display: grid;
   grid-template-columns: 1fr 1fr;

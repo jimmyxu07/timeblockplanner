@@ -11,7 +11,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
-import { guideFigure, MethodSteps } from "./GuideFigures";
+import { guideFigure } from "./GuideFigures";
 import { prose } from "./prose";
 import "./cal-newport.css";
 import "./guide-figures.css";
@@ -67,6 +67,11 @@ export default function TimeBlockingPage({ route, content, config }: { route: Ro
             <Section id="faq" title={t.faqTitle} className="calguide-section">
               <Faq items={faq} />
             </Section>
+          ) : null}
+          {content.dateModified ? (
+            <p className="page-updated">
+              <time dateTime={content.dateModified}>Last updated {content.dateModified}</time>
+            </p>
           ) : null}
           {primaryCta ? (
             <p className="calguide-back">
