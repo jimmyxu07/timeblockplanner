@@ -42,7 +42,8 @@ type SavedPlan = { start?: number; end?: number; blocks?: PlannerBlock[]; savedA
 
 type DragState =
   | { kind: "create"; anchor: number }
-  | { kind: "move"; id: string; grabOffset: number; duration: number; moved: boolean };
+  | { kind: "move"; id: string; grabOffset: number; duration: number; moved: boolean }
+  | { kind: "resize"; id: string; start: number; moved: boolean };
 
 type Draft = { start: number; end: number };
 
@@ -102,6 +103,10 @@ export default function DayPlanner({
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  // The block a visitor clicked last: it shows the visible selection ring, its
+  // resize handle and its always-on delete button until another block, the
+  // grid's empty space or Escape takes the selection away.
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   // False until the visitor types, changes a bound or presses the primary
   // action: the first screen stays the tool's own empty state (folded export
   // controls) even though the example tasks ship pre-filled in the textarea.
@@ -323,6 +328,7 @@ export default function DayPlanner({
   const onLanesPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (dragRef.current) return;
     if ((event.target as HTMLElement).closest(".planner-block")) return;
+    setSelectedId(null);
     const anchor = minutesFromEvent(event, SNAP);
     const end = Math.min(anchor + 60, dayEnd);
     if (end <= anchor) return;
@@ -335,15 +341,36 @@ export default function DayPlanner({
     if (editingId === block.id) return;
     if ((event.target as HTMLElement).closest("button, input")) return;
     event.stopPropagation();
+    setSelectedId(block.id);
     const grab = minutesFromEvent(event, 1);
     event.currentTarget.setPointerCapture(event.pointerId);
     dragRef.current = { kind: "move", id: block.id, grabOffset: grab - block.start, duration: block.end - block.start, moved: false };
     setDragId(block.id);
   };
 
+  // The handle at a selected block's bottom edge: a vertical resize with live
+  // feedback — the block's own edge follows the pointer and its time label
+  // updates every snap step, so the change is visible while it happens.
+  const onResizePointerDown = (event: ReactPointerEvent<HTMLDivElement>, block: PlannerBlock) => {
+    if (dragRef.current) return;
+    event.stopPropagation();
+    event.preventDefault();
+    const lanes = lanesRef.current;
+    lanes?.setPointerCapture(event.pointerId);
+    dragRef.current = { kind: "resize", id: block.id, start: block.start, moved: false };
+    setSelectedId(block.id);
+    setDragId(block.id);
+  };
+
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag) return;
+    if (drag.kind === "resize") {
+      drag.moved = true;
+      const end = Math.max(drag.start + SNAP, Math.min(dayEnd, minutesFromEvent(event, SNAP)));
+      setDraft({ start: drag.start, end });
+      return;
+    }
     if (drag.kind === "create") {
       const cur = minutesFromEvent(event, SNAP);
       const start = Math.max(dayStart, Math.min(drag.anchor, cur));
@@ -367,9 +394,11 @@ export default function DayPlanner({
     }
     if (drag.kind === "create") {
       if (draft && draft.end - draft.start >= SNAP) addBlock(t.blockNew, draft.start, draft.end);
-    } else if (drag.moved && draft) {
+    } else if (drag.kind === "move" && drag.moved && draft) {
       setBlocks((prev) => sortBlocks(prev.map((b) => (b.id === drag.id ? { ...b, start: draft.start, end: draft.end } : b))));
-    } else {
+    } else if (drag.kind === "resize" && drag.moved && draft) {
+      setBlocks((prev) => sortBlocks(prev.map((b) => (b.id === drag.id ? { ...b, end: draft.end } : b))));
+    } else if (drag.kind !== "resize") {
       setEditingId(drag.id);
     }
     setDraft(null);
@@ -385,6 +414,7 @@ export default function DayPlanner({
   const removeBlock = (id: string) => {
     setBlocks((prev) => prev.filter((b) => b.id !== id));
     if (editingId === id) setEditingId(null);
+    if (selectedId === id) setSelectedId(null);
   };
 
   const renameBlock = (id: string, title: string) => {
@@ -497,14 +527,20 @@ export default function DayPlanner({
             ))}
             {laid.map(({ block, col, cols }) => {
               const editing = editingId === block.id;
-              const top = ((block.start - dayStart) / 60) * HOUR_PX;
-              const height = Math.max(MIN_BLOCK_PX, ((block.end - block.start) / 60) * HOUR_PX);
+              const selected = selectedId === block.id;
+              // While this block is being dragged or resized, its own box — not a
+              // ghost — follows the pointer, and its time label reads the live range.
+              const live = dragId === block.id && draft ? draft : null;
+              const liveStart = live ? live.start : block.start;
+              const liveEnd = live ? live.end : block.end;
+              const top = ((liveStart - dayStart) / 60) * HOUR_PX;
+              const height = Math.max(MIN_BLOCK_PX, ((liveEnd - liveStart) / 60) * HOUR_PX);
               const left = `calc(10px + (${col} * (100% - 24px)) / ${cols})`;
               const width = `calc((100% - 24px) / ${cols} - ${cols > 1 ? 8 : 0}px)`;
               return (
                 <div
                   key={block.id}
-                  className={`planner-block${dragId === block.id ? " dragging" : ""}`}
+                  className={`planner-block${dragId === block.id ? " dragging" : ""}${selected ? " selected" : ""}`}
                   style={{ top: `${top}px`, height: `${height}px`, left, width }}
                   role="button"
                   tabIndex={0}
@@ -517,6 +553,8 @@ export default function DayPlanner({
                     } else if (event.key === "Delete" || event.key === "Backspace") {
                       event.preventDefault();
                       removeBlock(block.id);
+                    } else if (event.key === "Escape") {
+                      setSelectedId(null);
                     }
                   }}
                 >
@@ -534,7 +572,10 @@ export default function DayPlanner({
                   ) : (
                     <span className="planner-block-title">{block.title}</span>
                   )}
-                  {height >= RANGE_MIN_PX ? <small>{fmtRange(block)}</small> : null}
+                  {live || height >= RANGE_MIN_PX ? <small>{fmtRange({ start: liveStart, end: liveEnd })}</small> : null}
+                  {selected && !editing ? (
+                    <div className="planner-block-resize" aria-hidden="true" onPointerDown={(event) => onResizePointerDown(event, block)} />
+                  ) : null}
                   <button
                     type="button"
                     className="planner-block-del"
