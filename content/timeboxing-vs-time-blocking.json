@@ -1,0 +1,176 @@
+{
+  "title": "Timeboxing vs Time Blocking: Which One Fits Your Day?",
+  "description": "Timeboxing and time blocking look identical on a calendar but solve different problems. See how they differ, when to use each, and copy three ready-made time-blocked days.",
+  "h1": "Timeboxing vs Time Blocking",
+  "heroText": "Both methods put tasks on the clock, and the names get used interchangeably in most advice you will read. The real difference is what each one protects: time blocking defends your hours from interruptions, while timeboxing caps how much of your day any single task may take. This page shows how each works in practice, when one beats the other, and gives you three complete days of blocks you can copy straight into the planner above.",
+  "dateModified": "2027-01-02",
+  "ctas": [
+    {
+      "label": "Try it in the free planner",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the full time blocking method",
+      "href": "/time-blocking/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-time-blocking-is",
+      "title": "What time blocking is",
+      "body": "Time blocking means deciding in advance which task owns which hour. You look at the day before it starts, draw a box on the calendar for 9:00–10:30 labeled deep work, another for 10:30–10:45 labeled break, and keep going until every working hour has a name. The commitment is to the schedule itself: when 9:00 arrives, you do the work in the box, and when 10:30 arrives, you stop. The point is to remove the constant re-deciding that eats a workday. Without blocks, every hour starts with a small negotiation — email first or the report first? — and unclaimed time reliably goes to whatever interrupts loudest. Time blocking is the method popularized by Cal Newport and the one this site's planner is built around.",
+      "table": {
+        "caption": "A time blocked morning: every hour has a named owner",
+        "columns": ["Time", "Block"],
+        "rows": [
+          { "cells": ["9:00–10:30", "Deep work: report draft"] },
+          { "cells": ["10:30–10:45", "Break"] },
+          { "cells": ["10:45–12:00", "Deep work: report draft, continued"] }
+        ]
+      }
+    },
+    {
+      "id": "what-timeboxing-is",
+      "title": "What timeboxing is",
+      "body": "Timeboxing takes the same grid and adds a hard rule about size: a task gets a fixed box of time, and when the box ends, the task ends — done or not. The box is a budget, not an estimate of perfection. If you give writing a newsletter a 90-minute timebox, the goal is not a flawless newsletter at 10:30; it is a newsletter that is good enough at 10:30, because 10:30 is when the box closes. This makes timeboxing the natural choice for work that could expand forever: polishing, researching, tweaking, deciding. It is also the standard answer to perfectionism and scope creep, and it is the core mechanism behind timeboxed rituals like sprints, design spikes and timeboxed meetings. Where time blocking asks what should the hours be spent on, timeboxing asks how much is this one thing allowed to cost.",
+      "table": {
+        "caption": "The same morning, timeboxed: each task has a size limit",
+        "columns": ["Time", "Timebox", "Rule"],
+        "rows": [
+          { "cells": ["9:00–9:45", "Newsletter draft — 45 min box", "Ship whatever exists at 9:45"] },
+          { "cells": ["9:45–10:15", "Inbox cleanup — 30 min box", "Whatever is unsent stays unsent"] },
+          { "cells": ["10:15–11:00", "Design fixes — 45 min box", "Pick the top three, defer the rest"] }
+        ]
+      }
+    },
+    {
+      "id": "how-they-differ",
+      "title": "How they differ in practice",
+      "body": "On a calendar the two look the same: colored rectangles with times and labels. The difference shows up in what happens when reality disagrees with the plan. With time blocking, the schedule is the commitment, so when a block overruns you adjust the plan — drag the next block later, shrink it, or move the task to tomorrow. The day stays organized around the work that matters. With timeboxing, the box is the commitment, so when a box ends with the task unfinished, the task adjusts — you defer the remainder, ship it rough, or open a new box later, but the schedule itself does not bend. A second difference is granularity. Time blocking is usually applied to the whole day: every hour from wake-up to shutdown gets a job. Timeboxing is usually applied per task or per session: this meeting gets 30 minutes, this refactor gets two boxes, this email pass gets 15. In practice the two fail in opposite directions. Pure time blocking without box limits lets one absorbing task quietly eat the day. Pure timeboxing without a planned day leaves you choosing boxes all morning — organized tasks, chaotic hours.",
+      "table": {
+        "caption": "The differences at a glance",
+        "columns": ["", "Time blocking", "Timeboxing"],
+        "rows": [
+          { "cells": ["Core question", "What owns each hour?", "How big may each task be?"] },
+          { "cells": ["The commitment", "To the schedule", "To the size limit"] },
+          { "cells": ["When a task overruns", "Move or shrink later blocks", "End the task, open a new box later"] },
+          { "cells": ["Typical scope", "The whole day, hour by hour", "One task or session at a time"] },
+          { "cells": ["Main enemy", "Unclaimed time and interruptions", "Perfectionism and scope creep"] }
+        ]
+      }
+    },
+    {
+      "id": "when-to-choose",
+      "title": "When to choose which",
+      "body": "Choose time blocking when your problem is drift. If your days dissolve into email, chat and reactive work because nothing owns the hours, the fix is a planned day: deep work in your best hours, batched admin in its own windows, breaks and a shutdown as real blocks. That is the method this site teaches in depth on our time blocking guide. Choose timeboxing when your problem is one task refusing to end. If you already sit down and work but a single project, document or decision expands to fill whatever space you give it, the fix is a cap: give it a box, work the box, and let it be imperfect when the box closes. Most people doing focused knowledge work end up running both at once, and that combination is what the three example days below show: a time blocked day where the important blocks also carry explicit timebox rules so neither failure mode gets a foothold.",
+      "items": [
+        {
+          "title": "Choose time blocking if…",
+          "body": "Your tasks are well-defined but your hours are not. You end most days having worked constantly but finished little that mattered, and email decides your schedule more than you do."
+        },
+        {
+          "title": "Choose timeboxing if…",
+          "body": "Your hours are structured but one task eats them. You polish past the point of value, meetings run long, and done never quite arrives."
+        },
+        {
+          "title": "Use both if…",
+          "body": "You want a planned day where each block also has a size rule: the schedule protects the hours, the boxes protect the tasks inside them."
+        }
+      ]
+    },
+    {
+      "id": "example-days",
+      "title": "Three ready-to-use time-blocked days",
+      "body": "Copy one of these straight into the planner on the homepage — paste the block names one per line, or drag them onto the grid. Each day is a real combination of the two methods: the schedule assigns the hours, and the labeled timeboxes cap the individual tasks."
+    },
+    {
+      "id": "example-deep-work",
+      "title": "Day 1 — Deep work day (timeboxing caps the focus blocks)",
+      "body": "For a day with one large deliverable and nothing else that can claim the morning. The boxes on the deep work blocks stop the draft from expanding past its usefulness.",
+      "table": {
+        "caption": "Deep work day with timeboxed focus blocks",
+        "columns": ["Time", "Block", "Timebox rule"],
+        "rows": [
+          { "cells": ["8:30–9:00", "Plan the day, pick the three boxes", "Plan in the box, no drifting"] },
+          { "cells": ["9:00–10:30", "Timebox 1: draft the proposal", "Rough full draft by 10:30, no polishing"] },
+          { "cells": ["10:30–10:45", "Break, away from the screen", "—"] },
+          { "cells": ["10:45–12:00", "Timebox 2: revise the draft", "Fix structure only, not wording"] },
+          { "cells": ["12:00–13:00", "Lunch", "—"] },
+          { "cells": ["13:00–13:45", "Timebox 3: email and messages", "One pass, replies short"] },
+          { "cells": ["13:45–14:30", "Timebox 4: proposal figures", "Numbers right, formatting later"] },
+          { "cells": ["14:30–15:00", "Walk", "—"] },
+          { "cells": ["15:00–15:45", "Timebox 5: second email pass", "Send or defer every open item"] },
+          { "cells": ["15:45–16:30", "Timebox 6: final read-through", "Ship it at 16:30 whatever the state"] },
+          { "cells": ["16:30–17:00", "Shutdown: tomorrow's first block", "One line, then stop"] }
+        ]
+      }
+    },
+    {
+      "id": "example-meeting-day",
+      "title": "Day 2 — Fragmented day (timeboxing survives the meetings)",
+      "body": "For days full of meetings, where long blocks never survive contact with the calendar. Short boxes between calls keep the fragments productive instead of letting the gaps become email.",
+      "table": {
+        "caption": "Meeting-heavy day with short timeboxes between calls",
+        "columns": ["Time", "Block", "Timebox rule"],
+        "rows": [
+          { "cells": ["9:00–9:20", "Timebox: today's must-do list", "Three items maximum"] },
+          { "cells": ["9:20–9:50", "Timebox: message replies", "One pass, then closed"] },
+          { "cells": ["10:00–11:00", "Team meeting", "End on time even mid-sentence"] },
+          { "cells": ["11:00–11:25", "Timebox: meeting notes to actions", "Actions written, not essays"] },
+          { "cells": ["11:30–12:00", "1:1 with report", "—"] },
+          { "cells": ["12:00–13:00", "Lunch", "—"] },
+          { "cells": ["13:00–13:30", "Timebox: first must-do item", "A visible step, not perfection"] },
+          { "cells": ["13:30–14:30", "Client call", "—"] },
+          { "cells": ["14:30–15:00", "Timebox: follow-up email", "Send it before the next call"] },
+          { "cells": ["15:00–16:00", "Project sync", "—"] },
+          { "cells": ["16:00–16:40", "Timebox: second must-do item", "Stop at 16:40, resume tomorrow"] },
+          { "cells": ["16:40–17:00", "Shutdown and tomorrow's blocks", "—"] }
+        ]
+      }
+    },
+    {
+      "id": "example-open-day",
+      "title": "Day 3 — Open day (time blocking with soft boxes)",
+      "body": "For a day with no fixed meetings, where the risk is not interruptions but the opposite: total freedom. Wide blocks give the day shape, and the soft boxes keep any single activity from absorbing the whole afternoon.",
+      "table": {
+        "caption": "Open day: wide blocks with soft timebox limits",
+        "columns": ["Time", "Block", "Soft rule"],
+        "rows": [
+          { "cells": ["8:00–9:00", "Morning routine and breakfast", "—"] },
+          { "cells": ["9:00–11:00", "Main project block", "At 10:00 ask: still the right work?"] },
+          { "cells": ["11:00–11:15", "Break", "—"] },
+          { "cells": ["11:15–12:00", "Admin timebox: forms, invoices, booking", "Hard stop at 12:00"] },
+          { "cells": ["12:00–13:00", "Lunch and a walk", "—"] },
+          { "cells": ["13:00–14:30", "Learning block: course or reading", "Notes in the box, not a second project"] },
+          { "cells": ["14:30–15:00", "Break", "—"] },
+          { "cells": ["15:00–16:30", "Second project block", "Continue morning work or start item two"] },
+          { "cells": ["16:30–17:00", "Inbox pass and shutdown", "Tomorrow's first block, then close"] }
+        ]
+      }
+    },
+    {
+      "id": "running-both-in-the-planner",
+      "title": "Running both methods in this planner",
+      "body": "The planner on the homepage supports the combined workflow directly. Build the day by time blocking first: drag your blocks onto the hour grid or paste your task list one line at a time. Then apply timeboxing inside the plan by writing the cap into the block name — Timebox: draft proposal, 90 min, ship rough — so the limit travels with the schedule when you print or export it. When a box overruns, you have both tools available: shrink the following block if the task genuinely deserves the hours, or close the box and move the remainder to tomorrow if it was expanding past its value. If you prefer to work the day from paper, the printable planner sheet gives you the same grid offline, and the time blocking guide walks the underlying method rule by rule."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is timeboxing the same as time blocking?",
+      "answer": "They overlap but are not identical. Time blocking assigns every hour of the day a named task in advance; timeboxing gives each task a fixed box of time and stops the task when the box ends. Time blocking commits to the schedule, timeboxing commits to the size limit. Most serious users combine them: a blocked day whose blocks carry box limits."
+    },
+    {
+      "question": "Which is better for beginners?",
+      "answer": "Time blocking, usually. It is the simpler habit to start — plan tomorrow's hours tonight and follow the grid. Add timebox rules once blocking itself is routine and you notice one task repeatedly eating its block and the next one."
+    },
+    {
+      "question": "What happens when a timebox ends and the task is not done?",
+      "answer": "That is the method working, not failing. Close the box, note what remains, and either open a new box later in the day or schedule one for tomorrow. If the same task needs box after box, that is a signal its scope should be cut, not that its boxes should grow."
+    },
+    {
+      "question": "Does this planner do timeboxing or time blocking?",
+      "answer": "Both. The grid is a time blocking tool — every hour gets a named block — and you express timeboxing by writing the cap into each block's name. The plan saves in your browser as you work, and prints or exports to PDF and calendar when the day is built."
+    }
+  ]
+}
