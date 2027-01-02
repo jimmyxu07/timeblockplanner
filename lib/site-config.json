@@ -264,6 +264,17 @@
       "navLabel": "Printable guide",
       "lastModified": "2026-12-28",
       "canonical": "/printable-time-blocking-planner/"
+    },
+    {
+      "path": "/timeboxing-vs-time-blocking/",
+      "contentKey": "timeboxing-vs-time-blocking",
+      "role": "guide",
+      "title": "Timeboxing vs Time Blocking: Which One Fits Your Day?",
+      "description": "Timeboxing and time blocking look identical on a calendar but solve different problems. See how they differ, when to use each, and copy three ready-made time-blocked days.",
+      "index": true,
+      "navLabel": "Timeboxing vs time blocking",
+      "lastModified": "2027-01-02",
+      "canonical": "/timeboxing-vs-time-blocking/"
     }
   ],
   "nav": [
