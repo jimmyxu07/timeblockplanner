@@ -108,6 +108,9 @@ export default function DayPlanner({
   const [touched, setTouched] = useState(false);
 
   const dragRef = useRef<DragState | null>(null);
+  // False until the saved plan has been read (or found absent) after mount, so
+  // the autosave below never overwrites a stored plan with the empty initial state.
+  const loadedRef = useRef(false);
   const lanesRef = useRef<HTMLDivElement | null>(null);
   const tasksRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -115,6 +118,7 @@ export default function DayPlanner({
   // A seeded page already shows its sample day and must not swap it for a saved plan.
   useEffect(() => {
     if (seed) return;
+    loadedRef.current = true;
     try {
       const raw = window.localStorage.getItem(STORE_KEY);
       if (!raw) return;
@@ -141,6 +145,25 @@ export default function DayPlanner({
     const bounds = parseDayBounds(startText, endText);
     if (!("error" in bounds)) setGridBounds(bounds);
   }, [startText, endText]);
+
+  // Autosave: every block change (add, drag, rename, delete) and every valid
+  // day-range change writes the plan to localStorage at once, so a visitor who
+  // leaves via a guide page (e.g. /time-blocking/) and returns through "Open
+  // free planner" sees their previous plan again. Unreadable data or refused
+  // storage degrades to a silent skip — nothing leaves the browser.
+  useEffect(() => {
+    if (!loadedRef.current) return;
+    try {
+      const at = Date.now();
+      window.localStorage.setItem(
+        STORE_KEY,
+        JSON.stringify({ start: gridBounds.startHour, end: gridBounds.endHour, blocks, savedAt: at }),
+      );
+      setSavedAt(at);
+    } catch {
+      // Storage refused (private window, full quota): the manual "Save plan" still reports failures.
+    }
+  }, [blocks, gridBounds]);
 
   const tasksReady = tasksText.trim().length > 0;
   const hasBlocks = blocks.length > 0;
